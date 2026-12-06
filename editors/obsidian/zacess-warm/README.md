@@ -35,6 +35,13 @@ links are underlined, the active tab, the open file, a selected row and a select
 bar, a highlight is underlined, a matched bracket is outlined and bold, a finished task is struck
 through, callouts keep their icon and every control shows a focus ring.
 
+## Changing the accent and the highlight
+
+Two variables recolour the theme from a CSS snippet: `--zacess-accent` and `--zacess-highlight`.
+Their defaults are the theme's current colours. The
+[guide in the themes repository](https://github.com/zacesshq/themes/blob/main/editors/obsidian/README.md#changing-the-accent-and-the-highlight)
+shows the snippet and lists what each one covers.
+
 ## Releases
 
 Each release matches a release of [zacesshq/themes](https://github.com/zacesshq/themes) with the

@@ -3,6 +3,8 @@
 
 /* Zacess Warm Light */
 .theme-light.theme-light {
+  --zacess-accent: #6d3b02;
+  --zacess-highlight: #2c1501;
   color-scheme: light;
   --color-base-00: #f4ead5;
   --color-base-05: #ece1ca;
@@ -16,9 +18,9 @@
   --color-base-60: #483b2c;
   --color-base-70: #483b2c;
   --color-base-100: #342410;
-  --color-accent: #6d3b02;
-  --color-accent-1: #6d3b02;
-  --color-accent-2: #6d3b02;
+  --color-accent: var(--zacess-accent);
+  --color-accent-1: var(--zacess-accent);
+  --color-accent-2: var(--zacess-accent);
   --color-red: #710205;
   --color-orange: #6f470d;
   --color-yellow: #630772;
@@ -35,7 +37,7 @@
   --background-modifier-active-hover: #e7d6b3;
   --background-modifier-border: #7e6f5f;
   --background-modifier-border-hover: #7e6f5f;
-  --background-modifier-border-focus: #6d3b02;
+  --background-modifier-border-focus: var(--zacess-accent);
   --background-modifier-error: #710205;
   --background-modifier-error-hover: #710205;
   --background-modifier-warning: #6f470d;
@@ -46,8 +48,8 @@
   --background-modifier-form-field-hover: #f4ead5;
   --interactive-normal: #e4d8be;
   --interactive-hover: #d0cec0;
-  --interactive-accent: #6d3b02;
-  --interactive-accent-hover: #6d3b02;
+  --interactive-accent: var(--zacess-accent);
+  --interactive-accent-hover: var(--zacess-accent);
   --text-normal: #342410;
   --text-muted: #483b2c;
   --text-faint: #483b2c;
@@ -56,8 +58,8 @@
   --text-success: #3a5f18;
   --text-warning: #6f470d;
   --text-error: #710205;
-  --text-accent: #6d3b02;
-  --text-accent-hover: #6d3b02;
+  --text-accent: var(--zacess-accent);
+  --text-accent-hover: var(--zacess-accent);
   --text-selection: #9dcffb;
   --text-highlight-bg: #fdc436;
   --caret-color: #5b1301;
@@ -65,10 +67,10 @@
   --italic-color: #342410;
   --zacess-on-signal: #f4ead5;
   --zacess-line-highlight: #d0cec0;
-  --zacess-find-border: #2c1501;
+  --zacess-find-border: var(--zacess-highlight);
   --zacess-match-outline: #6d3b02;
-  --zacess-focus: #6d3b02;
-  --zacess-active-tab: #6d3b02;
+  --zacess-focus: var(--zacess-accent);
+  --zacess-active-tab: var(--zacess-accent);
   --highlight-background: #fdc436;
   --highlight-background-red: #c6998c;
   --highlight-background-orange: #c5b18f;
@@ -78,13 +80,13 @@
   --highlight-background-purple: #9fa8ba;
   --icon-color: #483b2c;
   --icon-color-hover: #342410;
-  --icon-color-active: #6d3b02;
+  --icon-color-active: var(--zacess-accent);
   --icon-color-focused: #342410;
   --icon-opacity: 1;
   --icon-opacity-hover: 1;
   --icon-opacity-active: 1;
   --collapse-icon-color: #483b2c;
-  --collapse-icon-color-collapsed: #6d3b02;
+  --collapse-icon-color-collapsed: var(--zacess-accent);
   --input-shadow: 0 0 0 1px var(--background-modifier-border);
   --input-shadow-hover: 0 0 0 1px var(--background-modifier-border-hover);
   --input-placeholder-color: #483b2c;
@@ -94,8 +96,8 @@
   --search-icon-color: #483b2c;
   --search-clear-button-color: #483b2c;
   --search-result-background: #f4ead5;
-  --checkbox-color: #6d3b02;
-  --checkbox-color-hover: #6d3b02;
+  --checkbox-color: var(--zacess-accent);
+  --checkbox-color-hover: var(--zacess-accent);
   --checkbox-marker-color: #f4ead5;
   --checkbox-border-color: #7e6f5f;
   --checkbox-border-color-hover: #342410;
@@ -103,7 +105,7 @@
   --checklist-done-color: #483b2c;
   --toggle-thumb-color: #f4ead5;
   --slider-track-background: #7e6f5f;
-  --slider-fill-background: #6d3b02;
+  --slider-fill-background: var(--zacess-accent);
   --slider-thumb-background: #f4ead5;
   --slider-thumb-background-hover: #f4ead5;
   --slider-thumb-border-color: #342410;
@@ -121,13 +123,13 @@
   --nav-item-color-hover: #342410;
   --nav-item-color-active: #342410;
   --nav-item-color-selected: #342410;
-  --nav-item-color-highlighted: #6d3b02;
+  --nav-item-color-highlighted: var(--zacess-accent);
   --nav-item-background-hover: #d0cec0;
   --nav-item-background-active: #e7d6b3;
   --nav-item-background-selected: #e7d6b3;
   --nav-indentation-guide-color: #8a7e71;
   --nav-collapse-icon-color: #342410;
-  --nav-collapse-icon-color-collapsed: #6d3b02;
+  --nav-collapse-icon-color-collapsed: var(--zacess-accent);
   --nav-heading-color: #342410;
   --nav-heading-color-hover: #342410;
   --nav-heading-color-collapsed: #483b2c;
@@ -142,7 +144,7 @@
   --tab-text-color-active: #342410;
   --tab-text-color-focused: #483b2c;
   --tab-text-color-focused-active: #342410;
-  --tab-text-color-focused-highlighted: #6d3b02;
+  --tab-text-color-focused-highlighted: var(--zacess-accent);
   --tab-text-color-focused-active-current: #342410;
   --tab-container-background: #ece1ca;
   --tab-divider-color: #7e6f5f;
@@ -156,7 +158,7 @@
   --ribbon-background: #ece1ca;
   --ribbon-background-collapsed: #f4ead5;
   --divider-color: #7e6f5f;
-  --divider-color-hover: #6d3b02;
+  --divider-color-hover: var(--zacess-accent);
   --status-bar-background: #ece1ca;
   --status-bar-border-color: #7e6f5f;
   --status-bar-text-color: #342410;
@@ -215,8 +217,8 @@
   --link-unresolved-decoration-color: #6d3b02;
   --list-marker-color: #483b2c;
   --list-marker-color-hover: #342410;
-  --list-marker-color-collapsed: #6d3b02;
-  --blockquote-border-color: #6d3b02;
+  --list-marker-color-collapsed: var(--zacess-accent);
+  --blockquote-border-color: var(--zacess-accent);
   --blockquote-border-thickness: 3px;
   --blockquote-color: #342410;
   --hr-color: #7e6f5f;
@@ -242,15 +244,15 @@
   --zacess-code-invalid: #62020b;
   --zacess-added: #3a5f18;
   --zacess-removed: #6f050f;
-  --tag-color: #6d3b02;
-  --tag-color-hover: #6d3b02;
+  --tag-color: var(--zacess-accent);
+  --tag-color-hover: var(--zacess-accent);
   --tag-decoration-hover: underline;
   --tag-background: #ece1ca;
   --tag-background-hover: #e4d8be;
   --tag-border-color: #7e6f5f;
   --tag-border-color-hover: #342410;
   --tag-border-width: 1px;
-  --embed-border-color: #6d3b02;
+  --embed-border-color: var(--zacess-accent);
   --embed-border-start: 3px solid var(--embed-border-color);
   --embed-actions-background: #e4d8be;
   --embed-action-color: #342410;
@@ -262,7 +264,7 @@
   --metadata-border-color: #7e6f5f;
   --metadata-divider-color: #7e6f5f;
   --metadata-divider-color-hover: #7e6f5f;
-  --metadata-divider-color-focus: #6d3b02;
+  --metadata-divider-color-focus: var(--zacess-accent);
   --metadata-property-background-active: #e7d6b3;
   --metadata-label-background-active: #e7d6b3;
   --metadata-label-text-color: #483b2c;
@@ -280,9 +282,9 @@
   --table-text-color: #342410;
   --table-row-background-hover: #d0cec0;
   --table-selection: #9dcffb;
-  --table-selection-border-color: #6d3b02;
+  --table-selection-border-color: var(--zacess-accent);
   --table-drag-handle-color: #483b2c;
-  --table-drag-handle-background-active: #6d3b02;
+  --table-drag-handle-background-active: var(--zacess-accent);
   --table-drag-handle-color-active: #f4ead5;
   --table-add-button-border-color: #7e6f5f;
   --callout-border-width: 1px;
@@ -299,14 +301,14 @@
   --callout-success: #3a5f18;
   --callout-summary: #2f4b31;
   --callout-tip: #2f4b31;
-  --callout-todo: #6d3b02;
+  --callout-todo: var(--zacess-accent);
   --callout-warning: #6f470d;
   --callout-quote: #483b2c;
   --graph-text: #342410;
   --graph-line: #483b2c;
   --graph-node: #6d3b02;
   --graph-node-unresolved: #342410;
-  --graph-node-focused: #2c1501;
+  --graph-node-focused: var(--zacess-highlight);
   --graph-node-tag: #3a5f18;
   --graph-node-attachment: #6f470d;
   --canvas-background: #f4ead5;
@@ -348,7 +350,7 @@
   --pdf-shadow: 0 0 0 1px var(--background-modifier-border);
   --pdf-spread-shadow: 0 0 0 1px var(--background-modifier-border);
   --pdf-thumbnail-shadow: 0 0 0 1px var(--background-modifier-border);
-  --sync-avatar-color-current-user: #6d3b02;
+  --sync-avatar-color-current-user: var(--zacess-accent);
   --sync-avatar-color-1: #710205;
   --sync-avatar-color-2: #6f470d;
   --sync-avatar-color-3: #630772;
@@ -364,7 +366,7 @@
   --mermaid-surface: #ece1ca;
   --mermaid-surface-alt: #e4d8be;
   --mermaid-border-color: #7e6f5f;
-  --mermaid-accent: #6d3b02;
+  --mermaid-accent: var(--zacess-accent);
   --mermaid-critical: #710205;
   --mermaid-error: #710205;
   --mermaid-color-1: #01385c;
@@ -379,6 +381,8 @@
 
 /* Zacess Warm Dark */
 .theme-dark.theme-dark {
+  --zacess-accent: #e9b56a;
+  --zacess-highlight: #f5e9a3;
   color-scheme: dark;
   --color-base-00: #211b17;
   --color-base-05: #1a1512;
@@ -392,9 +396,9 @@
   --color-base-60: #cabca9;
   --color-base-70: #cabca9;
   --color-base-100: #e5d5b6;
-  --color-accent: #e9b56a;
-  --color-accent-1: #e9b56a;
-  --color-accent-2: #e9b56a;
+  --color-accent: var(--zacess-accent);
+  --color-accent-1: var(--zacess-accent);
+  --color-accent-2: var(--zacess-accent);
   --color-red: #f5a19e;
   --color-orange: #fac97c;
   --color-yellow: #d2bcef;
@@ -411,7 +415,7 @@
   --background-modifier-active-hover: #3f3328;
   --background-modifier-border: #988c7e;
   --background-modifier-border-hover: #988c7e;
-  --background-modifier-border-focus: #e9b56a;
+  --background-modifier-border-focus: var(--zacess-accent);
   --background-modifier-error: #f5a19e;
   --background-modifier-error-hover: #f5a19e;
   --background-modifier-warning: #fac97c;
@@ -422,8 +426,8 @@
   --background-modifier-form-field-hover: #211b17;
   --interactive-normal: #2c241f;
   --interactive-hover: #36322d;
-  --interactive-accent: #e9b56a;
-  --interactive-accent-hover: #e9b56a;
+  --interactive-accent: var(--zacess-accent);
+  --interactive-accent-hover: var(--zacess-accent);
   --text-normal: #e5d5b6;
   --text-muted: #cabca9;
   --text-faint: #cabca9;
@@ -432,8 +436,8 @@
   --text-success: #8ec171;
   --text-warning: #fac97c;
   --text-error: #f5a19e;
-  --text-accent: #e9b56a;
-  --text-accent-hover: #e9b56a;
+  --text-accent: var(--zacess-accent);
+  --text-accent-hover: var(--zacess-accent);
   --text-selection: #2c465c;
   --text-highlight-bg: #5f3e02;
   --caret-color: #fec9a7;
@@ -441,10 +445,10 @@
   --italic-color: #e5d5b6;
   --zacess-on-signal: #211b17;
   --zacess-line-highlight: #36322d;
-  --zacess-find-border: #f5e9a3;
+  --zacess-find-border: var(--zacess-highlight);
   --zacess-match-outline: #e9b56a;
-  --zacess-focus: #e9b56a;
-  --zacess-active-tab: #e9b56a;
+  --zacess-focus: var(--zacess-accent);
+  --zacess-active-tab: var(--zacess-accent);
   --highlight-background: #5f3e02;
   --highlight-background-red: #6b4a46;
   --highlight-background-orange: #6d583a;
@@ -454,13 +458,13 @@
   --highlight-background-purple: #4f5861;
   --icon-color: #cabca9;
   --icon-color-hover: #e5d5b6;
-  --icon-color-active: #e9b56a;
+  --icon-color-active: var(--zacess-accent);
   --icon-color-focused: #e5d5b6;
   --icon-opacity: 1;
   --icon-opacity-hover: 1;
   --icon-opacity-active: 1;
   --collapse-icon-color: #cabca9;
-  --collapse-icon-color-collapsed: #e9b56a;
+  --collapse-icon-color-collapsed: var(--zacess-accent);
   --input-shadow: 0 0 0 1px var(--background-modifier-border);
   --input-shadow-hover: 0 0 0 1px var(--background-modifier-border-hover);
   --input-placeholder-color: #cabca9;
@@ -470,8 +474,8 @@
   --search-icon-color: #cabca9;
   --search-clear-button-color: #cabca9;
   --search-result-background: #211b17;
-  --checkbox-color: #e9b56a;
-  --checkbox-color-hover: #e9b56a;
+  --checkbox-color: var(--zacess-accent);
+  --checkbox-color-hover: var(--zacess-accent);
   --checkbox-marker-color: #211b17;
   --checkbox-border-color: #988c7e;
   --checkbox-border-color-hover: #e5d5b6;
@@ -479,7 +483,7 @@
   --checklist-done-color: #cabca9;
   --toggle-thumb-color: #211b17;
   --slider-track-background: #988c7e;
-  --slider-fill-background: #e9b56a;
+  --slider-fill-background: var(--zacess-accent);
   --slider-thumb-background: #211b17;
   --slider-thumb-background-hover: #211b17;
   --slider-thumb-border-color: #e5d5b6;
@@ -497,13 +501,13 @@
   --nav-item-color-hover: #e5d5b6;
   --nav-item-color-active: #e5d5b6;
   --nav-item-color-selected: #e5d5b6;
-  --nav-item-color-highlighted: #e9b56a;
+  --nav-item-color-highlighted: var(--zacess-accent);
   --nav-item-background-hover: #36322d;
   --nav-item-background-active: #3f3328;
   --nav-item-background-selected: #3f3328;
   --nav-indentation-guide-color: #7d7368;
   --nav-collapse-icon-color: #e5d5b6;
-  --nav-collapse-icon-color-collapsed: #e9b56a;
+  --nav-collapse-icon-color-collapsed: var(--zacess-accent);
   --nav-heading-color: #e5d5b6;
   --nav-heading-color-hover: #e5d5b6;
   --nav-heading-color-collapsed: #cabca9;
@@ -518,7 +522,7 @@
   --tab-text-color-active: #e5d5b6;
   --tab-text-color-focused: #cabca9;
   --tab-text-color-focused-active: #e5d5b6;
-  --tab-text-color-focused-highlighted: #e9b56a;
+  --tab-text-color-focused-highlighted: var(--zacess-accent);
   --tab-text-color-focused-active-current: #e5d5b6;
   --tab-container-background: #1a1512;
   --tab-divider-color: #988c7e;
@@ -532,7 +536,7 @@
   --ribbon-background: #1a1512;
   --ribbon-background-collapsed: #211b17;
   --divider-color: #988c7e;
-  --divider-color-hover: #e9b56a;
+  --divider-color-hover: var(--zacess-accent);
   --status-bar-background: #1a1512;
   --status-bar-border-color: #988c7e;
   --status-bar-text-color: #e5d5b6;
@@ -591,8 +595,8 @@
   --link-unresolved-decoration-color: #e9b56a;
   --list-marker-color: #cabca9;
   --list-marker-color-hover: #e5d5b6;
-  --list-marker-color-collapsed: #e9b56a;
-  --blockquote-border-color: #e9b56a;
+  --list-marker-color-collapsed: var(--zacess-accent);
+  --blockquote-border-color: var(--zacess-accent);
   --blockquote-border-thickness: 3px;
   --blockquote-color: #e5d5b6;
   --hr-color: #988c7e;
@@ -618,15 +622,15 @@
   --zacess-code-invalid: #ffb1aa;
   --zacess-added: #8ec171;
   --zacess-removed: #ffb1aa;
-  --tag-color: #e9b56a;
-  --tag-color-hover: #e9b56a;
+  --tag-color: var(--zacess-accent);
+  --tag-color-hover: var(--zacess-accent);
   --tag-decoration-hover: underline;
   --tag-background: #1a1512;
   --tag-background-hover: #2c241f;
   --tag-border-color: #988c7e;
   --tag-border-color-hover: #e5d5b6;
   --tag-border-width: 1px;
-  --embed-border-color: #e9b56a;
+  --embed-border-color: var(--zacess-accent);
   --embed-border-start: 3px solid var(--embed-border-color);
   --embed-actions-background: #2c241f;
   --embed-action-color: #e5d5b6;
@@ -638,7 +642,7 @@
   --metadata-border-color: #988c7e;
   --metadata-divider-color: #988c7e;
   --metadata-divider-color-hover: #988c7e;
-  --metadata-divider-color-focus: #e9b56a;
+  --metadata-divider-color-focus: var(--zacess-accent);
   --metadata-property-background-active: #3f3328;
   --metadata-label-background-active: #3f3328;
   --metadata-label-text-color: #cabca9;
@@ -656,9 +660,9 @@
   --table-text-color: #e5d5b6;
   --table-row-background-hover: #36322d;
   --table-selection: #2c465c;
-  --table-selection-border-color: #e9b56a;
+  --table-selection-border-color: var(--zacess-accent);
   --table-drag-handle-color: #cabca9;
-  --table-drag-handle-background-active: #e9b56a;
+  --table-drag-handle-background-active: var(--zacess-accent);
   --table-drag-handle-color-active: #211b17;
   --table-add-button-border-color: #988c7e;
   --callout-border-width: 1px;
@@ -675,14 +679,14 @@
   --callout-success: #8ec171;
   --callout-summary: #71c0b6;
   --callout-tip: #71c0b6;
-  --callout-todo: #e9b56a;
+  --callout-todo: var(--zacess-accent);
   --callout-warning: #fac97c;
   --callout-quote: #cabca9;
   --graph-text: #e5d5b6;
   --graph-line: #cabca9;
   --graph-node: #e9b56a;
   --graph-node-unresolved: #e5d5b6;
-  --graph-node-focused: #f5e9a3;
+  --graph-node-focused: var(--zacess-highlight);
   --graph-node-tag: #8ec171;
   --graph-node-attachment: #fac97c;
   --canvas-background: #211b17;
@@ -724,7 +728,7 @@
   --pdf-shadow: 0 0 0 1px var(--background-modifier-border);
   --pdf-spread-shadow: 0 0 0 1px var(--background-modifier-border);
   --pdf-thumbnail-shadow: 0 0 0 1px var(--background-modifier-border);
-  --sync-avatar-color-current-user: #e9b56a;
+  --sync-avatar-color-current-user: var(--zacess-accent);
   --sync-avatar-color-1: #f5a19e;
   --sync-avatar-color-2: #fac97c;
   --sync-avatar-color-3: #d2bcef;
@@ -740,7 +744,7 @@
   --mermaid-surface: #1a1512;
   --mermaid-surface-alt: #2c241f;
   --mermaid-border-color: #988c7e;
-  --mermaid-accent: #e9b56a;
+  --mermaid-accent: var(--zacess-accent);
   --mermaid-critical: #f5a19e;
   --mermaid-error: #f5a19e;
   --mermaid-color-1: #aad3f1;

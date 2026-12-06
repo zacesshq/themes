@@ -276,6 +276,11 @@ for (const target of OBSIDIAN_THEMES) {
     }
     const vars = {};
     for (const [, name, value] of block[1].matchAll(/^ {2}--([a-z0-9-]+): ([^;]+);$/gm)) vars[name] = value;
+    // a variable that only points at the accent or the highlight is measured as the colour it resolves to
+    for (const [name, value] of Object.entries(vars)) {
+      const target = /^var\(--(zacess-accent|zacess-highlight)\)$/.exec(value);
+      if (target) vars[name] = vars[target[1]];
+    }
     obsidianBlocks.set(themeId, { file, mode, vars });
   }
 }

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Zacess High Contrast Light",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Black on white with strong dark borders and focus outlines, for the highest contrast on a light screen.",
   "homepage_url": "https://github.com/zacesshq/themes",
   "icons": {

@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-06
+
+### Added
+
+- Two variables recolour an Obsidian theme from a CSS snippet: `--zacess-accent` and `--zacess-highlight`. Every place a theme draws its accent points at the first. The find match outline and the focused graph node point at the second, as do the cursor and the focus ring in the looks that already draw them in that colour. Each default is the theme's current colour, so nothing changes until a snippet sets one. Before this, recolouring a theme meant overriding about 60 variables. The idea came from a reader who needs high contrast but finds the default yellow straining ([discussion 17](https://github.com/orgs/zacesshq/discussions/17)).
+- `editors/obsidian/README.md` has a guide with the snippet, what each variable covers and each look's defaults. Each of the five theme READMEs links to it.
+
+### Changed
+
+- `npm run check` resolves a variable that points at the accent or the highlight before it measures it, so every Obsidian pair is still measured on the colour it shows by default.
+
 ## [1.1.0] - 2026-12-06
 
 ### Fixed
@@ -286,7 +297,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - SVG previews drawn as real text and the data for the themes page on the Zacess website.
 - CI that runs the checks, proves the committed files are current, packages the VS Code extension and builds the JetBrains plugin. A release workflow that attaches the `.vsix`, the JetBrains zip and an Obsidian zip to each GitHub release and publishes to each marketplace once its token is set.
 
-[Unreleased]: https://github.com/zacesshq/themes/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/zacesshq/themes/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/zacesshq/themes/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/zacesshq/themes/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/zacesshq/themes/compare/v0.12.1...v1.0.0
 [0.12.1]: https://github.com/zacesshq/themes/compare/v0.12.0...v0.12.1

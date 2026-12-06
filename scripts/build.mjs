@@ -830,7 +830,17 @@ function obsidianVars(theme) {
   // draws one as text keeps the text floor
   const extended = { red: u.error, orange: u.warning, yellow: s.number, green: s.added, cyan: s.type, blue: u.info, purple: s.property, pink: s.regex };
   const tint = (colour) => obsidianTint(colour, u.background, u.foreground, rulesFor(palette, theme).textContrast);
+  // two variables a reader can set in a CSS snippet to recolour the theme: the accent and the
+  // highlight, which is the find outline and whatever else the theme draws in that same colour.
+  // A variable points at one of them only where its own colour is that default, so nothing
+  // changes for anyone who sets neither
+  const ACCENT = "var(--zacess-accent)";
+  const HIGHLIGHT = "var(--zacess-highlight)";
+  const highlightVar = (colour) => (colour === u.findMatchBorder ? HIGHLIGHT : colour);
+  const focusVar = (colour) => (colour === u.accent ? ACCENT : highlightVar(colour));
   const vars = [
+    ["--zacess-accent", u.accent],
+    ["--zacess-highlight", u.findMatchBorder],
     ["color-scheme", theme.appearance],
     // the base scale, which Obsidian derives form fields and many panels from
     ["--color-base-00", u.background],
@@ -847,9 +857,9 @@ function obsidianVars(theme) {
     ["--color-base-100", u.foreground],
     // the accent is set directly, so the accent colour picker in Obsidian's settings cannot lower
     // a measured pair
-    ["--color-accent", u.accent],
-    ["--color-accent-1", u.accent],
-    ["--color-accent-2", u.accent],
+    ["--color-accent", ACCENT],
+    ["--color-accent-1", ACCENT],
+    ["--color-accent-2", ACCENT],
     ["--color-red", extended.red],
     ["--color-orange", extended.orange],
     ["--color-yellow", extended.yellow],
@@ -867,7 +877,7 @@ function obsidianVars(theme) {
     ["--background-modifier-active-hover", u.listSelection],
     ["--background-modifier-border", u.border],
     ["--background-modifier-border-hover", u.border],
-    ["--background-modifier-border-focus", u.borderActive],
+    ["--background-modifier-border-focus", focusVar(u.borderActive)],
     ["--background-modifier-error", u.error],
     ["--background-modifier-error-hover", u.error],
     ["--background-modifier-warning", u.warning],
@@ -879,8 +889,8 @@ function obsidianVars(theme) {
     // interactive
     ["--interactive-normal", u.surfaceAlt],
     ["--interactive-hover", u.lineHighlight],
-    ["--interactive-accent", u.accent],
-    ["--interactive-accent-hover", u.accent],
+    ["--interactive-accent", ACCENT],
+    ["--interactive-accent-hover", ACCENT],
     // text
     ["--text-normal", u.foreground],
     ["--text-muted", u.muted],
@@ -890,11 +900,11 @@ function obsidianVars(theme) {
     ["--text-success", s.added],
     ["--text-warning", u.warning],
     ["--text-error", u.error],
-    ["--text-accent", u.accent],
-    ["--text-accent-hover", u.accent],
+    ["--text-accent", ACCENT],
+    ["--text-accent-hover", ACCENT],
     ["--text-selection", u.selection],
     ["--text-highlight-bg", u.findMatch],
-    ["--caret-color", u.cursor],
+    ["--caret-color", highlightVar(u.cursor)],
     ["--bold-color", u.foreground],
     ["--italic-color", u.foreground],
     // the text on an error, warning or success fill
@@ -902,10 +912,10 @@ function obsidianVars(theme) {
     // the marks the checks read back: the current line, the find match outline, the word and
     // bracket outline, the focus ring and the active tab
     ["--zacess-line-highlight", u.lineHighlight],
-    ["--zacess-find-border", u.findMatchBorder],
+    ["--zacess-find-border", HIGHLIGHT],
     ["--zacess-match-outline", outline],
-    ["--zacess-focus", u.borderActive],
-    ["--zacess-active-tab", u.borderActive],
+    ["--zacess-focus", focusVar(u.borderActive)],
+    ["--zacess-active-tab", focusVar(u.borderActive)],
     // highlights: ==marked== text takes the find match fill, the six named colours a measured tint
     ["--highlight-background", u.findMatch],
     ["--highlight-background-red", tint(extended.red)],
@@ -917,13 +927,13 @@ function obsidianVars(theme) {
     // icons
     ["--icon-color", u.muted],
     ["--icon-color-hover", u.foreground],
-    ["--icon-color-active", u.accent],
+    ["--icon-color-active", ACCENT],
     ["--icon-color-focused", u.foreground],
     ["--icon-opacity", "1"],
     ["--icon-opacity-hover", "1"],
     ["--icon-opacity-active", "1"],
     ["--collapse-icon-color", u.muted],
-    ["--collapse-icon-color-collapsed", u.accent],
+    ["--collapse-icon-color-collapsed", ACCENT],
     // inputs, buttons and dropdowns draw their edge from the input shadow, so it is a real border
     ["--input-shadow", "0 0 0 1px var(--background-modifier-border)"],
     ["--input-shadow-hover", "0 0 0 1px var(--background-modifier-border-hover)"],
@@ -935,8 +945,8 @@ function obsidianVars(theme) {
     ["--search-clear-button-color", u.muted],
     ["--search-result-background", u.background],
     // checkboxes and toggles
-    ["--checkbox-color", u.accent],
-    ["--checkbox-color-hover", u.accent],
+    ["--checkbox-color", ACCENT],
+    ["--checkbox-color-hover", ACCENT],
     ["--checkbox-marker-color", u.accentForeground],
     ["--checkbox-border-color", u.border],
     ["--checkbox-border-color-hover", u.foreground],
@@ -945,7 +955,7 @@ function obsidianVars(theme) {
     ["--toggle-thumb-color", u.background],
     // sliders
     ["--slider-track-background", u.border],
-    ["--slider-fill-background", u.accent],
+    ["--slider-fill-background", ACCENT],
     ["--slider-thumb-background", u.background],
     ["--slider-thumb-background-hover", u.background],
     ["--slider-thumb-border-color", u.foreground],
@@ -965,13 +975,13 @@ function obsidianVars(theme) {
     ["--nav-item-color-hover", u.foreground],
     ["--nav-item-color-active", u.foreground],
     ["--nav-item-color-selected", u.foreground],
-    ["--nav-item-color-highlighted", u.accent],
+    ["--nav-item-color-highlighted", ACCENT],
     ["--nav-item-background-hover", u.lineHighlight],
     ["--nav-item-background-active", u.listSelection],
     ["--nav-item-background-selected", u.listSelection],
     ["--nav-indentation-guide-color", u.indentGuide],
     ["--nav-collapse-icon-color", u.foreground],
-    ["--nav-collapse-icon-color-collapsed", u.accent],
+    ["--nav-collapse-icon-color-collapsed", ACCENT],
     ["--nav-heading-color", u.foreground],
     ["--nav-heading-color-hover", u.foreground],
     ["--nav-heading-color-collapsed", u.muted],
@@ -987,7 +997,7 @@ function obsidianVars(theme) {
     ["--tab-text-color-active", u.foreground],
     ["--tab-text-color-focused", u.muted],
     ["--tab-text-color-focused-active", u.foreground],
-    ["--tab-text-color-focused-highlighted", u.accent],
+    ["--tab-text-color-focused-highlighted", ACCENT],
     ["--tab-text-color-focused-active-current", u.foreground],
     ["--tab-container-background", u.surface],
     ["--tab-divider-color", u.border],
@@ -1002,7 +1012,7 @@ function obsidianVars(theme) {
     ["--ribbon-background", u.surface],
     ["--ribbon-background-collapsed", u.background],
     ["--divider-color", u.border],
-    ["--divider-color-hover", u.accent],
+    ["--divider-color-hover", ACCENT],
     ["--status-bar-background", u.surface],
     ["--status-bar-border-color", u.border],
     ["--status-bar-text-color", u.foreground],
@@ -1063,8 +1073,8 @@ function obsidianVars(theme) {
     ["--link-unresolved-decoration-color", u.link],
     ["--list-marker-color", u.muted],
     ["--list-marker-color-hover", u.foreground],
-    ["--list-marker-color-collapsed", u.accent],
-    ["--blockquote-border-color", u.accent],
+    ["--list-marker-color-collapsed", ACCENT],
+    ["--blockquote-border-color", ACCENT],
     ["--blockquote-border-thickness", "3px"],
     ["--blockquote-color", u.foreground],
     ["--hr-color", u.border],
@@ -1090,15 +1100,15 @@ function obsidianVars(theme) {
     ["--zacess-code-invalid", s.invalid],
     ["--zacess-added", s.added],
     ["--zacess-removed", s.removed],
-    ["--tag-color", u.accent],
-    ["--tag-color-hover", u.accent],
+    ["--tag-color", ACCENT],
+    ["--tag-color-hover", ACCENT],
     ["--tag-decoration-hover", "underline"],
     ["--tag-background", u.surface],
     ["--tag-background-hover", u.surfaceAlt],
     ["--tag-border-color", u.border],
     ["--tag-border-color-hover", u.foreground],
     ["--tag-border-width", "1px"],
-    ["--embed-border-color", u.accent],
+    ["--embed-border-color", ACCENT],
     ["--embed-border-start", "3px solid var(--embed-border-color)"],
     ["--embed-actions-background", u.surfaceAlt],
     ["--embed-action-color", u.foreground],
@@ -1110,7 +1120,7 @@ function obsidianVars(theme) {
     ["--metadata-border-color", u.border],
     ["--metadata-divider-color", u.border],
     ["--metadata-divider-color-hover", u.border],
-    ["--metadata-divider-color-focus", u.borderActive],
+    ["--metadata-divider-color-focus", focusVar(u.borderActive)],
     ["--metadata-property-background-active", u.listSelection],
     ["--metadata-label-background-active", u.listSelection],
     ["--metadata-label-text-color", u.muted],
@@ -1129,9 +1139,9 @@ function obsidianVars(theme) {
     ["--table-text-color", u.foreground],
     ["--table-row-background-hover", u.lineHighlight],
     ["--table-selection", u.selection],
-    ["--table-selection-border-color", u.accent],
+    ["--table-selection-border-color", ACCENT],
     ["--table-drag-handle-color", u.muted],
-    ["--table-drag-handle-background-active", u.accent],
+    ["--table-drag-handle-background-active", ACCENT],
     ["--table-drag-handle-color-active", u.accentForeground],
     ["--table-add-button-border-color", u.border],
     // callouts: each type keeps its own colour for the icon, the title and the border; the fill is
@@ -1150,7 +1160,7 @@ function obsidianVars(theme) {
     ["--callout-success", s.added],
     ["--callout-summary", s.type],
     ["--callout-tip", s.type],
-    ["--callout-todo", u.accent],
+    ["--callout-todo", ACCENT],
     ["--callout-warning", u.warning],
     ["--callout-quote", u.muted],
     // graph view: Obsidian reads each colour from the --graph-* variables through its
@@ -1160,7 +1170,7 @@ function obsidianVars(theme) {
     ["--graph-line", u.muted],
     ["--graph-node", outline],
     ["--graph-node-unresolved", u.foreground],
-    ["--graph-node-focused", u.findMatchBorder],
+    ["--graph-node-focused", HIGHLIGHT],
     ["--graph-node-tag", s.added],
     ["--graph-node-attachment", u.warning],
     // canvas
@@ -1206,7 +1216,7 @@ function obsidianVars(theme) {
     ["--pdf-spread-shadow", "0 0 0 1px var(--background-modifier-border)"],
     ["--pdf-thumbnail-shadow", "0 0 0 1px var(--background-modifier-border)"],
     // Sync avatars
-    ["--sync-avatar-color-current-user", u.accent],
+    ["--sync-avatar-color-current-user", ACCENT],
     ["--sync-avatar-color-1", extended.red],
     ["--sync-avatar-color-2", extended.orange],
     ["--sync-avatar-color-3", extended.yellow],
@@ -1223,7 +1233,7 @@ function obsidianVars(theme) {
     ["--mermaid-surface", u.surface],
     ["--mermaid-surface-alt", u.surfaceAlt],
     ["--mermaid-border-color", u.border],
-    ["--mermaid-accent", u.accent],
+    ["--mermaid-accent", ACCENT],
     ["--mermaid-critical", u.error],
     ["--mermaid-error", u.error],
     ["--mermaid-color-1", extended.blue],

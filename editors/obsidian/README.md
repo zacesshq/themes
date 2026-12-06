@@ -51,6 +51,50 @@ through, callouts keep their icon and every control shows a focus ring.
 `npm run check` reads every theme's light and dark blocks back out of its `theme.css` and measures
 each of those pairs, so a colour below its floor cannot be committed.
 
+## Changing the accent and the highlight
+
+Two variables recolour a theme without touching anything else. Put them in a CSS snippet
+(**Settings**, **Appearance**, **CSS snippets**) for the mode you use:
+
+```css
+.theme-dark.theme-dark.theme-dark {
+  --zacess-accent: #ff6a00;
+  --zacess-highlight: #ff3df2;
+}
+
+.theme-light.theme-light.theme-light {
+  --zacess-accent: #b04700;
+  --zacess-highlight: #b8007f;
+}
+```
+
+- `--zacess-accent` is the colour of buttons, toggles, checkboxes, sliders, tags, the collapsed
+  markers, quote and embed bars and the other places a theme uses its one accent.
+- `--zacess-highlight` is the outline of a find match and the focused node in the graph. Where a
+  theme already draws the cursor or the focus ring in that same colour, they follow it too.
+
+Each theme's defaults are its current colours, so nothing changes until a snippet sets one:
+
+| Look | Accent | Highlight | Focus ring and active tab follow | Cursor follows the highlight |
+| --- | --- | --- | --- | --- |
+| Zacess Light | `#0049a3` | `#111111` | accent | yes |
+| Zacess Dark | `#8cbcff` | `#ffd400` | accent | yes |
+| Zacess Yellow on Black | `#ffeb3b` | `#ffffff` | accent | yes |
+| Zacess Cream | `#004498` | `#000000` | accent | yes |
+| Zacess High Contrast Dark | `#f5c400` | `#f5c400` | accent | yes |
+| Zacess High Contrast Light | `#003d99` | `#000000` | accent | yes |
+| Zacess Deep Contrast Dark | `#00ffff` | `#ffff00` | highlight | yes |
+| Zacess Deep Contrast Light | `#0f4a85` | `#b5200d` | highlight | no |
+| Zacess Warm Dark | `#e9b56a` | `#f5e9a3` | accent | no |
+| Zacess Warm Light | `#6d3b02` | `#2c1501` | accent | no |
+
+Links, the fill behind a find match and the text drawn on an accent button keep their own colours.
+
+> [!NOTE]
+> The contrast figures these themes promise are measured on the default colours. A colour set in a
+> snippet is not checked, so measure it against the page and the panels before relying on it:
+> 3:1 for an outline and the theme's text floor wherever the accent is drawn as text.
+
 ## Upgrading from an earlier release
 
 Releases before 0.9.0 shipped one theme with the other looks behind the Style Settings plugin. That

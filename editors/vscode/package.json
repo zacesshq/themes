@@ -2,7 +2,7 @@
   "name": "zacess-themes",
   "displayName": "Zacess Themes",
   "description": "Ten accessible code themes: four matching the Zacess reader (Light, Dark, Yellow on Black for low vision and Cream for dyslexia), four maximum contrast themes (High Contrast Dark, High Contrast Light, Deep Contrast Dark and Deep Contrast Light) and the gentler Warm Dark and Warm Light. Every text and syntax colour keeps 7:1 contrast on the background (4.5:1 in the Warm pair) and selections stand out in a colour of their own.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "publisher": "zacess",
   "license": "MIT",
   "icon": "icon.png",
