@@ -131,7 +131,8 @@ highlighting follow the active theme, see [docs/shell-colours.md](docs/shell-col
 
 One palette, [`palette/zacess.json`](palette/zacess.json), holds every colour. `npm run build` writes
 every editor's files from it, `npm run check` measures them against the floors and `npm run preview`
-draws the images above. The pipeline and the repository layout are in
+draws the images above. `npm run audit` measures the VS Code themes a second time with an independent
+tool. The pipeline and the repository layout are in
 [docs/how-it-works.md](docs/how-it-works.md).
 
 ## Contributing

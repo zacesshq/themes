@@ -43,10 +43,11 @@ each need every syntax colour at 4.5:1 over them.
   the theme's one accent, so the place the reader is working stands out. The two Deep Contrast
   themes frame areas in a strong colour instead, cyan on black and navy on white, with focus in
   yellow and red.
-- Every terminal colour in a dark theme keeps 7:1 on the terminal background. In the light themes
-  the twelve coloured slots use the 4.5:1 terminal allowance, listed in `terminal.dim` and named
-  under [Terminal colours](#terminal-colours), so they stay vivid. Every code colour in every theme
-  keeps 7:1 or more.
+- Every terminal colour in a dark theme keeps 7:1 on the terminal background, as does every one in
+  Zacess High Contrast Light and Zacess Deep Contrast Light. In Zacess Light and Zacess Cream the
+  twelve coloured slots use the 4.5:1 terminal allowance, listed in `terminal.dim` and named under
+  [Terminal colours](#terminal-colours), so they stay vivid. Every code colour in every theme keeps
+  its text floor or more.
 - Coloured terminal output never blends into normal terminal text. Each ANSI colour differs from the
   terminal's default text by at least 0.05 in tone or by at least 0.04 in OKLab both in normal
   vision and under simulated protanopia, deuteranopia and tritanopia. The slots that stand for the
@@ -84,6 +85,29 @@ then compared in OKLab. The 0.04 floor was chosen so the difference is plainly v
 not only measurable. A simulation is a model: real colour vision varies from person to person, which
 is why font styles carry meaning too.
 
+## The independent audit
+
+The checks above are our own, so the VS Code themes are also measured by a tool we did not write:
+[vscode-theme-audit](https://github.com/mickaellherminez/vscode-theme-audit) by Mickaël Lherminez,
+pinned at 0.3.0. It reads the ten theme files as VS Code would. It checks the WCAG contrast of the
+text and marks an editor draws. It also asks that 37 pairs of colours a reader has to tell apart
+stay at least 7 apart in CIEDE2000, in normal vision and under simulated protanopia, deuteranopia
+and tritanopia. `npm run audit` runs it and CI fails on any failure.
+
+All ten themes pass with no failures. Two results are set aside in
+`editors/vscode/.vscode-theme-audit.json`, each with its reason:
+
+- **Text on an unfocused selection, in the five high contrast themes.** VS Code draws the selected
+  text colour on an unfocused selection in a high contrast theme, so that text is measured by the
+  selected text check and passes it.
+- **The selection against the current line, in Zacess Warm Light.** The background only selection
+  is blue and the current line is a warm grey of the same lightness, so the two differ by hue and
+  not by contrast. They stay 0.08 apart in OKLab in normal vision and under each simulation. A
+  reader with no colour vision cannot tell them apart by fill alone, so this is a known limit.
+
+The audit reports greyscale (achromatopsia) as information only. Tone difference and font style
+carry the difference there, as described above.
+
 ## Selection
 
 Each theme has two selection colours, both from its own palette. Every editor and terminal uses the
@@ -110,10 +134,10 @@ selection's lightness, so the checks work out which one it draws and hold that t
 | Selected text on the selection block | 7:1, 4.5:1 in Warm Dark and Warm Light | `#ffffff` on `#0150b2`, 7.5:1 | `#121212` on `#4fbdff`, 8.9:1 | `#000000` on `#09bcc4`, 9.0:1 | `#fdf6e3` on `#7401ca`, 7.4:1 | `#000000` on `#bf96ff`, 9.0:1 | `#ffffff` on `#015f5e`, 7.5:1 | `#000000` on `#ff70ff`, 9.0:1 | `#ffffff` on `#990098`, 7.4:1 | `#211b17` on `#7abad3`, 7.9:1 | `#f4ead5` on `#215779`, 6.5:1 |
 | The block on the background | 3:1 | 7.5:1 | 8.9:1 | 9.0:1 | 7.4:1 | 9.0:1 | 7.5:1 | 9.0:1 | 7.4:1 | 7.9:1 | 6.5:1 |
 | Windows Terminal's own black or white text on the block | 7:1, 4.5:1 in Warm Dark and Warm Light | `#ffffff` 7.5:1 | `#000000` 10.0:1 | `#000000` 9.0:1 | `#ffffff` 8.0:1 | `#000000` 9.0:1 | `#ffffff` 7.5:1 | `#000000` 9.0:1 | `#ffffff` 7.4:1 | `#000000` 9.7:1 | `#ffffff` 7.7:1 |
-| Background only selection on the background | none, explained below | `#9bc3ff` 1.8:1 | `#004769` 1.8:1 | `#024b4e` 2.1:1 | `#c8a9ff` 1.8:1 | `#6501ae` 2.1:1 | `#00d3d0` 1.8:1 | `#720072` 1.9:1 | `#ffbcfa` 1.5:1 | `#2c465c` 1.7:1 | `#a0d2fe` 1.3:1 |
-| Lowest syntax colour over it | 4.5:1 | 4.5:1 (comment) | 4.5:1 (comment) | 4.6:1 (comment) | 4.5:1 (added) | 4.5:1 (comment) | 4.6:1 (comment) | 4.6:1 (property) | 5.0:1 (number) | 4.6:1 (type) | 4.5:1 (added) |
-| Plain text over it | 7:1, 4.5:1 in Warm Dark and Warm Light | 10.4:1 | 9.1:1 | 8.1:1 | 10.5:1 | 9.6:1 | 11.2:1 | 10.7:1 | 13.8:1 | 6.7:1 | 9.3:1 |
-| Muted text and links over it | 4.5:1 | 4.6:1 | 5.1:1 | 6.3:1 | 4.6:1 | 5.8:1 | 5.2:1 | 4.6:1 | 4.6:1 | 5.2:1 | 5.7:1 |
+| Background only selection on the background | none, explained below | `#9bc3ff` 1.8:1 | `#004769` 1.8:1 | `#024b4e` 2.1:1 | `#c8a9ff` 1.8:1 | `#6501ae` 2.1:1 | `#00d3d0` 1.8:1 | `#720072` 1.9:1 | `#ffbcfa` 1.5:1 | `#2c465c` 1.7:1 | `#9dcffb` 1.3:1 |
+| Lowest syntax colour over it | 4.5:1 | 4.5:1 (comment) | 4.6:1 (removed) | 4.6:1 (comment) | 4.5:1 (added) | 4.5:1 (comment) | 4.6:1 (comment) | 4.6:1 (property) | 5.0:1 (number) | 4.6:1 (type) | 4.5:1 (attribute) |
+| Plain text over it | 7:1, 4.5:1 in Warm Dark and Warm Light | 10.4:1 | 9.1:1 | 8.1:1 | 10.5:1 | 9.6:1 | 11.2:1 | 10.7:1 | 13.8:1 | 6.7:1 | 9.0:1 |
+| Muted text and links over it | 4.5:1 | 4.6:1 | 5.1:1 | 6.3:1 | 4.6:1 | 5.8:1 | 5.2:1 | 4.6:1 | 4.6:1 | 5.2:1 | 5.6:1 |
 | Closest fill, least OKLab distance in normal vision and the three simulations | 0.08 | 0.092 (selection block and a find match) | 0.080 (selection block and a find match) | 0.096 (selection block and undefined) | 0.095 (background only selection and the current line) | 0.089 (background only selection and a find match) | 0.091 (background only selection and the current line) | 0.087 (selection block and a find match) | 0.082 (selection block and a find match) | 0.082 (background only selection and the current line) | 0.086 (selection block and a find match) |
 <!-- selection detail end -->
 
@@ -192,12 +216,12 @@ every file that ships it, so no editor can draw a colour the checks did not meas
 | Terminal cursor and the character under it | 7:1, 4.5:1 in Warm Dark and Warm Light | `#111111` 18.8:1, text 18.8:1 | `#ffd400` 13.0:1, text 13.0:1 | `#ffeb3b` 17.1:1, text 17.1:1 | `#000000` 19.4:1, text 19.4:1 | `#f5c400` 12.7:1, text 12.7:1 | `#000000` 21.0:1, text 21.0:1 | `#ffff00` 19.5:1, text 19.5:1 | `#000000` 21.0:1, text 21.0:1 | `#fec9a7` 11.4:1, text 11.4:1 | `#5b1301` 11.4:1, text 11.4:1 |
 | Terminal cursor and its closest fill, least OKLab distance | 0.08 | 0.312 (the selection block) | 0.223 (the selection block) | 0.242 (the selection block) | 0.460 (the selection block) | 0.125 (the selection block) | 0.436 (the selection block) | 0.251 (the selection block) | 0.446 (the selection block) | 0.118 (the selection block) | 0.176 (the selection block) |
 | Current line on the background | 1.3:1 | `#d6dde8` 1.3:1 | `#2f2f2f` 1.3:1 | `#262626` 1.3:1 | `#c8dadd` 1.3:1 | `#262626` 1.3:1 | `#c3e5fe` 1.3:1 | `#262626` 1.3:1 | `#c8debd` 1.4:1 | `#36322d` 1.3:1 | `#d0cec0` 1.3:1 |
-| Lowest syntax colour over the current line | 4.5:1 | 6.0:1 (comment) | 6.1:1 (comment) | 7.0:1 (comment) | 6.2:1 (added) | 7.1:1 (comment) | 6.5:1 (comment) | 6.4:1 (property) | 5.3:1 (number) | 6.0:1 (type) | 4.5:1 (added) |
+| Lowest syntax colour over the current line | 4.5:1 | 6.0:1 (comment) | 6.2:1 (removed) | 7.0:1 (comment) | 6.2:1 (added) | 7.1:1 (comment) | 6.5:1 (comment) | 6.4:1 (property) | 5.3:1 (number) | 6.0:1 (type) | 4.6:1 (added) |
 | Plain text over the current line | 7:1, 4.5:1 in Warm Dark and Warm Light | 13.8:1 | 12.2:1 | 12.3:1 | 14.5:1 | 15.1:1 | 15.9:1 | 15.1:1 | 14.6:1 | 8.7:1 | 9.4:1 |
 | Current line and the find match, least OKLab distance | 0.08 | 0.092 | 0.080 | 0.101 | 0.101 | 0.096 | 0.136 | 0.087 | 0.082 | 0.086 | 0.086 |
 | Find match on the background | none, it carries a border | `#ffd400` 1.4:1 | `#4d4000` 1.8:1 | `#4b3a00` 1.9:1 | `#ffd400` 1.3:1 | `#493900` 1.8:1 | `#ffd400` 1.4:1 | `#453800` 1.8:1 | `#fff1a0` 1.1:1 | `#5f3e02` 1.7:1 | `#fdc436` 1.3:1 |
 | Plain text over the find match | 7:1, 4.5:1 in Warm Dark and Warm Light | 13.1:1 | 9.4:1 | 9.0:1 | 14.6:1 | 11.2:1 | 14.6:1 | 11.5:1 | 18.3:1 | 6.6:1 | 9.3:1 |
-| Lowest syntax colour over the find match | 4.5:1 | 5.7:1 (comment) | 4.7:1 (comment) | 5.1:1 (comment) | 6.3:1 (added) | 5.3:1 (comment) | 6.0:1 (comment) | 4.9:1 (property) | 6.7:1 (number) | 4.5:1 (type) | 4.5:1 (added) |
+| Lowest syntax colour over the find match | 4.5:1 | 5.7:1 (comment) | 4.7:1 (removed) | 5.1:1 (comment) | 6.3:1 (added) | 5.3:1 (comment) | 6.0:1 (comment) | 4.9:1 (property) | 6.7:1 (number) | 4.5:1 (type) | 4.6:1 (added) |
 | Find match border on the match, the background and the current line | 3:1 | `#111111` 13.1:1 | `#ffd400` 7.1:1 | `#ffffff` 11.0:1 | `#000000` 14.5:1 | `#f5c400` 6.8:1 | `#000000` 14.6:1 | `#ffff00` 10.7:1 | `#b5200d` 4.6:1 | `#f5e9a3` 7.8:1 | `#2c1501` 10.8:1 |
 | Word and bracket outlines on the background and the current line | 3:1 | `#707070` and `#0049a3`, 3.6:1 | `#7a7a7a` and `#8cbcff`, 3.1:1 | `#7a7a7a` and `#ffeb3b`, 3.5:1 | `#6e6555` and `#004498`, 3.9:1 | `#a6a6a6` and `#8fd0ff`, 6.2:1 | `#262626` and `#003d99`, 7.5:1 | `#00ffff` and `#00ffff`, 12.0:1 | `#0f4a85` and `#0f4a85`, 6.2:1 | `#988c7e` and `#e9b56a`, 3.8:1 | `#7e6f5f` and `#6d3b02`, 3.0:1 |
 | Word and bracket outlines and the find match outline, least OKLab distance | 0.08 | 0.282 | 0.191 | 0.096 | 0.426 | 0.141 | 0.268 | 0.181 | 0.181 | 0.122 | 0.169 |
@@ -210,25 +234,25 @@ Each cell gives the colour, its contrast on the background, its lowest contrast 
 
 | Token | Style | Zacess Light | Zacess Dark | Zacess Yellow on Black | Zacess Cream | Zacess High Contrast Dark | Zacess High Contrast Light | Zacess Deep Contrast Dark | Zacess Deep Contrast Light | Zacess Warm Dark | Zacess Warm Light |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| foreground | regular | `#111111` 18.8:1, 16.3:1, 13.8:1, 10.4:1 | `#f5f5f5` 17.1:1, 14.1:1, 12.2:1, 9.1:1 | `#ffeb3b` 17.1:1, 12.4:1, 12.3:1, 8.1:1 | `#000000` 19.4:1, 16.9:1, 14.5:1, 10.5:1 | `#ffffff` 21.0:1, 15.0:1, 15.1:1, 9.6:1 | `#000000` 21.0:1, 17.3:1, 15.9:1, 11.2:1 | `#ffffff` 21.0:1, 16.5:1, 15.1:1, 10.7:1 | `#000000` 21.0:1, 19.2:1, 14.6:1, 13.8:1 | `#e5d5b6` 11.7:1, 8.4:1, 8.7:1, 6.7:1 | `#342410` 12.5:1, 10.4:1, 9.4:1, 9.3:1 |
-| keyword | bold | `#59029f` 10.8:1, 9.3:1, 7.9:1, 6.0:1 | `#d3bdff` 11.1:1, 9.1:1, 7.9:1, 5.9:1 | `#ffffff` 21.0:1, 15.2:1, 15.1:1, 9.9:1 | `#530093` 10.8:1, 9.4:1, 8.1:1, 5.9:1 | `#f5c400` 12.7:1, 9.1:1, 9.2:1, 5.8:1 | `#4b0091` 12.2:1, 10.1:1, 9.3:1, 6.5:1 | `#67aeff` 9.0:1, 7.1:1, 6.5:1, 4.6:1 | `#002ec2` 9.6:1, 8.8:1, 6.7:1, 6.3:1 | `#f69d74` 8.0:1, 5.8:1, 6.0:1, 4.6:1 | `#832a01` 7.6:1, 6.3:1, 5.7:1, 5.7:1 |
-| control | bold | `#5e003c` 13.6:1, 11.7:1, 9.9:1, 7.5:1 | `#ffd2e6` 13.9:1, 11.4:1, 9.9:1, 7.4:1 | `#0cedf6` 14.4:1, 10.4:1, 10.4:1, 6.8:1 | `#550036` 13.5:1, 11.7:1, 10.0:1, 7.3:1 | `#ffcdf0` 15.2:1, 10.8:1, 10.9:1, 7.0:1 | `#8a0046` 9.6:1, 8.0:1, 7.3:1, 5.1:1 | `#ffabfd` 12.4:1, 9.8:1, 9.0:1, 6.3:1 | `#950094` 7.7:1, 7.1:1, 5.4:1, 5.1:1 | `#ffafc0` 9.8:1, 7.0:1, 7.3:1, 5.6:1 | `#760244` 9.4:1, 7.8:1, 7.1:1, 7.0:1 |
-| function | regular | `#0049a3` 8.4:1, 7.3:1, 6.1:1, 4.6:1 | `#84b7fa` 9.0:1, 7.4:1, 6.4:1, 4.8:1 | `#88c3ff` 11.2:1, 8.1:1, 8.1:1, 5.3:1 | `#004498` 8.5:1, 7.4:1, 6.3:1, 4.6:1 | `#8fd0ff` 12.6:1, 9.0:1, 9.1:1, 5.8:1 | `#00347f` 11.6:1, 9.6:1, 8.8:1, 6.2:1 | `#ffdf5a` 15.9:1, 12.5:1, 11.4:1, 8.1:1 | `#824100` 7.7:1, 7.1:1, 5.4:1, 5.1:1 | `#ffe8a1` 14.0:1, 10.0:1, 10.4:1, 8.0:1 | `#744f01` 6.1:1, 5.1:1, 4.6:1, 4.5:1 |
-| type | regular | `#003737` 13.1:1, 11.3:1, 9.5:1, 7.2:1 | `#03dedd` 11.1:1, 9.1:1, 7.9:1, 5.9:1 | `#e5c7ff` 13.9:1, 10.1:1, 10.0:1, 6.5:1 | `#003232` 12.9:1, 11.2:1, 9.6:1, 7.0:1 | `#00f4e0` 15.0:1, 10.7:1, 10.8:1, 6.9:1 | `#004f4e` 9.4:1, 7.8:1, 7.1:1, 5.0:1 | `#00ebb1` 13.5:1, 10.6:1, 9.7:1, 6.9:1 | `#003a39` 12.6:1, 11.5:1, 8.7:1, 8.3:1 | `#71c0b6` 8.0:1, 5.7:1, 6.0:1, 4.6:1 | `#045247` 7.6:1, 6.3:1, 5.7:1, 5.7:1 |
-| variable | regular | `#111111` 18.8:1, 16.3:1, 13.8:1, 10.4:1 | `#f5f5f5` 17.1:1, 14.1:1, 12.2:1, 9.1:1 | `#ffeb3b` 17.1:1, 12.4:1, 12.3:1, 8.1:1 | `#000000` 19.4:1, 16.9:1, 14.5:1, 10.5:1 | `#ffffff` 21.0:1, 15.0:1, 15.1:1, 9.6:1 | `#000000` 21.0:1, 17.3:1, 15.9:1, 11.2:1 | `#ffffff` 21.0:1, 16.5:1, 15.1:1, 10.7:1 | `#000000` 21.0:1, 19.2:1, 14.6:1, 13.8:1 | `#e5d5b6` 11.7:1, 8.4:1, 8.7:1, 6.7:1 | `#342410` 12.5:1, 10.4:1, 9.4:1, 9.3:1 |
-| parameter | italic | `#4c2300` 13.5:1, 11.7:1, 9.9:1, 7.5:1 | `#ffb97f` 11.1:1, 9.1:1, 7.9:1, 5.9:1 | `#ffcca3` 14.4:1, 10.4:1, 10.3:1, 6.8:1 | `#441f00` 13.5:1, 11.7:1, 10.0:1, 7.3:1 | `#ffcf9e` 14.6:1, 10.4:1, 10.5:1, 6.7:1 | `#6b3100` 10.1:1, 8.4:1, 7.7:1, 5.4:1 | `#ffffff` 21.0:1, 16.5:1, 15.1:1, 10.7:1 | `#000000` 21.0:1, 19.2:1, 14.6:1, 13.8:1 | `#ffd1ad` 12.1:1, 8.7:1, 9.0:1, 7.0:1 | `#723902` 7.6:1, 6.3:1, 5.7:1, 5.7:1 |
-| property | regular | `#030075` 16.6:1, 14.3:1, 12.1:1, 9.2:1 | `#c5e1ff` 13.9:1, 11.4:1, 9.9:1, 7.4:1 | `#ffffff` 21.0:1, 15.2:1, 15.1:1, 9.9:1 | `#020068` 16.1:1, 14.0:1, 12.0:1, 8.7:1 | `#c9a8ff` 10.5:1, 7.5:1, 7.5:1, 4.8:1 | `#1e0090` 14.4:1, 11.9:1, 10.9:1, 7.7:1 | `#c195ff` 9.0:1, 7.0:1, 6.4:1, 4.6:1 | `#2e0078` 15.1:1, 13.8:1, 10.5:1, 9.9:1 | `#a4c9e9` 9.8:1, 7.0:1, 7.3:1, 5.6:1 | `#02318d` 9.6:1, 8.0:1, 7.2:1, 7.1:1 |
-| string | regular | `#004a0e` 10.5:1, 9.1:1, 7.7:1, 5.8:1 | `#1ee646` 11.1:1, 9.1:1, 7.9:1, 5.9:1 | `#43f480` 14.4:1, 10.5:1, 10.4:1, 6.8:1 | `#00440c` 10.6:1, 9.2:1, 7.9:1, 5.7:1 | `#20fe34` 15.2:1, 10.9:1, 11.0:1, 7.0:1 | `#005518` 9.0:1, 7.5:1, 6.9:1, 4.8:1 | `#ffaa7c` 11.2:1, 8.8:1, 8.1:1, 5.7:1 | `#870000` 10.3:1, 9.4:1, 7.2:1, 6.8:1 | `#abba6f` 8.0:1, 5.8:1, 6.0:1, 4.6:1 | `#04523a` 7.7:1, 6.4:1, 5.8:1, 5.7:1 |
-| number | regular | `#4c1b00` 14.3:1, 12.3:1, 10.4:1, 7.9:1 | `#ffd9ba` 14.1:1, 11.6:1, 10.1:1, 7.5:1 | `#ffa77e` 11.0:1, 8.0:1, 7.9:1, 5.2:1 | `#451700` 14.1:1, 12.3:1, 10.5:1, 7.6:1 | `#ffb27a` 11.9:1, 8.5:1, 8.5:1, 5.4:1 | `#521e00` 13.5:1, 11.2:1, 10.3:1, 7.2:1 | `#e19e00` 9.0:1, 7.1:1, 6.5:1, 4.6:1 | `#a3005f` 7.7:1, 7.0:1, 5.3:1, 5.0:1 | `#ecb4d8` 9.7:1, 7.0:1, 7.3:1, 5.6:1 | `#962b70` 6.1:1, 5.0:1, 4.6:1, 4.5:1 |
-| comment | italic | `#97016b` 8.2:1, 7.1:1, 6.0:1, 4.5:1 | `#80c201` 8.5:1, 7.0:1, 6.1:1, 4.5:1 | `#88c200` 9.7:1, 7.0:1, 7.0:1, 4.6:1 | `#8b0162` 8.5:1, 7.4:1, 6.3:1, 4.6:1 | `#c7b404` 9.9:1, 7.1:1, 7.1:1, 4.5:1 | `#1701fb` 8.6:1, 7.1:1, 6.5:1, 4.6:1 | `#00c600` 9.0:1, 7.1:1, 6.5:1, 4.6:1 | `#006108` 7.7:1, 7.0:1, 5.3:1, 5.0:1 | `#beb19e` 8.0:1, 5.8:1, 6.0:1, 4.6:1 | `#625240` 6.2:1, 5.2:1, 4.7:1, 4.6:1 |
-| operator | regular | `#111111` 18.8:1, 16.3:1, 13.8:1, 10.4:1 | `#f5f5f5` 17.1:1, 14.1:1, 12.2:1, 9.1:1 | `#ffeb3b` 17.1:1, 12.4:1, 12.3:1, 8.1:1 | `#000000` 19.4:1, 16.9:1, 14.5:1, 10.5:1 | `#ffffff` 21.0:1, 15.0:1, 15.1:1, 9.6:1 | `#000000` 21.0:1, 17.3:1, 15.9:1, 11.2:1 | `#ffffff` 21.0:1, 16.5:1, 15.1:1, 10.7:1 | `#000000` 21.0:1, 19.2:1, 14.6:1, 13.8:1 | `#e5d5b6` 11.7:1, 8.4:1, 8.7:1, 6.7:1 | `#342410` 12.5:1, 10.4:1, 9.4:1, 9.3:1 |
-| tag | bold | `#59029f` 10.8:1, 9.3:1, 7.9:1, 6.0:1 | `#d3bdff` 11.1:1, 9.1:1, 7.9:1, 5.9:1 | `#ffffff` 21.0:1, 15.2:1, 15.1:1, 9.9:1 | `#530093` 10.8:1, 9.4:1, 8.1:1, 5.9:1 | `#f5c400` 12.7:1, 9.1:1, 9.2:1, 5.8:1 | `#4b0091` 12.2:1, 10.1:1, 9.3:1, 6.5:1 | `#67aeff` 9.0:1, 7.1:1, 6.5:1, 4.6:1 | `#002ec2` 9.6:1, 8.8:1, 6.7:1, 6.3:1 | `#f89b7b` 8.0:1, 5.8:1, 6.0:1, 4.6:1 | `#930e04` 7.6:1, 6.3:1, 5.7:1, 5.7:1 |
-| attribute | regular | `#412300` 14.3:1, 12.3:1, 10.4:1, 7.9:1 | `#ffdb9e` 14.1:1, 11.6:1, 10.1:1, 7.5:1 | `#ffffff` 21.0:1, 15.2:1, 15.1:1, 9.9:1 | `#3a1f00` 14.1:1, 12.3:1, 10.5:1, 7.6:1 | `#fff0b8` 18.4:1, 13.1:1, 13.2:1, 8.4:1 | `#4f3200` 11.7:1, 9.7:1, 8.9:1, 6.2:1 | `#c195ff` 9.0:1, 7.0:1, 6.4:1, 4.6:1 | `#2e0078` 15.1:1, 13.8:1, 10.5:1, 9.9:1 | `#ffce9f` 11.8:1, 8.4:1, 8.8:1, 6.8:1 | `#8c4105` 6.1:1, 5.1:1, 4.6:1, 4.5:1 |
-| regex | regular | `#5b0020` 14.3:1, 12.3:1, 10.4:1, 7.9:1 | `#f3989e` 8.7:1, 7.1:1, 6.2:1, 4.6:1 | `#ffa1ce` 11.2:1, 8.1:1, 8.1:1, 5.3:1 | `#52001c` 14.1:1, 12.3:1, 10.5:1, 7.6:1 | `#ffa6c9` 11.5:1, 8.2:1, 8.3:1, 5.3:1 | `#720030` 11.9:1, 9.8:1, 9.0:1, 6.3:1 | `#ff80c5` 9.1:1, 7.1:1, 6.5:1, 4.6:1 | `#a60049` 7.7:1, 7.0:1, 5.3:1, 5.0:1 | `#a6e3cd` 11.7:1, 8.4:1, 8.7:1, 6.7:1 | `#064045` 9.6:1, 8.0:1, 7.2:1, 7.1:1 |
-| invalid | underline | `#5d0002` 14.3:1, 12.3:1, 10.4:1, 7.9:1 | `#ffd7d2` 14.1:1, 11.6:1, 10.1:1, 7.5:1 | `#ffa59d` 11.1:1, 8.0:1, 8.0:1, 5.2:1 | `#540002` 14.1:1, 12.2:1, 10.5:1, 7.6:1 | `#ff9e94` 10.5:1, 7.5:1, 7.6:1, 4.8:1 | `#600000` 14.0:1, 11.6:1, 10.6:1, 7.4:1 | `#fd8b78` 9.1:1, 7.1:1, 6.5:1, 4.6:1 | `#aa0000` 7.7:1, 7.0:1, 5.4:1, 5.1:1 | `#ffb1aa` 9.8:1, 7.0:1, 7.3:1, 5.6:1 | `#62020b` 11.4:1, 9.5:1, 8.6:1, 8.5:1 |
-| added | regular | `#005b14` 8.3:1, 7.2:1, 6.1:1, 4.6:1 | `#01ea45` 11.4:1, 9.4:1, 8.1:1, 6.1:1 | `#28f74f` 14.5:1, 10.5:1, 10.4:1, 6.8:1 | `#005512` 8.4:1, 7.3:1, 6.2:1, 4.5:1 | `#3bff59` 15.6:1, 11.1:1, 11.2:1, 7.2:1 | `#005518` 9.0:1, 7.5:1, 6.9:1, 4.8:1 | `#00f000` 13.4:1, 10.5:1, 9.7:1, 6.8:1 | `#006108` 7.7:1, 7.0:1, 5.3:1, 5.0:1 | `#94be7d` 8.0:1, 5.7:1, 6.0:1, 4.6:1 | `#08651b` 6.0:1, 5.0:1, 4.5:1, 4.5:1 |
-| removed | regular | `#5d0002` 14.3:1, 12.3:1, 10.4:1, 7.9:1 | `#f39992` 8.7:1, 7.1:1, 6.2:1, 4.6:1 | `#ffa59d` 11.1:1, 8.0:1, 8.0:1, 5.2:1 | `#540002` 14.1:1, 12.2:1, 10.5:1, 7.6:1 | `#ffaba3` 11.6:1, 8.2:1, 8.3:1, 5.3:1 | `#4a0000` 16.2:1, 13.4:1, 12.3:1, 8.6:1 | `#ffaa7c` 11.2:1, 8.8:1, 8.1:1, 5.7:1 | `#730000` 12.1:1, 11.1:1, 8.4:1, 7.9:1 | `#ffb1aa` 9.8:1, 7.0:1, 7.3:1, 5.6:1 | `#790411` 9.5:1, 7.9:1, 7.2:1, 7.1:1 |
-| changed | regular | `#001940` 17.3:1, 14.9:1, 12.6:1, 9.5:1 | `#c9e0ff` 13.9:1, 11.4:1, 9.9:1, 7.4:1 | `#ddedff` 17.6:1, 12.7:1, 12.7:1, 8.3:1 | `#001538` 16.7:1, 14.5:1, 12.4:1, 9.0:1 | `#e6f2ff` 18.5:1, 13.2:1, 13.3:1, 8.5:1 | `#00307a` 12.3:1, 10.2:1, 9.3:1, 6.5:1 | `#67aeff` 9.0:1, 7.1:1, 6.5:1, 4.6:1 | `#002ec2` 9.6:1, 8.8:1, 6.7:1, 6.3:1 | `#b6dbfc` 11.7:1, 8.4:1, 8.7:1, 6.7:1 | `#04488d` 7.5:1, 6.3:1, 5.7:1, 5.6:1 |
+| foreground | regular | `#111111` 18.8:1, 16.3:1, 13.8:1, 10.4:1 | `#f5f5f5` 17.1:1, 14.1:1, 12.2:1, 9.1:1 | `#ffeb3b` 17.1:1, 12.4:1, 12.3:1, 8.1:1 | `#000000` 19.4:1, 16.9:1, 14.5:1, 10.5:1 | `#ffffff` 21.0:1, 15.0:1, 15.1:1, 9.6:1 | `#000000` 21.0:1, 17.3:1, 15.9:1, 11.2:1 | `#ffffff` 21.0:1, 16.5:1, 15.1:1, 10.7:1 | `#000000` 21.0:1, 19.2:1, 14.6:1, 13.8:1 | `#e5d5b6` 11.7:1, 8.4:1, 8.7:1, 6.7:1 | `#342410` 12.5:1, 10.4:1, 9.4:1, 9.0:1 |
+| keyword | bold | `#030091` 14.8:1, 12.8:1, 10.8:1, 8.2:1 | `#eac9fd` 12.7:1, 10.4:1, 9.0:1, 6.7:1 | `#ffffff` 21.0:1, 15.2:1, 15.1:1, 9.9:1 | `#530093` 10.8:1, 9.4:1, 8.1:1, 5.9:1 | `#f0f87f` 18.4:1, 13.1:1, 13.2:1, 8.5:1 | `#530091` 11.8:1, 9.7:1, 8.9:1, 6.3:1 | `#67aeff` 9.0:1, 7.1:1, 6.5:1, 4.6:1 | `#002ec2` 9.6:1, 8.8:1, 6.7:1, 6.3:1 | `#fd9c3e` 8.1:1, 5.8:1, 6.0:1, 4.6:1 | `#901631` 7.4:1, 6.2:1, 5.6:1, 5.4:1 |
+| control | bold | `#6b0243` 12.2:1, 10.5:1, 8.9:1, 6.7:1 | `#fbe0fd` 15.3:1, 12.5:1, 10.9:1, 8.1:1 | `#3df7fd` 15.9:1, 11.5:1, 11.4:1, 7.5:1 | `#3b0849` 14.7:1, 12.8:1, 11.0:1, 8.0:1 | `#ffcdf0` 15.2:1, 10.8:1, 10.9:1, 7.0:1 | `#8e004c` 9.3:1, 7.7:1, 7.0:1, 4.9:1 | `#f9affa` 12.5:1, 9.8:1, 9.0:1, 6.4:1 | `#580083` 12.0:1, 11.0:1, 8.4:1, 7.9:1 | `#fcafca` 9.8:1, 7.0:1, 7.3:1, 5.6:1 | `#6d043e` 10.1:1, 8.4:1, 7.6:1, 7.3:1 |
+| function | regular | `#0049a3` 8.4:1, 7.3:1, 6.1:1, 4.6:1 | `#84b7fa` 9.0:1, 7.4:1, 6.4:1, 4.8:1 | `#90cbfe` 12.1:1, 8.8:1, 8.7:1, 5.7:1 | `#3524cc` 8.5:1, 7.4:1, 6.3:1, 4.6:1 | `#b8c4fc` 12.3:1, 8.8:1, 8.8:1, 5.6:1 | `#00105d` 17.0:1, 14.1:1, 12.9:1, 9.1:1 | `#ffed79` 17.6:1, 13.8:1, 12.7:1, 9.0:1 | `#7b3839` 8.5:1, 7.7:1, 5.9:1, 5.6:1 | `#fefca8` 15.9:1, 11.4:1, 11.9:1, 9.2:1 | `#794b09` 6.2:1, 5.1:1, 4.7:1, 4.5:1 |
+| type | regular | `#014353` 10.8:1, 9.4:1, 7.9:1, 6.0:1 | `#23dfd0` 11.1:1, 9.1:1, 7.9:1, 5.9:1 | `#c9a7d5` 9.9:1, 7.2:1, 7.1:1, 4.7:1 | `#003232` 12.9:1, 11.2:1, 9.6:1, 7.0:1 | `#28f6cb` 15.1:1, 10.8:1, 10.9:1, 6.9:1 | `#004f4e` 9.4:1, 7.8:1, 7.1:1, 5.0:1 | `#00ebb1` 13.5:1, 10.6:1, 9.7:1, 6.9:1 | `#003a39` 12.6:1, 11.5:1, 8.7:1, 8.3:1 | `#71c0b6` 8.0:1, 5.7:1, 6.0:1, 4.6:1 | `#2f4b31` 8.0:1, 6.7:1, 6.1:1, 5.8:1 |
+| variable | regular | `#111111` 18.8:1, 16.3:1, 13.8:1, 10.4:1 | `#f5f5f5` 17.1:1, 14.1:1, 12.2:1, 9.1:1 | `#ffeb3b` 17.1:1, 12.4:1, 12.3:1, 8.1:1 | `#000000` 19.4:1, 16.9:1, 14.5:1, 10.5:1 | `#ffffff` 21.0:1, 15.0:1, 15.1:1, 9.6:1 | `#000000` 21.0:1, 17.3:1, 15.9:1, 11.2:1 | `#ffffff` 21.0:1, 16.5:1, 15.1:1, 10.7:1 | `#000000` 21.0:1, 19.2:1, 14.6:1, 13.8:1 | `#e5d5b6` 11.7:1, 8.4:1, 8.7:1, 6.7:1 | `#342410` 12.5:1, 10.4:1, 9.4:1, 9.0:1 |
+| parameter | italic | `#653931` 9.6:1, 8.3:1, 7.0:1, 5.3:1 | `#ffb97f` 11.1:1, 9.1:1, 7.9:1, 5.9:1 | `#f6c0a6` 13.0:1, 9.4:1, 9.3:1, 6.1:1 | `#522a24` 11.3:1, 9.8:1, 8.4:1, 6.1:1 | `#febea7` 13.1:1, 9.3:1, 9.4:1, 6.0:1 | `#6f352e` 9.4:1, 7.8:1, 7.1:1, 5.0:1 | `#ffffff` 21.0:1, 16.5:1, 15.1:1, 10.7:1 | `#000000` 21.0:1, 19.2:1, 14.6:1, 13.8:1 | `#fed6b1` 12.5:1, 9.0:1, 9.3:1, 7.2:1 | `#3f0f00` 13.7:1, 11.4:1, 10.3:1, 9.9:1 |
+| property | regular | `#030075` 16.6:1, 14.3:1, 12.1:1, 9.2:1 | `#c5e1ff` 13.9:1, 11.4:1, 9.9:1, 7.4:1 | `#ffffff` 21.0:1, 15.2:1, 15.1:1, 9.9:1 | `#020068` 16.1:1, 14.0:1, 12.0:1, 8.7:1 | `#c7a4fb` 10.1:1, 7.2:1, 7.3:1, 4.6:1 | `#1e0090` 14.4:1, 11.9:1, 10.9:1, 7.7:1 | `#c195ff` 9.0:1, 7.0:1, 6.4:1, 4.6:1 | `#28017c` 15.1:1, 13.8:1, 10.5:1, 9.9:1 | `#a4c9e9` 9.8:1, 7.0:1, 7.3:1, 5.6:1 | `#012e89` 10.0:1, 8.3:1, 7.5:1, 7.2:1 |
+| string | regular | `#264607` 10.7:1, 9.2:1, 7.8:1, 5.9:1 | `#92e118` 11.6:1, 9.5:1, 8.2:1, 6.1:1 | `#7cfd8c` 16.2:1, 11.8:1, 11.7:1, 7.6:1 | `#264002` 10.7:1, 9.3:1, 7.9:1, 5.8:1 | `#82f51d` 15.0:1, 10.7:1, 10.8:1, 6.9:1 | `#374e00` 9.3:1, 7.7:1, 7.0:1, 4.9:1 | `#ffaa7c` 11.2:1, 8.8:1, 8.1:1, 5.7:1 | `#6e0116` 12.5:1, 11.4:1, 8.7:1, 8.2:1 | `#a0bd77` 8.1:1, 5.8:1, 6.0:1, 4.6:1 | `#064f51` 7.8:1, 6.5:1, 5.9:1, 5.6:1 |
+| number | regular | `#431301` 15.7:1, 13.6:1, 11.5:1, 8.7:1 | `#ffd9ba` 14.1:1, 11.6:1, 10.1:1, 7.5:1 | `#f8a17a` 10.3:1, 7.5:1, 7.4:1, 4.8:1 | `#3d0f00` 15.3:1, 13.3:1, 11.4:1, 8.3:1 | `#efa267` 10.0:1, 7.1:1, 7.2:1, 4.6:1 | `#4e1d00` 14.0:1, 11.5:1, 10.6:1, 7.4:1 | `#bfae31` 9.3:1, 7.3:1, 6.7:1, 4.7:1 | `#a3005f` 7.7:1, 7.0:1, 5.3:1, 5.0:1 | `#d2bcef` 9.8:1, 7.0:1, 7.3:1, 5.6:1 | `#630772` 9.7:1, 8.1:1, 7.3:1, 7.0:1 |
+| comment | italic | `#97016b` 8.2:1, 7.1:1, 6.0:1, 4.5:1 | `#8fc13c` 8.7:1, 7.2:1, 6.2:1, 4.6:1 | `#88c200` 9.7:1, 7.0:1, 7.0:1, 4.6:1 | `#8b0162` 8.5:1, 7.4:1, 6.3:1, 4.6:1 | `#c7b404` 9.9:1, 7.1:1, 7.1:1, 4.5:1 | `#1701fb` 8.6:1, 7.1:1, 6.5:1, 4.6:1 | `#97e008` 12.9:1, 10.2:1, 9.3:1, 6.6:1 | `#285d11` 7.8:1, 7.2:1, 5.4:1, 5.1:1 | `#beb19e` 8.0:1, 5.8:1, 6.0:1, 4.6:1 | `#3f3c09` 9.4:1, 7.8:1, 7.1:1, 6.8:1 |
+| operator | regular | `#111111` 18.8:1, 16.3:1, 13.8:1, 10.4:1 | `#f5f5f5` 17.1:1, 14.1:1, 12.2:1, 9.1:1 | `#ffeb3b` 17.1:1, 12.4:1, 12.3:1, 8.1:1 | `#000000` 19.4:1, 16.9:1, 14.5:1, 10.5:1 | `#ffffff` 21.0:1, 15.0:1, 15.1:1, 9.6:1 | `#000000` 21.0:1, 17.3:1, 15.9:1, 11.2:1 | `#ffffff` 21.0:1, 16.5:1, 15.1:1, 10.7:1 | `#000000` 21.0:1, 19.2:1, 14.6:1, 13.8:1 | `#e5d5b6` 11.7:1, 8.4:1, 8.7:1, 6.7:1 | `#342410` 12.5:1, 10.4:1, 9.4:1, 9.0:1 |
+| tag | bold | `#59029f` 10.8:1, 9.3:1, 7.9:1, 6.0:1 | `#d3bdff` 11.1:1, 9.1:1, 7.9:1, 5.9:1 | `#ffffff` 21.0:1, 15.2:1, 15.1:1, 9.9:1 | `#530093` 10.8:1, 9.4:1, 8.1:1, 5.9:1 | `#f5c400` 12.7:1, 9.1:1, 9.2:1, 5.8:1 | `#4b0091` 12.2:1, 10.1:1, 9.3:1, 6.5:1 | `#67aeff` 9.0:1, 7.1:1, 6.5:1, 4.6:1 | `#002ec2` 9.6:1, 8.8:1, 6.7:1, 6.3:1 | `#f89b7b` 8.0:1, 5.8:1, 6.0:1, 4.6:1 | `#930e04` 7.6:1, 6.3:1, 5.7:1, 5.5:1 |
+| attribute | regular | `#412300` 14.3:1, 12.3:1, 10.4:1, 7.9:1 | `#ffdb9e` 14.1:1, 11.6:1, 10.1:1, 7.5:1 | `#ffffff` 21.0:1, 15.2:1, 15.1:1, 9.9:1 | `#3a1f00` 14.1:1, 12.3:1, 10.5:1, 7.6:1 | `#fff0b8` 18.4:1, 13.1:1, 13.2:1, 8.4:1 | `#4f3200` 11.7:1, 9.7:1, 8.9:1, 6.2:1 | `#c195ff` 9.0:1, 7.0:1, 6.4:1, 4.6:1 | `#2e0078` 15.1:1, 13.8:1, 10.5:1, 9.9:1 | `#ffce9f` 11.8:1, 8.4:1, 8.8:1, 6.8:1 | `#95370a` 6.2:1, 5.1:1, 4.6:1, 4.5:1 |
+| regex | regular | `#5b0020` 14.3:1, 12.3:1, 10.4:1, 7.9:1 | `#f3989e` 8.7:1, 7.1:1, 6.2:1, 4.6:1 | `#ffa1ce` 11.2:1, 8.1:1, 8.1:1, 5.3:1 | `#52001c` 14.1:1, 12.3:1, 10.5:1, 7.6:1 | `#ffa6c9` 11.5:1, 8.2:1, 8.3:1, 5.3:1 | `#720030` 11.9:1, 9.8:1, 9.0:1, 6.3:1 | `#ff80c5` 9.1:1, 7.1:1, 6.5:1, 4.6:1 | `#a60049` 7.7:1, 7.0:1, 5.3:1, 5.0:1 | `#a6e3cd` 11.7:1, 8.4:1, 8.7:1, 6.7:1 | `#043d42` 10.0:1, 8.3:1, 7.5:1, 7.2:1 |
+| invalid | underline | `#5d0002` 14.3:1, 12.3:1, 10.4:1, 7.9:1 | `#ffd7d2` 14.1:1, 11.6:1, 10.1:1, 7.5:1 | `#ffa59d` 11.1:1, 8.0:1, 8.0:1, 5.2:1 | `#540002` 14.1:1, 12.2:1, 10.5:1, 7.6:1 | `#ff9e94` 10.5:1, 7.5:1, 7.6:1, 4.8:1 | `#600000` 14.0:1, 11.6:1, 10.6:1, 7.4:1 | `#fd8b78` 9.1:1, 7.1:1, 6.5:1, 4.6:1 | `#aa0000` 7.7:1, 7.0:1, 5.4:1, 5.1:1 | `#ffb1aa` 9.8:1, 7.0:1, 7.3:1, 5.6:1 | `#62020b` 11.4:1, 9.5:1, 8.6:1, 8.3:1 |
+| added | regular | `#005b14` 8.3:1, 7.2:1, 6.1:1, 4.6:1 | `#01ea45` 11.4:1, 9.4:1, 8.1:1, 6.1:1 | `#28f74f` 14.5:1, 10.5:1, 10.4:1, 6.8:1 | `#005512` 8.4:1, 7.3:1, 6.2:1, 4.5:1 | `#3bff59` 15.6:1, 11.1:1, 11.2:1, 7.2:1 | `#005518` 9.0:1, 7.5:1, 6.9:1, 4.8:1 | `#38f216` 13.8:1, 10.9:1, 10.0:1, 7.0:1 | `#0b6023` 7.7:1, 7.0:1, 5.3:1, 5.0:1 | `#8ec171` 8.1:1, 5.8:1, 6.0:1, 4.6:1 | `#3a5f18` 6.2:1, 5.1:1, 4.6:1, 4.5:1 |
+| removed | regular | `#5d0002` 14.3:1, 12.3:1, 10.4:1, 7.9:1 | `#f39992` 8.7:1, 7.1:1, 6.2:1, 4.6:1 | `#ffa59d` 11.1:1, 8.0:1, 8.0:1, 5.2:1 | `#540002` 14.1:1, 12.2:1, 10.5:1, 7.6:1 | `#ffaba3` 11.6:1, 8.2:1, 8.3:1, 5.3:1 | `#4a0000` 16.2:1, 13.4:1, 12.3:1, 8.6:1 | `#ffaa7c` 11.2:1, 8.8:1, 8.1:1, 5.7:1 | `#6c0902` 12.5:1, 11.4:1, 8.7:1, 8.2:1 | `#ffb1aa` 9.8:1, 7.0:1, 7.3:1, 5.6:1 | `#6f050f` 10.3:1, 8.6:1, 7.7:1, 7.4:1 |
+| changed | regular | `#001940` 17.3:1, 14.9:1, 12.6:1, 9.5:1 | `#c9e0ff` 13.9:1, 11.4:1, 9.9:1, 7.4:1 | `#ddedff` 17.6:1, 12.7:1, 12.7:1, 8.3:1 | `#001538` 16.7:1, 14.5:1, 12.4:1, 9.0:1 | `#e6f2ff` 18.5:1, 13.2:1, 13.3:1, 8.5:1 | `#002a74` 13.2:1, 10.9:1, 10.0:1, 7.0:1 | `#67aeff` 9.0:1, 7.1:1, 6.5:1, 4.6:1 | `#5c08b6` 9.6:1, 8.8:1, 6.7:1, 6.3:1 | `#b6dbfc` 11.7:1, 8.4:1, 8.7:1, 6.7:1 | `#074687` 7.8:1, 6.5:1, 5.9:1, 5.7:1 |
 <!-- contrast detail end -->
 
 ## Interface colours
@@ -238,12 +262,12 @@ Each cell gives the colour and its lowest contrast on the surfaces it is drawn o
 
 | Interface colour | Floor | Zacess Light | Zacess Dark | Zacess Yellow on Black | Zacess Cream | Zacess High Contrast Dark | Zacess High Contrast Light | Zacess Deep Contrast Dark | Zacess Deep Contrast Light | Zacess Warm Dark | Zacess Warm Light |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| foreground | 7:1, 4.5:1 in Warm Dark and Warm Light | `#111111` 10.4:1 | `#f5f5f5` 9.1:1 | `#ffeb3b` 8.1:1 | `#000000` 10.5:1 | `#ffffff` 9.6:1 | `#000000` 11.2:1 | `#ffffff` 10.7:1 | `#000000` 13.8:1 | `#e5d5b6` 6.7:1 | `#342410` 9.3:1 |
+| foreground | 7:1, 4.5:1 in Warm Dark and Warm Light | `#111111` 10.4:1 | `#f5f5f5` 9.1:1 | `#ffeb3b` 8.1:1 | `#000000` 10.5:1 | `#ffffff` 9.6:1 | `#000000` 11.2:1 | `#ffffff` 10.7:1 | `#000000` 13.8:1 | `#e5d5b6` 6.7:1 | `#342410` 9.0:1 |
 | muted | 7:1, 4.5:1 in Warm Dark and Warm Light | `#424242` 8.5:1 | `#c8c8c8` 9.3:1 | `#e6e6e6` 15.5:1 | `#3f382c` 9.2:1 | `#e0e0e0` 14.5:1 | `#2e2e2e` 11.8:1 | `#b3b3b3` 9.4:1 | `#4d4d4d` 8.4:1 | `#cabca9` 8.1:1 | `#483b2c` 7.6:1 |
 | accent | 7:1, 4.5:1 in Warm Dark and Warm Light | `#0049a3` 7.2:1 | `#8cbcff` 7.9:1 | `#ffeb3b` 12.4:1 | `#004498` 7.3:1 | `#f5c400` 9.1:1 | `#003d99` 8.5:1 | `#00ffff` 13.1:1 | `#0f4a85` 8.2:1 | `#e9b56a` 6.5:1 | `#6d3b02` 6.4:1 |
 | link | 7:1, 4.5:1 in Warm Dark and Warm Light | `#0049a3` 7.2:1 | `#8cbcff` 8.0:1 | `#1be4ed` 12.3:1 | `#004498` 7.3:1 | `#8fd0ff` 11.5:1 | `#003d99` 8.5:1 | `#1db4ff` 8.5:1 | `#003df6` 7.0:1 | `#e9b56a` 8.1:1 | `#6d3b02` 6.5:1 |
-| error | 7:1, 4.5:1 in Warm Dark and Warm Light | `#810005` 9.2:1 | `#ffccc4` 10.9:1 | `#ffbeb5` 12.2:1 | `#770004` 9.3:1 | `#ff9e94` 9.6:1 | `#8b0000` 8.7:1 | `#fe8167` 8.0:1 | `#aa0000` 7.7:1 | `#fca8a1` 8.1:1 | `#710205` 8.6:1 |
-| warning | 7:1, 4.5:1 in Warm Dark and Warm Light | `#843800` 7.0:1 | `#edc071` 9.2:1 | `#ffd8ab` 14.4:1 | `#803200` 7.0:1 | `#ffd28a` 13.5:1 | `#4e1c00` 12.2:1 | `#ffd370` 13.9:1 | `#642600` 11.5:1 | `#fac97c` 9.9:1 | `#623d02` 6.7:1 |
+| error | 7:1, 4.5:1 in Warm Dark and Warm Light | `#6b0422` 10.7:1 | `#ffccc4` 10.9:1 | `#fab7af` 11.5:1 | `#62031e` 10.7:1 | `#ff9e94` 9.6:1 | `#8d0e3f` 8.0:1 | `#fe8167` 8.0:1 | `#aa0000` 7.7:1 | `#f5a19e` 7.5:1 | `#710205` 8.6:1 |
+| warning | 7:1, 4.5:1 in Warm Dark and Warm Light | `#843800` 7.0:1 | `#e9b45a` 8.3:1 | `#ffd8ab` 14.4:1 | `#803200` 7.0:1 | `#ffd28a` 13.5:1 | `#4e1c00` 12.2:1 | `#ffd370` 13.9:1 | `#571b02` 13.4:1 | `#fac97c` 9.9:1 | `#6f470d` 5.7:1 |
 | info | 7:1, 4.5:1 in Warm Dark and Warm Light | `#003a84` 9.2:1 | `#bddaff` 10.9:1 | `#a6d2ff` 12.2:1 | `#00357a` 9.3:1 | `#a9d4ff` 12.3:1 | `#00337f` 10.2:1 | `#59a4f9` 7.6:1 | `#002ec2` 9.6:1 | `#aad3f1` 9.6:1 | `#01385c` 8.6:1 |
 | lineNumber | 7:1, 4.5:1 in Warm Dark and Warm Light | `#4d4d4d` 8.4:1 | `#b8b8b8` 9.4:1 | `#d9d9d9` 14.8:1 | `#4a4337` 9.0:1 | `#e6e6e6` 16.8:1 | `#262626` 15.1:1 | `#ffffff` 21.0:1 | `#000000` 21.0:1 | `#bbafa0` 7.9:1 | `#514639` 7.6:1 |
 | lineNumberActive | 7:1, 4.5:1 in Warm Dark and Warm Light | `#111111` 13.8:1 | `#f5f5f5` 12.2:1 | `#ffeb3b` 12.3:1 | `#000000` 14.5:1 | `#f5c400` 9.2:1 | `#000000` 15.9:1 | `#ffff00` 14.0:1 | `#000000` 14.6:1 | `#e5d5b6` 8.7:1 | `#342410` 9.4:1 |
@@ -266,20 +290,20 @@ Each cell gives the colour and its lowest contrast on the surfaces it is drawn o
 | Colour | Zacess Light | Zacess Dark | Zacess Yellow on Black | Zacess Cream | Zacess High Contrast Dark | Zacess High Contrast Light | Zacess Deep Contrast Dark | Zacess Deep Contrast Light | Zacess Warm Dark | Zacess Warm Light |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 black | `#111111` 18.8:1 | `#a3a3a3` 7.4:1 | `#a3a3a3` 8.3:1 | `#000000` 19.4:1 | `#b3b3b3` 10.0:1 | `#000000` 21.0:1 | `#000000` background shade, text on it 21.0:1 | `#000000` 21.0:1 | `#ada398` 6.8:1 | `#342410` 12.5:1 |
-| 1 red | `#ca010e` 5.9:1 | `#ffa79b` 10.0:1 | `#ffa79b` 11.2:1 | `#c1000a` 5.9:1 | `#ff9e94` 10.5:1 | `#ca0000` 5.9:1 | `#ff5f5f` 7.0:1 | `#ca0000` 5.9:1 | `#fc9a8d` 8.2:1 | `#8c1a16` 7.7:1 |
-| 2 green | `#01751c` 5.8:1 | `#1bdb41` 10.0:1 | `#01dc3f` 11.3:1 | `#016f1b` 5.9:1 | `#26f444` 14.1:1 | `#017424` 5.9:1 | `#00cd00` 9.7:1 | `#00892e` 4.5:1 | `#a2be6f` 8.2:1 | `#275200` 7.6:1 |
-| 3 yellow | `#885a00` 5.9:1 | `#f0b40b` 10.0:1 | `#edb618` 11.3:1 | `#815601` 5.9:1 | `#f5c400` 12.7:1 | `#875b00` 5.9:1 | `#cdcd00` 12.3:1 | `#ad6500` 4.5:1 | `#e4b35b` 8.8:1 | `#6a4603` 7.0:1 |
-| 4 blue | `#005fcc` 5.9:1 | `#90c1ff` 10.0:1 | `#90c1ff` 11.2:1 | `#015ac2` 6.0:1 | `#8fd0ff` 12.6:1 | `#005bdc` 5.9:1 | `#8888ff` 7.0:1 | `#0040ff` 6.6:1 | `#88b9e3` 8.1:1 | `#014b79` 7.6:1 |
-| 5 magenta | `#b301ae` 5.9:1 | `#f7a0f1` 10.0:1 | `#fd9cf8` 11.2:1 | `#a901a6` 6.0:1 | `#f2a6ff` 11.6:1 | `#b400ac` 5.9:1 | `#ff2aff` 7.0:1 | `#cd01cd` 4.6:1 | `#dfa1ca` 8.1:1 | `#742c60` 7.7:1 |
-| 6 cyan | `#026f6f` 5.9:1 | `#37d2cf` 10.0:1 | `#1fd3d3` 11.3:1 | `#016969` 6.0:1 | `#00f4e0` 15.0:1 | `#006f6e` 6.0:1 | `#00cdcd` 10.6:1 | `#016e78` 5.9:1 | `#73c2b8` 8.2:1 | `#05514d` 7.6:1 |
+| 1 red | `#ca010e` 5.9:1 | `#ffa79b` 10.0:1 | `#ffa79b` 11.2:1 | `#c1000a` 5.9:1 | `#ff9e94` 10.5:1 | `#960101` 9.1:1 | `#ff5f5f` 7.0:1 | `#960101` 9.1:1 | `#fc9a8d` 8.2:1 | `#8c1a16` 7.7:1 |
+| 2 green | `#01751c` 5.8:1 | `#1bdb41` 10.0:1 | `#01dc3f` 11.3:1 | `#016f1b` 5.9:1 | `#26f444` 14.1:1 | `#015518` 9.0:1 | `#00cd00` 9.7:1 | `#005519` 9.0:1 | `#a2be6f` 8.2:1 | `#275200` 7.6:1 |
+| 3 yellow | `#885a00` 5.9:1 | `#f0b40b` 10.0:1 | `#edb618` 11.3:1 | `#815601` 5.9:1 | `#f5c400` 12.7:1 | `#634200` 9.0:1 | `#cdcd00` 12.3:1 | `#6d3d00` 9.0:1 | `#e4b35b` 8.8:1 | `#6a4603` 7.0:1 |
+| 4 blue | `#005fcc` 5.9:1 | `#90c1ff` 10.0:1 | `#90c1ff` 11.2:1 | `#015ac2` 6.0:1 | `#8fd0ff` 12.6:1 | `#0142a4` 9.0:1 | `#8888ff` 7.0:1 | `#0030cf` 9.0:1 | `#88b9e3` 8.1:1 | `#014b79` 7.6:1 |
+| 5 magenta | `#b301ae` 5.9:1 | `#f7a0f1` 10.0:1 | `#fd9cf8` 11.2:1 | `#a901a6` 6.0:1 | `#f2a6ff` 11.6:1 | `#84007e` 9.2:1 | `#ff2aff` 7.0:1 | `#840284` 9.0:1 | `#dfa1ca` 8.1:1 | `#742c60` 7.7:1 |
+| 6 cyan | `#026f6f` 5.9:1 | `#37d2cf` 10.0:1 | `#1fd3d3` 11.3:1 | `#016969` 6.0:1 | `#00f4e0` 15.0:1 | `#035251` 9.0:1 | `#00cdcd` 10.6:1 | `#025058` 9.1:1 | `#73c2b8` 8.2:1 | `#05514d` 7.6:1 |
 | 7 white | `#484848` 9.1:1 | `#e6e6e6` 15.0:1 | `#d9d9d9` 14.8:1 | `#434343` 9.1:1 | `#e0e0e0` 15.9:1 | `#3d3d3d` 10.8:1 | `#e5e5e5` 16.6:1 | `#595959` 7.0:1 | `#cbc1b1` 9.5:1 | `#574e44` 6.8:1 |
 | 8 brightBlack | `#4d4d4d` 8.4:1 | `#c8c8c8` 11.1:1 | `#c8c8c8` 12.5:1 | `#484848` 8.4:1 | `#cccccc` 13.0:1 | `#333333` 12.6:1 | `#b8b8b8` 10.5:1 | `#404040` 10.3:1 | `#b9b1a9` 8.0:1 | `#60574c` 5.9:1 |
-| 9 brightRed | `#e90112` 4.6:1 | `#ffd5ce` 13.9:1 | `#ffd5ce` 15.6:1 | `#df0010` 4.6:1 | `#ffc4bd` 13.8:1 | `#e90100` 4.6:1 | `#ff9e9e` 10.6:1 | `#d14100` 4.7:1 | `#fee4e0` 14.0:1 | `#a4332b` 5.6:1 |
-| 10 brightGreen | `#008722` 4.6:1 | `#34ff57` 13.9:1 | `#3cff5d` 15.6:1 | `#008120` 4.6:1 | `#95ff98` 17.0:1 | `#018726` 4.6:1 | `#00ff00` 15.3:1 | `#00884f` 4.5:1 | `#d9f2b0` 14.0:1 | `#386616` 5.7:1 |
-| 11 brightYellow | `#9d6902` 4.7:1 | `#ffda8a` 13.9:1 | `#ffda8a` 15.6:1 | `#966501` 4.6:1 | `#ffe08a` 16.2:1 | `#9c6a01` 4.6:1 | `#ffff00` 19.5:1 | `#907300` 4.5:1 | `#ffe9b6` 14.2:1 | `#845701` 5.2:1 |
-| 12 brightBlue | `#006eed` 4.7:1 | `#c9e0ff` 13.9:1 | `#c9e0ff` 15.5:1 | `#0069e3` 4.7:1 | `#c8e6ff` 16.2:1 | `#016eee` 4.7:1 | `#b0b0ff` 10.5:1 | `#0d00ff` 8.5:1 | `#d7ecff` 14.0:1 | `#115f93` 5.7:1 |
-| 13 brightMagenta | `#cf01c7` 4.6:1 | `#ffd0fa` 13.9:1 | `#ffd0fa` 15.6:1 | `#c500bf` 4.7:1 | `#ffcdf7` 15.3:1 | `#cf00c6` 4.6:1 | `#ff8fff` 10.6:1 | `#db009a` 4.6:1 | `#ffe1f4` 14.0:1 | `#8a4074` 5.7:1 |
-| 14 brightCyan | `#028181` 4.7:1 | `#23f6f8` 13.9:1 | `#00f7f5` 15.6:1 | `#027b7b` 4.7:1 | `#56fff3` 16.9:1 | `#028181` 4.7:1 | `#00ffff` 16.7:1 | `#0178c1` 4.7:1 | `#b1f7ed` 14.0:1 | `#066662` 5.6:1 |
+| 9 brightRed | `#e90112` 4.6:1 | `#ffd5ce` 13.9:1 | `#ffd5ce` 15.6:1 | `#df0010` 4.6:1 | `#ffc4bd` 13.8:1 | `#b30201` 7.1:1 | `#ff9e9e` 10.6:1 | `#a13102` 7.1:1 | `#fee4e0` 14.0:1 | `#a4332b` 5.6:1 |
+| 10 brightGreen | `#008722` 4.6:1 | `#34ff57` 13.9:1 | `#3cff5d` 15.6:1 | `#008120` 4.6:1 | `#95ff98` 17.0:1 | `#00661a` 7.2:1 | `#00ff00` 15.3:1 | `#04653a` 7.1:1 | `#d9f2b0` 14.0:1 | `#386616` 5.7:1 |
+| 11 brightYellow | `#9d6902` 4.7:1 | `#ffda8a` 13.9:1 | `#ffda8a` 15.6:1 | `#966501` 4.6:1 | `#ffe08a` 16.2:1 | `#775001` 7.1:1 | `#ffff00` 19.5:1 | `#6b5503` 7.1:1 | `#ffe9b6` 14.2:1 | `#845701` 5.2:1 |
+| 12 brightBlue | `#006eed` 4.7:1 | `#c9e0ff` 13.9:1 | `#c9e0ff` 15.5:1 | `#0069e3` 4.7:1 | `#c8e6ff` 16.2:1 | `#0153b7` 7.1:1 | `#b0b0ff` 10.5:1 | `#0d00ff` 8.5:1 | `#d7ecff` 14.0:1 | `#115f93` 5.7:1 |
+| 13 brightMagenta | `#cf01c7` 4.6:1 | `#ffd0fa` 13.9:1 | `#ffd0fa` 15.6:1 | `#c500bf` 4.7:1 | `#ffcdf7` 15.3:1 | `#9f0398` 7.1:1 | `#ff8fff` 10.6:1 | `#a90276` 7.1:1 | `#ffe1f4` 14.0:1 | `#8a4074` 5.7:1 |
+| 14 brightCyan | `#028181` 4.7:1 | `#23f6f8` 13.9:1 | `#00f7f5` 15.6:1 | `#027b7b` 4.7:1 | `#56fff3` 16.9:1 | `#036262` 7.1:1 | `#00ffff` 16.7:1 | `#015b94` 7.1:1 | `#b1f7ed` 14.0:1 | `#066662` 5.6:1 |
 | 15 brightWhite | `#111111` 18.8:1 | `#ffffff` 18.7:1 | `#ffffff` 21.0:1 | `#000000` 19.4:1 | `#ffffff` 21.0:1 | `#000000` 21.0:1 | `#ffffff` 21.0:1 | `#000000` 21.0:1 | `#fbf1dc` 15.1:1 | `#342410` 12.5:1 |
 <!-- terminal detail end -->
 
@@ -295,14 +319,16 @@ black is a mid grey rather than a near black, so a program that prints in black 
 Zacess Deep Contrast Dark, ANSI black is true black and is used as a background: the terminal text is
 measured on it instead, at 21:1.
 
-The four light themes (Zacess Light, Zacess Cream, Zacess High Contrast Light and Zacess Deep
-Contrast Light) use the 4.5:1 terminal allowance in `rules.ansiFloor` for their red, green, yellow,
-blue, magenta and cyan and the bright forms of each (ANSI 1 to 6 and 9 to 14). At 7:1 on white those
-colours are so dark that they read as black or grey. At the allowance each one sits between about
-4.5:1 and 6:1, fully saturated at its hue, with the bright form a step lighter than the normal one
-so the two stay apart. Their black, white and grey slots and every terminal colour in the dark
-themes keep 7:1. Code colours are not affected: every syntax colour keeps its theme's text floor
-or more.
+Zacess Light and Zacess Cream use the 4.5:1 terminal allowance in `rules.ansiFloor` for their red,
+green, yellow, blue, magenta and cyan and the bright forms of each (ANSI 1 to 6 and 9 to 14). At 7:1
+on white those colours are so dark that they read as black or grey. At the allowance each one sits
+between about 4.5:1 and 6:1, fully saturated at its hue, with the bright form a step lighter than
+the normal one so the two stay apart. Their black, white and grey slots keep 7:1.
+
+Zacess High Contrast Light and Zacess Deep Contrast Light take no allowance. Every one of their 16
+colours keeps 7:1 or more: the normal colours sit at about 9:1 and the bright forms at about 7:1,
+so the two still stay a step apart. Every terminal colour in the dark themes keeps 7:1 too. Code
+colours are not affected: every syntax colour keeps its theme's text floor or more.
 
 Zacess Warm Dark and Zacess Warm Light hold all 16 colours to their own 4.5:1 floor, so they list
 no dim slots. Every colour in Warm Dark keeps 6.8:1 or more and every colour in Warm Light 5.2:1 or
@@ -316,10 +342,10 @@ always checked.
 <!-- colour vision detail start: generated by scripts/build.mjs -->
 | Measure | Floor | Zacess Light | Zacess Dark | Zacess Yellow on Black | Zacess Cream | Zacess High Contrast Dark | Zacess High Contrast Light | Zacess Deep Contrast Dark | Zacess Deep Contrast Light | Zacess Warm Dark | Zacess Warm Light |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Closest tone | 0.05 | 0.053 (function and string) | 0.052 (error and warning) | 0.051 (error and warning) | 0.053 (function and string) | 0.053 (function and type) | 0.052 (function and type) | 0.052 (function and type) | 0.051 (control and keyword) | 0.055 (removed and changed) | 0.050 (function and type) |
-| Closest OKLab distance, protanopia | 0.04 | 0.093 (number and variable) | 0.053 (type and property) | 0.041 (function and type) | 0.094 (error and warning) | 0.078 (type and variable) | 0.046 (function and property) | 0.053 (control and keyword) | 0.051 (error and warning) | 0.058 (added and removed) | 0.057 (attribute and string) |
-| Closest OKLab distance, deuteranopia | 0.04 | 0.047 (string and invalid) | 0.078 (number and variable) | 0.040 (string and number) | 0.047 (string and invalid) | 0.041 (function and property) | 0.042 (string and regex) | 0.054 (string and invalid) | 0.052 (function and string) | 0.076 (type and property) | 0.041 (error and warning) |
-| Closest OKLab distance, tritanopia | 0.04 | 0.045 (error and warning) | 0.050 (error and warning) | 0.058 (error and warning) | 0.047 (error and warning) | 0.078 (function and type) | 0.041 (function and type) | 0.045 (string and number) | 0.059 (function and string) | 0.045 (function and variable) | 0.042 (added and changed) |
+| Closest tone | 0.05 | 0.055 (control and keyword) | 0.056 (property and string) | 0.057 (function and type) | 0.055 (function and string) | 0.055 (added and changed) | 0.056 (attribute and string) | 0.055 (string and number) | 0.053 (added and changed) | 0.053 (number and variable) | 0.053 (type and property) |
+| Closest OKLab distance, protanopia | 0.04 | 0.066 (number and variable) | 0.065 (control and keyword) | 0.064 (control and keyword) | 0.098 (attribute and string) | 0.077 (function and property) | 0.078 (attribute and string) | 0.059 (control and keyword) | 0.058 (function and type) | 0.066 (string and invalid) | 0.060 (function and type) |
+| Closest OKLab distance, deuteranopia | 0.04 | 0.047 (string and invalid) | 0.062 (control and keyword) | 0.060 (function and type) | 0.048 (string and invalid) | 0.054 (function and property) | 0.043 (attribute and string) | 0.054 (string and invalid) | 0.079 (added and removed) | 0.076 (type and property) | 0.061 (string and regex) |
+| Closest OKLab distance, tritanopia | 0.04 | 0.085 (error and warning) | 0.057 (control and keyword) | 0.075 (error and warning) | 0.053 (type and property) | 0.073 (function and property) | 0.067 (function and property) | 0.066 (string and regex) | 0.056 (type and property) | 0.057 (number and variable) | 0.043 (property and string) |
 <!-- colour vision detail end -->
 
 ## Known limits
@@ -353,11 +379,12 @@ always checked.
   weight rather than by colour.
 - Zed has no selected text colour and its terminal draws the editor's selection, so over a selection
   in Zed's terminal some ANSI colours fall below 4.5:1: to about 2.5:1 for the bright coloured slots
-  of the four light themes, which already sit near 4.5:1 on the background, to about 3.9:1 for ANSI
-  black in Zacess Dark and Zacess Yellow on Black and to about 3.6:1 for red, blue and magenta in
-  Zacess Deep Contrast Dark. In Zacess Warm Dark ANSI black falls to about 3.9:1 there and in Zacess
-  Warm Light the bright coloured slots to about 3.1:1. The terminal's default text keeps its theme's
-  text floor there.
+  of Zacess Light and Zacess Cream, which already sit near 4.5:1 on the background, to about 3.8:1
+  for the bright coloured slots of Zacess High Contrast Light, to about 3.9:1 for ANSI black in
+  Zacess Dark and Zacess Yellow on Black and to about 3.6:1 for red, blue and magenta in Zacess Deep
+  Contrast Dark. In Zacess Warm Dark ANSI black falls to about 3.9:1 there and in Zacess Warm Light
+  the bright coloured slots to about 3.8:1. The terminal's default text keeps its theme's text floor
+  there.
 - The cursor is drawn on top of a selection in the theme's cursor colour. It stays at least 0.08
   apart in OKLab from both selections. It sits at the edge of the selection, beside the
   background, where it keeps its full contrast.
@@ -365,6 +392,9 @@ always checked.
   cursor, so the terminal chooses it. Warp's themes set no cursor or selection colour at all.
   Terminal.app has no selected text colour, so its selection is the background only selection with
   the terminal text at 7:1 over it.
+- In Zacess Warm Light the background only selection and the current line have the same lightness
+  and differ by hue, blue against warm grey. In greyscale the two bands look alike, so a selection
+  that crosses the current line is told from it by the cursor at its edge.
 - The current line cannot reach 3:1 on the background for the same reason the background only
   selection cannot: every syntax colour would then fall below 4.5:1 over it. It is a band of 1.3:1
   to 1.4:1, held apart from the find match and both selections by OKLab distance.

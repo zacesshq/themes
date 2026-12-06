@@ -5,7 +5,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { ANSI_NAMES, OBSIDIAN_NON_TEXT_PAIRS, OBSIDIAN_SELECTION_TEXT_PAIRS, OBSIDIAN_SIGNAL_PAIRS, OBSIDIAN_SIGNAL_TEXT_PAIRS, OBSIDIAN_TEXT_PAIRS, OBSIDIAN_THEMES, ROOT, VSCODE_FALLBACK_KEYS, VSCODE_FILL_TEXT_PAIRS, VSCODE_HC_TEXT_PAIRS, VSCODE_NON_TEXT_PAIRS, VSCODE_TEXT_PAIRS, XCODE_KEYS, XCODE_SYNTAX_KEYS, loadPalette, loadSchema, rulesFor, styleOf } from "./lib/palette.mjs";
 import { validate } from "./lib/schema.mjs";
-import { measureAll, windowsSelectionText } from "./lib/measure.mjs";
+import { measureAll, widgetSelection, windowsSelectionText } from "./lib/measure.mjs";
 import { contrast, ratio } from "./lib/colour.mjs";
 import { parseToml } from "./lib/toml.mjs";
 import { checkXml } from "./lib/xml.mjs";
@@ -294,7 +294,10 @@ for (const theme of palette.themes) {
     if (contrast(fg, bg) < floor) fail("selection", `${theme.id} ${target}`, `selected text ${fg} on ${bg} is ${ratio(fg, bg)}:1, needs ${floor}:1`);
   }
   for (const [target, colour] of shipped.keeps) {
-    if (colour?.toLowerCase() !== theme.ui.selection) fail("selection", `${theme.id} ${target}`, `${colour} is not the background only selection ${theme.ui.selection} the checks measure`);
+    // VS Code's text fields take the widget selection, which a high contrast theme strengthens
+    const want = target.startsWith("VS Code text fields") ? widgetSelection(theme) : theme.ui.selection;
+    if (colour?.toLowerCase() !== want) fail("selection", `${theme.id} ${target}`, `${colour} is not the background only selection ${want} the checks measure`);
+    if (want !== theme.ui.selection && contrast(theme.ui.foreground, want) < palette.rules.selectionContrast) fail("selection", `${theme.id} ${target}`, `text ${theme.ui.foreground} on ${want} is ${ratio(theme.ui.foreground, want)}:1, needs ${palette.rules.selectionContrast}:1`);
   }
 }
 for (const theme of palette.themes) {

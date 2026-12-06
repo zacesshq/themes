@@ -8,6 +8,7 @@ import { contrast, parseHex, toHex } from "./lib/colour.mjs";
 import { UID, bplist } from "./lib/bplist.mjs";
 import { validate } from "./lib/schema.mjs";
 import { contrastTables } from "./lib/tables.mjs";
+import { towards, widgetSelection } from "./lib/measure.mjs";
 
 const palette = loadPalette();
 const schemaErrors = validate(loadSchema(), palette);
@@ -104,6 +105,13 @@ function vscodeSemantic(s) {
   };
 }
 
+function consoleInk(theme, ink) {
+  const u = theme.ui;
+  const text = theme.vscodeUiTheme.startsWith("hc") ? 7 : 4.5;
+  const selection = widgetSelection(theme);
+  return towards(ink, u.foreground, (c) => contrast(c, selection) >= 4.55 && contrast(c, u.surface) >= Math.min(text, contrast(ink, u.surface)));
+}
+
 function vscodeColors(theme) {
   const u = theme.ui;
   const s = theme.syntax;
@@ -117,7 +125,7 @@ function vscodeColors(theme) {
     focusBorder: u.borderActive,
     "widget.border": u.border,
     // text fields and the find widget keep their own text colour over a selection
-    "selection.background": u.selection,
+    "selection.background": widgetSelection(theme),
     "icon.foreground": u.foreground,
     "textLink.foreground": u.link,
     "textLink.activeForeground": u.link,
@@ -356,6 +364,76 @@ function vscodeColors(theme) {
   ANSI_NAMES.forEach((name, i) => {
     colours[`terminal.ansi${name[0].toUpperCase()}${name.slice(1)}`] = a[i];
   });
+  // the parts below have no palette role of their own. Left unset they take VS Code's default
+  // colours, which were chosen for its own themes and fall under the floor on these backgrounds
+  Object.assign(colours, {
+    // bracket pairs cycle through six syntax inks, each already held to the text floor
+    "editorBracketHighlight.foreground1": s.function,
+    "editorBracketHighlight.foreground2": s.keyword,
+    "editorBracketHighlight.foreground3": s.string,
+    "editorBracketHighlight.foreground4": s.number,
+    "editorBracketHighlight.foreground5": s.type,
+    "editorBracketHighlight.foreground6": s.control,
+    "editorBracketHighlight.unexpectedBracket.foreground": u.error,
+    "testing.iconPassed": s.added,
+    "testing.iconFailed": u.error,
+    "testing.iconErrored": u.error,
+    "testing.iconQueued": u.warning,
+    "testing.iconUnset": u.muted,
+    "testing.iconSkipped": u.muted,
+    "testing.runAction": s.added,
+    "mergeEditor.conflict.unhandledFocused.border": u.warning,
+    "mergeEditor.conflict.unhandledUnfocused.border": u.warning,
+    "mergeEditor.conflict.handledFocused.border": u.border,
+    "mergeEditor.conflict.handledUnfocused.border": u.border,
+    "symbolIcon.classForeground": s.type,
+    "symbolIcon.enumeratorForeground": s.type,
+    "symbolIcon.enumeratorMemberForeground": s.number,
+    "symbolIcon.eventForeground": s.control,
+    "symbolIcon.functionForeground": s.function,
+    "symbolIcon.methodForeground": s.function,
+    "symbolIcon.constructorForeground": s.function,
+    "symbolIcon.variableForeground": s.property,
+    "symbolIcon.fieldForeground": s.property,
+    "symbolIcon.interfaceForeground": s.type,
+    "symbolIcon.keywordForeground": s.keyword,
+    "symbolIcon.stringForeground": s.string,
+    "symbolIcon.numberForeground": s.number,
+    "scmGraph.foreground1": s.function,
+    "scmGraph.foreground2": s.string,
+    "scmGraph.foreground3": s.keyword,
+    "scmGraph.foreground4": s.number,
+    "scmGraph.foreground5": s.type,
+    "scmGraph.historyItemRefColor": u.accent,
+    "scmGraph.historyItemRemoteRefColor": s.keyword,
+    "scmGraph.historyItemBaseRefColor": s.number,
+    "scmGraph.historyItemHoverAdditionsForeground": s.added,
+    "scmGraph.historyItemHoverDeletionsForeground": s.removed,
+    "scmGraph.historyItemHoverLabelForeground": u.foreground,
+    "chat.linesAddedForeground": s.added,
+    "chat.linesRemovedForeground": s.removed,
+    "chat.editedFileForeground": s.changed,
+    // console text keeps its own colour over a selection, so each ink is strengthened until it
+    // reads there as well as on the panel
+    "debugConsole.infoForeground": consoleInk(theme, u.info),
+    "debugConsole.warningForeground": consoleInk(theme, u.warning),
+    "debugConsole.errorForeground": consoleInk(theme, u.error),
+    "debugConsole.sourceForeground": u.foreground,
+    "debugView.exceptionLabelBackground": u.error,
+    "debugView.exceptionLabelForeground": u.background,
+    "statusBarItem.prominentBackground": u.surface,
+    "statusBarItem.prominentForeground": u.foreground,
+    "statusBarItem.prominentHoverBackground": u.lineHighlight,
+    "statusBarItem.prominentHoverForeground": u.foreground,
+    "statusBarItem.warningBackground": u.warning,
+    "statusBarItem.warningForeground": u.background,
+    "statusBarItem.errorBackground": u.error,
+    "statusBarItem.errorForeground": u.background,
+    "terminalStickyScrollHover.background": u.lineHighlight,
+    // VS Code draws the command centre's text at 60 percent, so it takes the strongest ink there is
+    "commandCenter.foreground": theme.appearance === "light" ? "#000000" : "#ffffff",
+    "commandCenter.activeForeground": u.foreground,
+  });
   if (highContrast) {
     // high contrast themes draw contrastBorder around nearly every part, so it takes the calm
     // border colour and only focus, through contrastActiveBorder, takes the strong one
@@ -381,6 +459,24 @@ function buildVscode() {
     }));
     contributes.push({ label: theme.name, uiTheme: theme.vscodeUiTheme, path: `./${file}` });
   }
+  // the one audit check that does not match what VS Code draws, set aside with its reason
+  write("editors/vscode/.vscode-theme-audit.json", json({
+    $schema: "https://raw.githubusercontent.com/mickaellherminez/vscode-theme-audit/main/schema/config-v1.schema.json",
+    ignore: [
+      ...palette.themes.filter((t) => t.vscodeUiTheme.startsWith("hc")).map((t) => ({
+        check: "Editor: text / inactive selection",
+        theme: t.name,
+        reason: "High contrast themes draw editor.selectionForeground on an unfocused selection too (viewLine.ts adds inline-selected-text with no focus test), so the text is measured by the selected text check",
+      })),
+      // a selection as light as its line is told from it by hue. Darkening it far enough to differ
+      // in lightness would push every ink of a soft theme to 7:1
+      ...palette.themes.filter((t) => contrast(t.ui.selection, t.ui.lineHighlight) < 1.2 && !t.vscodeUiTheme.startsWith("hc")).map((t) => ({
+        check: "Editor: selection distinct from the current line",
+        theme: t.name,
+        reason: "The selection is blue and the current line is a warm grey of the same lightness, so the two differ by hue and not by contrast. A viewer with no colour vision cannot tell them apart by fill alone",
+      })),
+    ],
+  }));
   write("editors/vscode/package.json", json({
     name: "zacess-themes",
     displayName: "Zacess Themes",

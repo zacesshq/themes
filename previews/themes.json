@@ -1,7 +1,7 @@
 {
   "generatedFrom": "palette/zacess.json",
   "repository": "https://github.com/zacesshq/themes",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "rules": {
     "textContrast": 7,
     "findMatchContrast": 4.5,
@@ -592,7 +592,7 @@
         "lineNumberActive": "#111111",
         "findMatch": "#ffd400",
         "findMatchBorder": "#111111",
-        "error": "#810005",
+        "error": "#6b0422",
         "warning": "#843800",
         "info": "#003a84",
         "diffAddedBackground": "#e3f5e6",
@@ -602,15 +602,15 @@
       },
       "syntax": {
         "foreground": "#111111",
-        "keyword": "#59029f",
-        "control": "#5e003c",
+        "keyword": "#030091",
+        "control": "#6b0243",
         "function": "#0049a3",
-        "type": "#003737",
+        "type": "#014353",
         "variable": "#111111",
-        "parameter": "#4c2300",
+        "parameter": "#653931",
         "property": "#030075",
-        "string": "#004a0e",
-        "number": "#4c1b00",
+        "string": "#264607",
+        "number": "#431301",
         "comment": "#97016b",
         "operator": "#111111",
         "tag": "#59029f",
@@ -632,23 +632,23 @@
         },
         {
           "token": "keyword",
-          "colour": "#59029f",
+          "colour": "#030091",
           "style": [
             "bold"
           ],
-          "background": 10.85,
-          "selection": 6.02,
-          "lineHighlight": 7.94
+          "background": 14.86,
+          "selection": 8.24,
+          "lineHighlight": 10.87
         },
         {
           "token": "control",
-          "colour": "#5e003c",
+          "colour": "#6b0243",
           "style": [
             "bold"
           ],
-          "background": 13.62,
-          "selection": 7.55,
-          "lineHighlight": 9.97
+          "background": 12.24,
+          "selection": 6.78,
+          "lineHighlight": 8.96
         },
         {
           "token": "function",
@@ -660,11 +660,11 @@
         },
         {
           "token": "type",
-          "colour": "#003737",
+          "colour": "#014353",
           "style": [],
-          "background": 13.11,
-          "selection": 7.26,
-          "lineHighlight": 9.59
+          "background": 10.88,
+          "selection": 6.03,
+          "lineHighlight": 7.96
         },
         {
           "token": "variable",
@@ -676,13 +676,13 @@
         },
         {
           "token": "parameter",
-          "colour": "#4c2300",
+          "colour": "#653931",
           "style": [
             "italic"
           ],
-          "background": 13.56,
-          "selection": 7.52,
-          "lineHighlight": 9.92
+          "background": 9.62,
+          "selection": 5.33,
+          "lineHighlight": 7.03
         },
         {
           "token": "property",
@@ -694,19 +694,19 @@
         },
         {
           "token": "string",
-          "colour": "#004a0e",
+          "colour": "#264607",
           "style": [],
-          "background": 10.57,
-          "selection": 5.86,
-          "lineHighlight": 7.73
+          "background": 10.7,
+          "selection": 5.93,
+          "lineHighlight": 7.83
         },
         {
           "token": "number",
-          "colour": "#4c1b00",
+          "colour": "#431301",
           "style": [],
-          "background": 14.34,
-          "selection": 7.95,
-          "lineHighlight": 10.49
+          "background": 15.76,
+          "selection": 8.73,
+          "lineHighlight": 11.53
         },
         {
           "token": "comment",
@@ -811,8 +811,8 @@
         }
       },
       "pairs": {
-        "closestTone": 0.053,
-        "closestSimulated": 0.045
+        "closestTone": 0.055,
+        "closestSimulated": 0.047
       }
     },
     {
@@ -844,7 +844,7 @@
         "findMatch": "#4d4000",
         "findMatchBorder": "#ffd400",
         "error": "#ffccc4",
-        "warning": "#edc071",
+        "warning": "#e9b45a",
         "info": "#bddaff",
         "diffAddedBackground": "#0f2a17",
         "diffRemovedBackground": "#331414",
@@ -853,16 +853,16 @@
       },
       "syntax": {
         "foreground": "#f5f5f5",
-        "keyword": "#d3bdff",
-        "control": "#ffd2e6",
+        "keyword": "#eac9fd",
+        "control": "#fbe0fd",
         "function": "#84b7fa",
-        "type": "#03dedd",
+        "type": "#23dfd0",
         "variable": "#f5f5f5",
         "parameter": "#ffb97f",
         "property": "#c5e1ff",
-        "string": "#1ee646",
+        "string": "#92e118",
         "number": "#ffd9ba",
-        "comment": "#80c201",
+        "comment": "#8fc13c",
         "operator": "#f5f5f5",
         "tag": "#d3bdff",
         "attribute": "#ffdb9e",
@@ -883,23 +883,23 @@
         },
         {
           "token": "keyword",
-          "colour": "#d3bdff",
+          "colour": "#eac9fd",
           "style": [
             "bold"
           ],
-          "background": 11.14,
-          "selection": 5.93,
-          "lineHighlight": 7.96
+          "background": 12.73,
+          "selection": 6.77,
+          "lineHighlight": 9.09
         },
         {
           "token": "control",
-          "colour": "#ffd2e6",
+          "colour": "#fbe0fd",
           "style": [
             "bold"
           ],
-          "background": 13.92,
-          "selection": 7.41,
-          "lineHighlight": 9.95
+          "background": 15.32,
+          "selection": 8.16,
+          "lineHighlight": 10.95
         },
         {
           "token": "function",
@@ -911,11 +911,11 @@
         },
         {
           "token": "type",
-          "colour": "#03dedd",
+          "colour": "#23dfd0",
           "style": [],
-          "background": 11.14,
-          "selection": 5.93,
-          "lineHighlight": 7.96
+          "background": 11.18,
+          "selection": 5.95,
+          "lineHighlight": 7.99
         },
         {
           "token": "variable",
@@ -945,11 +945,11 @@
         },
         {
           "token": "string",
-          "colour": "#1ee646",
+          "colour": "#92e118",
           "style": [],
-          "background": 11.11,
-          "selection": 5.91,
-          "lineHighlight": 7.94
+          "background": 11.6,
+          "selection": 6.17,
+          "lineHighlight": 8.29
         },
         {
           "token": "number",
@@ -961,13 +961,13 @@
         },
         {
           "token": "comment",
-          "colour": "#80c201",
+          "colour": "#8fc13c",
           "style": [
             "italic"
           ],
-          "background": 8.59,
-          "selection": 4.57,
-          "lineHighlight": 6.14
+          "background": 8.79,
+          "selection": 4.68,
+          "lineHighlight": 6.28
         },
         {
           "token": "operator",
@@ -1040,13 +1040,13 @@
       ],
       "lowest": {
         "background": {
-          "token": "comment",
-          "ratio": 8.59
+          "token": "removed",
+          "ratio": 8.72
         },
         "anySurface": {
-          "token": "comment",
+          "token": "removed",
           "on": "diffAddedBackground",
-          "ratio": 7.06
+          "ratio": 7.17
         }
       },
       "selection": {
@@ -1057,13 +1057,13 @@
         "backgroundOnly": "#004769",
         "backgroundOnlyOnBackground": 1.87,
         "lowestSyntax": {
-          "token": "comment",
-          "ratio": 4.57
+          "token": "removed",
+          "ratio": 4.64
         }
       },
       "pairs": {
-        "closestTone": 0.052,
-        "closestSimulated": 0.05
+        "closestTone": 0.056,
+        "closestSimulated": 0.057
       }
     },
     {
@@ -1094,7 +1094,7 @@
         "lineNumberActive": "#ffeb3b",
         "findMatch": "#4b3a00",
         "findMatchBorder": "#ffffff",
-        "error": "#ffbeb5",
+        "error": "#fab7af",
         "warning": "#ffd8ab",
         "info": "#a6d2ff",
         "diffAddedBackground": "#0d2a12",
@@ -1106,14 +1106,14 @@
       "syntax": {
         "foreground": "#ffeb3b",
         "keyword": "#ffffff",
-        "control": "#0cedf6",
-        "function": "#88c3ff",
-        "type": "#e5c7ff",
+        "control": "#3df7fd",
+        "function": "#90cbfe",
+        "type": "#c9a7d5",
         "variable": "#ffeb3b",
-        "parameter": "#ffcca3",
+        "parameter": "#f6c0a6",
         "property": "#ffffff",
-        "string": "#43f480",
-        "number": "#ffa77e",
+        "string": "#7cfd8c",
+        "number": "#f8a17a",
         "comment": "#88c200",
         "operator": "#ffeb3b",
         "tag": "#ffffff",
@@ -1145,29 +1145,29 @@
         },
         {
           "token": "control",
-          "colour": "#0cedf6",
+          "colour": "#3df7fd",
           "style": [
             "bold"
           ],
-          "background": 14.46,
-          "selection": 6.82,
-          "lineHighlight": 10.42
+          "background": 15.92,
+          "selection": 7.51,
+          "lineHighlight": 11.47
         },
         {
           "token": "function",
-          "colour": "#88c3ff",
+          "colour": "#90cbfe",
           "style": [],
-          "background": 11.29,
-          "selection": 5.33,
-          "lineHighlight": 8.14
+          "background": 12.15,
+          "selection": 5.73,
+          "lineHighlight": 8.76
         },
         {
           "token": "type",
-          "colour": "#e5c7ff",
+          "colour": "#c9a7d5",
           "style": [],
-          "background": 13.94,
-          "selection": 6.58,
-          "lineHighlight": 10.04
+          "background": 9.97,
+          "selection": 4.7,
+          "lineHighlight": 7.18
         },
         {
           "token": "variable",
@@ -1179,13 +1179,13 @@
         },
         {
           "token": "parameter",
-          "colour": "#ffcca3",
+          "colour": "#f6c0a6",
           "style": [
             "italic"
           ],
-          "background": 14.41,
-          "selection": 6.8,
-          "lineHighlight": 10.39
+          "background": 13,
+          "selection": 6.13,
+          "lineHighlight": 9.37
         },
         {
           "token": "property",
@@ -1197,19 +1197,19 @@
         },
         {
           "token": "string",
-          "colour": "#43f480",
+          "colour": "#7cfd8c",
           "style": [],
-          "background": 14.49,
-          "selection": 6.83,
-          "lineHighlight": 10.44
+          "background": 16.28,
+          "selection": 7.68,
+          "lineHighlight": 11.73
         },
         {
           "token": "number",
-          "colour": "#ffa77e",
+          "colour": "#f8a17a",
           "style": [],
-          "background": 11.08,
-          "selection": 5.22,
-          "lineHighlight": 7.98
+          "background": 10.37,
+          "selection": 4.89,
+          "lineHighlight": 7.47
         },
         {
           "token": "comment",
@@ -1314,8 +1314,8 @@
         }
       },
       "pairs": {
-        "closestTone": 0.051,
-        "closestSimulated": 0.04
+        "closestTone": 0.057,
+        "closestSimulated": 0.06
       }
     },
     {
@@ -1346,7 +1346,7 @@
         "lineNumberActive": "#000000",
         "findMatch": "#ffd400",
         "findMatchBorder": "#000000",
-        "error": "#770004",
+        "error": "#62031e",
         "warning": "#803200",
         "info": "#00357a",
         "diffAddedBackground": "#e4f1d8",
@@ -1357,14 +1357,14 @@
       "syntax": {
         "foreground": "#000000",
         "keyword": "#530093",
-        "control": "#550036",
-        "function": "#004498",
+        "control": "#3b0849",
+        "function": "#3524cc",
         "type": "#003232",
         "variable": "#000000",
-        "parameter": "#441f00",
+        "parameter": "#522a24",
         "property": "#020068",
-        "string": "#00440c",
-        "number": "#451700",
+        "string": "#264002",
+        "number": "#3d0f00",
         "comment": "#8b0162",
         "operator": "#000000",
         "tag": "#530093",
@@ -1396,21 +1396,21 @@
         },
         {
           "token": "control",
-          "colour": "#550036",
+          "colour": "#3b0849",
           "style": [
             "bold"
           ],
-          "background": 13.52,
-          "selection": 7.34,
-          "lineHighlight": 10.09
+          "background": 14.78,
+          "selection": 8.03,
+          "lineHighlight": 11.03
         },
         {
           "token": "function",
-          "colour": "#004498",
+          "colour": "#3524cc",
           "style": [],
-          "background": 8.53,
-          "selection": 4.63,
-          "lineHighlight": 6.37
+          "background": 8.55,
+          "selection": 4.64,
+          "lineHighlight": 6.38
         },
         {
           "token": "type",
@@ -1430,13 +1430,13 @@
         },
         {
           "token": "parameter",
-          "colour": "#441f00",
+          "colour": "#522a24",
           "style": [
             "italic"
           ],
-          "background": 13.5,
-          "selection": 7.33,
-          "lineHighlight": 10.07
+          "background": 11.34,
+          "selection": 6.16,
+          "lineHighlight": 8.46
         },
         {
           "token": "property",
@@ -1448,19 +1448,19 @@
         },
         {
           "token": "string",
-          "colour": "#00440c",
+          "colour": "#264002",
           "style": [],
-          "background": 10.62,
-          "selection": 5.77,
-          "lineHighlight": 7.92
+          "background": 10.71,
+          "selection": 5.82,
+          "lineHighlight": 7.99
         },
         {
           "token": "number",
-          "colour": "#451700",
+          "colour": "#3d0f00",
           "style": [],
-          "background": 14.15,
-          "selection": 7.68,
-          "lineHighlight": 10.56
+          "background": 15.36,
+          "selection": 8.34,
+          "lineHighlight": 11.46
         },
         {
           "token": "comment",
@@ -1565,8 +1565,8 @@
         }
       },
       "pairs": {
-        "closestTone": 0.053,
-        "closestSimulated": 0.047
+        "closestTone": 0.055,
+        "closestSimulated": 0.048
       }
     },
     {
@@ -1608,15 +1608,15 @@
       },
       "syntax": {
         "foreground": "#ffffff",
-        "keyword": "#f5c400",
+        "keyword": "#f0f87f",
         "control": "#ffcdf0",
-        "function": "#8fd0ff",
-        "type": "#00f4e0",
+        "function": "#b8c4fc",
+        "type": "#28f6cb",
         "variable": "#ffffff",
-        "parameter": "#ffcf9e",
-        "property": "#c9a8ff",
-        "string": "#20fe34",
-        "number": "#ffb27a",
+        "parameter": "#febea7",
+        "property": "#c7a4fb",
+        "string": "#82f51d",
+        "number": "#efa267",
         "comment": "#c7b404",
         "operator": "#ffffff",
         "tag": "#f5c400",
@@ -1638,13 +1638,13 @@
         },
         {
           "token": "keyword",
-          "colour": "#f5c400",
+          "colour": "#f0f87f",
           "style": [
             "bold"
           ],
-          "background": 12.77,
-          "selection": 5.89,
-          "lineHighlight": 9.2
+          "background": 18.43,
+          "selection": 8.5,
+          "lineHighlight": 13.28
         },
         {
           "token": "control",
@@ -1658,19 +1658,19 @@
         },
         {
           "token": "function",
-          "colour": "#8fd0ff",
+          "colour": "#b8c4fc",
           "style": [],
-          "background": 12.63,
-          "selection": 5.82,
-          "lineHighlight": 9.1
+          "background": 12.33,
+          "selection": 5.68,
+          "lineHighlight": 8.89
         },
         {
           "token": "type",
-          "colour": "#00f4e0",
+          "colour": "#28f6cb",
           "style": [],
-          "background": 15.01,
-          "selection": 6.92,
-          "lineHighlight": 10.82
+          "background": 15.13,
+          "selection": 6.97,
+          "lineHighlight": 10.9
         },
         {
           "token": "variable",
@@ -1682,37 +1682,37 @@
         },
         {
           "token": "parameter",
-          "colour": "#ffcf9e",
+          "colour": "#febea7",
           "style": [
             "italic"
           ],
-          "background": 14.67,
-          "selection": 6.76,
-          "lineHighlight": 10.57
+          "background": 13.13,
+          "selection": 6.05,
+          "lineHighlight": 9.46
         },
         {
           "token": "property",
-          "colour": "#c9a8ff",
+          "colour": "#c7a4fb",
           "style": [],
-          "background": 10.52,
-          "selection": 4.85,
-          "lineHighlight": 7.58
+          "background": 10.13,
+          "selection": 4.67,
+          "lineHighlight": 7.3
         },
         {
           "token": "string",
-          "colour": "#20fe34",
+          "colour": "#82f51d",
           "style": [],
-          "background": 15.28,
-          "selection": 7.04,
-          "lineHighlight": 11.01
+          "background": 15.02,
+          "selection": 6.92,
+          "lineHighlight": 10.82
         },
         {
           "token": "number",
-          "colour": "#ffb27a",
+          "colour": "#efa267",
           "style": [],
-          "background": 11.9,
-          "selection": 5.48,
-          "lineHighlight": 8.57
+          "background": 10.03,
+          "selection": 4.62,
+          "lineHighlight": 7.23
         },
         {
           "token": "comment",
@@ -1817,8 +1817,8 @@
         }
       },
       "pairs": {
-        "closestTone": 0.053,
-        "closestSimulated": 0.041
+        "closestTone": 0.055,
+        "closestSimulated": 0.054
       }
     },
     {
@@ -1849,7 +1849,7 @@
         "lineNumberActive": "#000000",
         "findMatch": "#ffd400",
         "findMatchBorder": "#000000",
-        "error": "#8b0000",
+        "error": "#8d0e3f",
         "warning": "#4e1c00",
         "info": "#00337f",
         "diffAddedBackground": "#e0f5e3",
@@ -1859,15 +1859,15 @@
       },
       "syntax": {
         "foreground": "#000000",
-        "keyword": "#4b0091",
-        "control": "#8a0046",
-        "function": "#00347f",
+        "keyword": "#530091",
+        "control": "#8e004c",
+        "function": "#00105d",
         "type": "#004f4e",
         "variable": "#000000",
-        "parameter": "#6b3100",
+        "parameter": "#6f352e",
         "property": "#1e0090",
-        "string": "#005518",
-        "number": "#521e00",
+        "string": "#374e00",
+        "number": "#4e1d00",
         "comment": "#1701fb",
         "operator": "#000000",
         "tag": "#4b0091",
@@ -1876,7 +1876,7 @@
         "invalid": "#600000",
         "added": "#005518",
         "removed": "#4a0000",
-        "changed": "#00307a"
+        "changed": "#002a74"
       },
       "ratios": [
         {
@@ -1889,31 +1889,31 @@
         },
         {
           "token": "keyword",
-          "colour": "#4b0091",
+          "colour": "#530091",
           "style": [
             "bold"
           ],
-          "background": 12.29,
-          "selection": 6.57,
-          "lineHighlight": 9.34
+          "background": 11.81,
+          "selection": 6.31,
+          "lineHighlight": 8.98
         },
         {
           "token": "control",
-          "colour": "#8a0046",
+          "colour": "#8e004c",
           "style": [
             "bold"
           ],
-          "background": 9.68,
-          "selection": 5.17,
-          "lineHighlight": 7.35
+          "background": 9.31,
+          "selection": 4.98,
+          "lineHighlight": 7.07
         },
         {
           "token": "function",
-          "colour": "#00347f",
+          "colour": "#00105d",
           "style": [],
-          "background": 11.68,
-          "selection": 6.24,
-          "lineHighlight": 8.87
+          "background": 17.04,
+          "selection": 9.11,
+          "lineHighlight": 12.95
         },
         {
           "token": "type",
@@ -1933,13 +1933,13 @@
         },
         {
           "token": "parameter",
-          "colour": "#6b3100",
+          "colour": "#6f352e",
           "style": [
             "italic"
           ],
-          "background": 10.17,
-          "selection": 5.43,
-          "lineHighlight": 7.73
+          "background": 9.43,
+          "selection": 5.04,
+          "lineHighlight": 7.17
         },
         {
           "token": "property",
@@ -1951,19 +1951,19 @@
         },
         {
           "token": "string",
-          "colour": "#005518",
+          "colour": "#374e00",
           "style": [],
-          "background": 9.08,
-          "selection": 4.85,
-          "lineHighlight": 6.9
+          "background": 9.32,
+          "selection": 4.98,
+          "lineHighlight": 7.08
         },
         {
           "token": "number",
-          "colour": "#521e00",
+          "colour": "#4e1d00",
           "style": [],
-          "background": 13.59,
-          "selection": 7.27,
-          "lineHighlight": 10.33
+          "background": 14,
+          "selection": 7.48,
+          "lineHighlight": 10.64
         },
         {
           "token": "comment",
@@ -2037,11 +2037,11 @@
         },
         {
           "token": "changed",
-          "colour": "#00307a",
+          "colour": "#002a74",
           "style": [],
-          "background": 12.32,
-          "selection": 6.59,
-          "lineHighlight": 9.36
+          "background": 13.26,
+          "selection": 7.09,
+          "lineHighlight": 10.07
         }
       ],
       "lowest": {
@@ -2068,8 +2068,8 @@
         }
       },
       "pairs": {
-        "closestTone": 0.052,
-        "closestSimulated": 0.041
+        "closestTone": 0.056,
+        "closestSimulated": 0.043
       }
     },
     {
@@ -2111,21 +2111,21 @@
       "syntax": {
         "foreground": "#ffffff",
         "keyword": "#67aeff",
-        "control": "#ffabfd",
-        "function": "#ffdf5a",
+        "control": "#f9affa",
+        "function": "#ffed79",
         "type": "#00ebb1",
         "variable": "#ffffff",
         "parameter": "#ffffff",
         "property": "#c195ff",
         "string": "#ffaa7c",
-        "number": "#e19e00",
-        "comment": "#00c600",
+        "number": "#bfae31",
+        "comment": "#97e008",
         "operator": "#ffffff",
         "tag": "#67aeff",
         "attribute": "#c195ff",
         "regex": "#ff80c5",
         "invalid": "#fd8b78",
-        "added": "#00f000",
+        "added": "#38f216",
         "removed": "#ffaa7c",
         "changed": "#67aeff"
       },
@@ -2150,21 +2150,21 @@
         },
         {
           "token": "control",
-          "colour": "#ffabfd",
+          "colour": "#f9affa",
           "style": [
             "bold"
           ],
-          "background": 12.49,
-          "selection": 6.38,
-          "lineHighlight": 9
+          "background": 12.54,
+          "selection": 6.4,
+          "lineHighlight": 9.03
         },
         {
           "token": "function",
-          "colour": "#ffdf5a",
+          "colour": "#ffed79",
           "style": [],
-          "background": 15.95,
-          "selection": 8.14,
-          "lineHighlight": 11.49
+          "background": 17.64,
+          "selection": 9,
+          "lineHighlight": 12.71
         },
         {
           "token": "type",
@@ -2210,21 +2210,21 @@
         },
         {
           "token": "number",
-          "colour": "#e19e00",
+          "colour": "#bfae31",
           "style": [],
-          "background": 9.09,
-          "selection": 4.64,
-          "lineHighlight": 6.55
+          "background": 9.31,
+          "selection": 4.75,
+          "lineHighlight": 6.71
         },
         {
           "token": "comment",
-          "colour": "#00c600",
+          "colour": "#97e008",
           "style": [
             "italic"
           ],
-          "background": 9.07,
-          "selection": 4.63,
-          "lineHighlight": 6.54
+          "background": 12.98,
+          "selection": 6.62,
+          "lineHighlight": 9.35
         },
         {
           "token": "operator",
@@ -2272,11 +2272,11 @@
         },
         {
           "token": "added",
-          "colour": "#00f000",
+          "colour": "#38f216",
           "style": [],
-          "background": 13.46,
-          "selection": 6.87,
-          "lineHighlight": 9.7
+          "background": 13.88,
+          "selection": 7.08,
+          "lineHighlight": 10
         },
         {
           "token": "removed",
@@ -2319,8 +2319,8 @@
         }
       },
       "pairs": {
-        "closestTone": 0.052,
-        "closestSimulated": 0.045
+        "closestTone": 0.055,
+        "closestSimulated": 0.054
       }
     },
     {
@@ -2352,7 +2352,7 @@
         "findMatch": "#fff1a0",
         "findMatchBorder": "#b5200d",
         "error": "#aa0000",
-        "warning": "#642600",
+        "warning": "#571b02",
         "info": "#002ec2",
         "diffAddedBackground": "#eefaee",
         "diffRemovedBackground": "#fff3f3",
@@ -2362,23 +2362,23 @@
       "syntax": {
         "foreground": "#000000",
         "keyword": "#002ec2",
-        "control": "#950094",
-        "function": "#824100",
+        "control": "#580083",
+        "function": "#7b3839",
         "type": "#003a39",
         "variable": "#000000",
         "parameter": "#000000",
-        "property": "#2e0078",
-        "string": "#870000",
+        "property": "#28017c",
+        "string": "#6e0116",
         "number": "#a3005f",
-        "comment": "#006108",
+        "comment": "#285d11",
         "operator": "#000000",
         "tag": "#002ec2",
         "attribute": "#2e0078",
         "regex": "#a60049",
         "invalid": "#aa0000",
-        "added": "#006108",
-        "removed": "#730000",
-        "changed": "#002ec2"
+        "added": "#0b6023",
+        "removed": "#6c0902",
+        "changed": "#5c08b6"
       },
       "ratios": [
         {
@@ -2401,21 +2401,21 @@
         },
         {
           "token": "control",
-          "colour": "#950094",
+          "colour": "#580083",
           "style": [
             "bold"
           ],
-          "background": 7.76,
-          "selection": 5.11,
-          "lineHighlight": 5.41
+          "background": 12.05,
+          "selection": 7.93,
+          "lineHighlight": 8.4
         },
         {
           "token": "function",
-          "colour": "#824100",
+          "colour": "#7b3839",
           "style": [],
-          "background": 7.76,
-          "selection": 5.11,
-          "lineHighlight": 5.41
+          "background": 8.51,
+          "selection": 5.6,
+          "lineHighlight": 5.93
         },
         {
           "token": "type",
@@ -2445,19 +2445,19 @@
         },
         {
           "token": "property",
-          "colour": "#2e0078",
+          "colour": "#28017c",
           "style": [],
-          "background": 15.13,
-          "selection": 9.96,
-          "lineHighlight": 10.55
+          "background": 15.15,
+          "selection": 9.97,
+          "lineHighlight": 10.56
         },
         {
           "token": "string",
-          "colour": "#870000",
+          "colour": "#6e0116",
           "style": [],
-          "background": 10.34,
-          "selection": 6.81,
-          "lineHighlight": 7.21
+          "background": 12.5,
+          "selection": 8.23,
+          "lineHighlight": 8.71
         },
         {
           "token": "number",
@@ -2469,13 +2469,13 @@
         },
         {
           "token": "comment",
-          "colour": "#006108",
+          "colour": "#285d11",
           "style": [
             "italic"
           ],
-          "background": 7.73,
-          "selection": 5.09,
-          "lineHighlight": 5.39
+          "background": 7.88,
+          "selection": 5.18,
+          "lineHighlight": 5.49
         },
         {
           "token": "operator",
@@ -2523,27 +2523,27 @@
         },
         {
           "token": "added",
-          "colour": "#006108",
+          "colour": "#0b6023",
           "style": [],
-          "background": 7.73,
+          "background": 7.74,
           "selection": 5.09,
           "lineHighlight": 5.39
         },
         {
           "token": "removed",
-          "colour": "#730000",
+          "colour": "#6c0902",
           "style": [],
-          "background": 12.14,
-          "selection": 7.99,
-          "lineHighlight": 8.46
+          "background": 12.51,
+          "selection": 8.24,
+          "lineHighlight": 8.72
         },
         {
           "token": "changed",
-          "colour": "#002ec2",
+          "colour": "#5c08b6",
           "style": [],
-          "background": 9.67,
-          "selection": 6.37,
-          "lineHighlight": 6.74
+          "background": 9.69,
+          "selection": 6.38,
+          "lineHighlight": 6.76
         }
       ],
       "lowest": {
@@ -2570,8 +2570,8 @@
         }
       },
       "pairs": {
-        "closestTone": 0.051,
-        "closestSimulated": 0.051
+        "closestTone": 0.053,
+        "closestSimulated": 0.056
       }
     },
     {
@@ -2602,7 +2602,7 @@
         "lineNumberActive": "#e5d5b6",
         "findMatch": "#5f3e02",
         "findMatchBorder": "#f5e9a3",
-        "error": "#fca8a1",
+        "error": "#f5a19e",
         "warning": "#fac97c",
         "info": "#aad3f1",
         "diffAddedBackground": "#1d2a16",
@@ -2612,22 +2612,22 @@
       },
       "syntax": {
         "foreground": "#e5d5b6",
-        "keyword": "#f69d74",
-        "control": "#ffafc0",
-        "function": "#ffe8a1",
+        "keyword": "#fd9c3e",
+        "control": "#fcafca",
+        "function": "#fefca8",
         "type": "#71c0b6",
         "variable": "#e5d5b6",
-        "parameter": "#ffd1ad",
+        "parameter": "#fed6b1",
         "property": "#a4c9e9",
-        "string": "#abba6f",
-        "number": "#ecb4d8",
+        "string": "#a0bd77",
+        "number": "#d2bcef",
         "comment": "#beb19e",
         "operator": "#e5d5b6",
         "tag": "#f89b7b",
         "attribute": "#ffce9f",
         "regex": "#a6e3cd",
         "invalid": "#ffb1aa",
-        "added": "#94be7d",
+        "added": "#8ec171",
         "removed": "#ffb1aa",
         "changed": "#b6dbfc"
       },
@@ -2642,31 +2642,31 @@
         },
         {
           "token": "keyword",
-          "colour": "#f69d74",
+          "colour": "#fd9c3e",
           "style": [
             "bold"
           ],
-          "background": 8.09,
+          "background": 8.1,
           "selection": 4.67,
           "lineHighlight": 6.05
         },
         {
           "token": "control",
-          "colour": "#ffafc0",
+          "colour": "#fcafca",
           "style": [
             "bold"
           ],
-          "background": 9.84,
-          "selection": 5.68,
-          "lineHighlight": 7.35
+          "background": 9.82,
+          "selection": 5.67,
+          "lineHighlight": 7.34
         },
         {
           "token": "function",
-          "colour": "#ffe8a1",
+          "colour": "#fefca8",
           "style": [],
-          "background": 14.02,
-          "selection": 8.09,
-          "lineHighlight": 10.48
+          "background": 15.96,
+          "selection": 9.21,
+          "lineHighlight": 11.93
         },
         {
           "token": "type",
@@ -2686,13 +2686,13 @@
         },
         {
           "token": "parameter",
-          "colour": "#ffd1ad",
+          "colour": "#fed6b1",
           "style": [
             "italic"
           ],
-          "background": 12.13,
-          "selection": 7,
-          "lineHighlight": 9.07
+          "background": 12.53,
+          "selection": 7.23,
+          "lineHighlight": 9.36
         },
         {
           "token": "property",
@@ -2704,19 +2704,19 @@
         },
         {
           "token": "string",
-          "colour": "#abba6f",
+          "colour": "#a0bd77",
           "style": [],
-          "background": 8.09,
-          "selection": 4.67,
-          "lineHighlight": 6.04
+          "background": 8.13,
+          "selection": 4.69,
+          "lineHighlight": 6.08
         },
         {
           "token": "number",
-          "colour": "#ecb4d8",
+          "colour": "#d2bcef",
           "style": [],
-          "background": 9.79,
-          "selection": 5.65,
-          "lineHighlight": 7.32
+          "background": 9.87,
+          "selection": 5.69,
+          "lineHighlight": 7.37
         },
         {
           "token": "comment",
@@ -2774,11 +2774,11 @@
         },
         {
           "token": "added",
-          "colour": "#94be7d",
+          "colour": "#8ec171",
           "style": [],
-          "background": 8.04,
-          "selection": 4.64,
-          "lineHighlight": 6
+          "background": 8.11,
+          "selection": 4.68,
+          "lineHighlight": 6.06
         },
         {
           "token": "removed",
@@ -2821,8 +2821,8 @@
         }
       },
       "pairs": {
-        "closestTone": 0.055,
-        "closestSimulated": 0.045
+        "closestTone": 0.053,
+        "closestSimulated": 0.057
       }
     },
     {
@@ -2842,7 +2842,7 @@
         "accent": "#6d3b02",
         "accentForeground": "#f4ead5",
         "link": "#6d3b02",
-        "selection": "#a0d2fe",
+        "selection": "#9dcffb",
         "selectionStrong": "#215779",
         "selectionForeground": "#f4ead5",
         "listSelection": "#e7d6b3",
@@ -2854,7 +2854,7 @@
         "findMatch": "#fdc436",
         "findMatchBorder": "#2c1501",
         "error": "#710205",
-        "warning": "#623d02",
+        "warning": "#6f470d",
         "info": "#01385c",
         "diffAddedBackground": "#dae9d2",
         "diffRemovedBackground": "#fdddda",
@@ -2863,24 +2863,24 @@
       },
       "syntax": {
         "foreground": "#342410",
-        "keyword": "#832a01",
-        "control": "#760244",
-        "function": "#744f01",
-        "type": "#045247",
+        "keyword": "#901631",
+        "control": "#6d043e",
+        "function": "#794b09",
+        "type": "#2f4b31",
         "variable": "#342410",
-        "parameter": "#723902",
-        "property": "#02318d",
-        "string": "#04523a",
-        "number": "#962b70",
-        "comment": "#625240",
+        "parameter": "#3f0f00",
+        "property": "#012e89",
+        "string": "#064f51",
+        "number": "#630772",
+        "comment": "#3f3c09",
         "operator": "#342410",
         "tag": "#930e04",
-        "attribute": "#8c4105",
-        "regex": "#064045",
+        "attribute": "#95370a",
+        "regex": "#043d42",
         "invalid": "#62020b",
-        "added": "#08651b",
-        "removed": "#790411",
-        "changed": "#04488d"
+        "added": "#3a5f18",
+        "removed": "#6f050f",
+        "changed": "#074687"
       },
       "ratios": [
         {
@@ -2888,103 +2888,103 @@
           "colour": "#342410",
           "style": [],
           "background": 12.5,
-          "selection": 9.34,
+          "selection": 9.07,
           "lineHighlight": 9.44
         },
         {
           "token": "keyword",
-          "colour": "#832a01",
+          "colour": "#901631",
           "style": [
             "bold"
           ],
-          "background": 7.65,
-          "selection": 5.72,
-          "lineHighlight": 5.77
+          "background": 7.49,
+          "selection": 5.43,
+          "lineHighlight": 5.65
         },
         {
           "token": "control",
-          "colour": "#760244",
+          "colour": "#6d043e",
           "style": [
             "bold"
           ],
-          "background": 9.43,
-          "selection": 7.05,
-          "lineHighlight": 7.12
+          "background": 10.11,
+          "selection": 7.34,
+          "lineHighlight": 7.63
         },
         {
           "token": "function",
-          "colour": "#744f01",
+          "colour": "#794b09",
           "style": [],
-          "background": 6.14,
-          "selection": 4.59,
-          "lineHighlight": 4.63
+          "background": 6.22,
+          "selection": 4.51,
+          "lineHighlight": 4.7
         },
         {
           "token": "type",
-          "colour": "#045247",
+          "colour": "#2f4b31",
           "style": [],
-          "background": 7.63,
-          "selection": 5.7,
-          "lineHighlight": 5.76
+          "background": 8.09,
+          "selection": 5.87,
+          "lineHighlight": 6.11
         },
         {
           "token": "variable",
           "colour": "#342410",
           "style": [],
           "background": 12.5,
-          "selection": 9.34,
+          "selection": 9.07,
           "lineHighlight": 9.44
         },
         {
           "token": "parameter",
-          "colour": "#723902",
+          "colour": "#3f0f00",
           "style": [
             "italic"
           ],
-          "background": 7.63,
-          "selection": 5.71,
-          "lineHighlight": 5.76
+          "background": 13.73,
+          "selection": 9.96,
+          "lineHighlight": 10.37
         },
         {
           "token": "property",
-          "colour": "#02318d",
+          "colour": "#012e89",
           "style": [],
-          "background": 9.62,
-          "selection": 7.19,
-          "lineHighlight": 7.26
+          "background": 10.02,
+          "selection": 7.27,
+          "lineHighlight": 7.56
         },
         {
           "token": "string",
-          "colour": "#04523a",
+          "colour": "#064f51",
           "style": [],
-          "background": 7.73,
-          "selection": 5.78,
-          "lineHighlight": 5.83
+          "background": 7.82,
+          "selection": 5.68,
+          "lineHighlight": 5.91
         },
         {
           "token": "number",
-          "colour": "#962b70",
+          "colour": "#630772",
           "style": [],
-          "background": 6.11,
-          "selection": 4.56,
-          "lineHighlight": 4.61
+          "background": 9.74,
+          "selection": 7.06,
+          "lineHighlight": 7.35
         },
         {
           "token": "comment",
-          "colour": "#625240",
+          "colour": "#3f3c09",
           "style": [
             "italic"
           ],
-          "background": 6.27,
-          "selection": 4.69,
-          "lineHighlight": 4.73
+          "background": 9.44,
+          "selection": 6.84,
+          "lineHighlight": 7.12
         },
         {
           "token": "operator",
           "colour": "#342410",
           "style": [],
           "background": 12.5,
-          "selection": 9.34,
+          "selection": 9.07,
           "lineHighlight": 9.44
         },
         {
@@ -2994,24 +2994,24 @@
             "bold"
           ],
           "background": 7.62,
-          "selection": 5.7,
+          "selection": 5.53,
           "lineHighlight": 5.75
         },
         {
           "token": "attribute",
-          "colour": "#8c4105",
+          "colour": "#95370a",
           "style": [],
-          "background": 6.11,
-          "selection": 4.57,
-          "lineHighlight": 4.61
+          "background": 6.21,
+          "selection": 4.5,
+          "lineHighlight": 4.69
         },
         {
           "token": "regex",
-          "colour": "#064045",
+          "colour": "#043d42",
           "style": [],
-          "background": 9.62,
-          "selection": 7.19,
-          "lineHighlight": 7.26
+          "background": 10.03,
+          "selection": 7.28,
+          "lineHighlight": 7.57
         },
         {
           "token": "invalid",
@@ -3020,43 +3020,43 @@
             "underline"
           ],
           "background": 11.46,
-          "selection": 8.57,
+          "selection": 8.31,
           "lineHighlight": 8.65
         },
         {
           "token": "added",
-          "colour": "#08651b",
+          "colour": "#3a5f18",
           "style": [],
-          "background": 6.08,
-          "selection": 4.55,
-          "lineHighlight": 4.59
+          "background": 6.21,
+          "selection": 4.5,
+          "lineHighlight": 4.68
         },
         {
           "token": "removed",
-          "colour": "#790411",
+          "colour": "#6f050f",
           "style": [],
-          "background": 9.56,
-          "selection": 7.14,
-          "lineHighlight": 7.21
+          "background": 10.31,
+          "selection": 7.48,
+          "lineHighlight": 7.78
         },
         {
           "token": "changed",
-          "colour": "#04488d",
+          "colour": "#074687",
           "style": [],
-          "background": 7.58,
-          "selection": 5.67,
-          "lineHighlight": 5.72
+          "background": 7.86,
+          "selection": 5.7,
+          "lineHighlight": 5.93
         }
       ],
       "lowest": {
         "background": {
-          "token": "added",
-          "ratio": 6.08
+          "token": "attribute",
+          "ratio": 6.21
         },
         "anySurface": {
-          "token": "added",
+          "token": "attribute",
           "on": "listSelection",
-          "ratio": 5.07
+          "ratio": 5.18
         }
       },
       "selection": {
@@ -3064,16 +3064,16 @@
         "text": "#f4ead5",
         "textOnBlock": 6.5,
         "blockOnBackground": 6.5,
-        "backgroundOnly": "#a0d2fe",
-        "backgroundOnlyOnBackground": 1.33,
+        "backgroundOnly": "#9dcffb",
+        "backgroundOnlyOnBackground": 1.37,
         "lowestSyntax": {
-          "token": "added",
-          "ratio": 4.55
+          "token": "attribute",
+          "ratio": 4.5
         }
       },
       "pairs": {
-        "closestTone": 0.05,
-        "closestSimulated": 0.041
+        "closestTone": 0.053,
+        "closestSimulated": 0.043
       }
     }
   ]

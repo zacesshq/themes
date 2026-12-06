@@ -76,7 +76,7 @@ body:
     id: version
     attributes:
       label: Editor version and theme version
-      placeholder: VS Code 1.105 on macOS 26, Zacess Themes 1.0.0
+      placeholder: VS Code 1.105 on macOS 26, Zacess Themes 1.1.0
   - type: dropdown
     id: ai-use
     attributes:

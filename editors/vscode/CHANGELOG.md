@@ -4,6 +4,18 @@ All notable changes to the Zacess Themes extension are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-06
+
+### Fixed
+
+- Colours a reader has to tell apart no longer look alike under colour vision deficiency. An independent audit with vscode-theme-audit 0.3.0 found colours below their contrast floor and pairs that sat too close in normal vision or under simulated protanopia, deuteranopia or tritanopia. All ten themes now pass it with no failures. Each colour that moved keeps its theme's text floor, its hue family and as much of its strength as the pairs allow.
+- About 60 colour keys that fell back to VS Code's defaults are now set by the themes: the bracket pair colours, test results, merge conflict marks, symbol icons, the source control graph, the chat panel, the debug console and the prominent, warning and error status bar items.
+- Selected text in a text field and in the debug console sits on a stronger block. The editor's own selection is unchanged.
+
+### Changed
+
+- Zacess High Contrast Light and Zacess Deep Contrast Light hold all 16 terminal colours to 7:1 or more. Zacess Light and Zacess Cream keep the 4.5:1 terminal allowance for their coloured slots.
+
 ## [1.0.0] - 2026-11-08
 
 ### Added

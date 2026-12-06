@@ -4,7 +4,7 @@
 
 ;; Author: Zacess <contact@zacess.com>
 ;; URL: https://github.com/zacesshq/themes
-;; Version: 1.0.0
+;; Version: 1.1.0
 ;; SPDX-License-Identifier: MIT
 
 ;;; Commentary:
@@ -44,23 +44,23 @@
  '(warning ((t (:foreground "#ffd28a" :weight bold))))
  '(success ((t (:foreground "#3bff59" :weight bold))))
  '(trailing-whitespace ((t (:background "#3d0008"))))
- '(font-lock-keyword-face ((t (:foreground "#f5c400" :weight bold))))
- '(font-lock-builtin-face ((t (:foreground "#8fd0ff"))))
- '(font-lock-function-name-face ((t (:foreground "#8fd0ff"))))
- '(font-lock-function-call-face ((t (:foreground "#8fd0ff"))))
- '(font-lock-type-face ((t (:foreground "#00f4e0"))))
+ '(font-lock-keyword-face ((t (:foreground "#f0f87f" :weight bold))))
+ '(font-lock-builtin-face ((t (:foreground "#b8c4fc"))))
+ '(font-lock-function-name-face ((t (:foreground "#b8c4fc"))))
+ '(font-lock-function-call-face ((t (:foreground "#b8c4fc"))))
+ '(font-lock-type-face ((t (:foreground "#28f6cb"))))
  '(font-lock-variable-name-face ((t (:foreground "#ffffff"))))
  '(font-lock-variable-use-face ((t (:foreground "#ffffff"))))
- '(font-lock-property-name-face ((t (:foreground "#c9a8ff"))))
- '(font-lock-property-use-face ((t (:foreground "#c9a8ff"))))
- '(font-lock-string-face ((t (:foreground "#20fe34"))))
+ '(font-lock-property-name-face ((t (:foreground "#c7a4fb"))))
+ '(font-lock-property-use-face ((t (:foreground "#c7a4fb"))))
+ '(font-lock-string-face ((t (:foreground "#82f51d"))))
  '(font-lock-doc-face ((t (:foreground "#c7b404" :slant italic))))
  '(font-lock-doc-markup-face ((t (:foreground "#c7b404" :slant italic :weight bold))))
- '(font-lock-constant-face ((t (:foreground "#ffb27a"))))
- '(font-lock-number-face ((t (:foreground "#ffb27a"))))
+ '(font-lock-constant-face ((t (:foreground "#efa267"))))
+ '(font-lock-number-face ((t (:foreground "#efa267"))))
  '(font-lock-comment-face ((t (:foreground "#c7b404" :slant italic))))
  '(font-lock-comment-delimiter-face ((t (:foreground "#c7b404" :slant italic))))
- '(font-lock-preprocessor-face ((t (:foreground "#f5c400" :weight bold))))
+ '(font-lock-preprocessor-face ((t (:foreground "#f0f87f" :weight bold))))
  '(font-lock-regexp-grouping-backslash ((t (:foreground "#ffa6c9" :weight bold))))
  '(font-lock-regexp-grouping-construct ((t (:foreground "#ffa6c9" :weight bold))))
  '(font-lock-escape-face ((t (:foreground "#ffa6c9"))))

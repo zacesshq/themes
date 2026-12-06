@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mickaellherminez/vscode-theme-audit/main/schema/config-v1.schema.json",
+  "ignore": [
+    {
+      "check": "Editor: text / inactive selection",
+      "theme": "Zacess Yellow on Black",
+      "reason": "High contrast themes draw editor.selectionForeground on an unfocused selection too (viewLine.ts adds inline-selected-text with no focus test), so the text is measured by the selected text check"
+    },
+    {
+      "check": "Editor: text / inactive selection",
+      "theme": "Zacess High Contrast Dark",
+      "reason": "High contrast themes draw editor.selectionForeground on an unfocused selection too (viewLine.ts adds inline-selected-text with no focus test), so the text is measured by the selected text check"
+    },
+    {
+      "check": "Editor: text / inactive selection",
+      "theme": "Zacess High Contrast Light",
+      "reason": "High contrast themes draw editor.selectionForeground on an unfocused selection too (viewLine.ts adds inline-selected-text with no focus test), so the text is measured by the selected text check"
+    },
+    {
+      "check": "Editor: text / inactive selection",
+      "theme": "Zacess Deep Contrast Dark",
+      "reason": "High contrast themes draw editor.selectionForeground on an unfocused selection too (viewLine.ts adds inline-selected-text with no focus test), so the text is measured by the selected text check"
+    },
+    {
+      "check": "Editor: text / inactive selection",
+      "theme": "Zacess Deep Contrast Light",
+      "reason": "High contrast themes draw editor.selectionForeground on an unfocused selection too (viewLine.ts adds inline-selected-text with no focus test), so the text is measured by the selected text check"
+    },
+    {
+      "check": "Editor: selection distinct from the current line",
+      "theme": "Zacess Warm Light",
+      "reason": "The selection is blue and the current line is a warm grey of the same lightness, so the two differ by hue and not by contrast. A viewer with no colour vision cannot tell them apart by fill alone"
+    }
+  ]
+}

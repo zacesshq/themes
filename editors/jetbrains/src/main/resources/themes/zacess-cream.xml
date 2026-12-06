@@ -71,13 +71,13 @@
     </option>
     <option name="DEFAULT_PARAMETER">
       <value>
-        <option name="FOREGROUND" value="441f00" />
+        <option name="FOREGROUND" value="522a24" />
         <option name="FONT_TYPE" value="2" />
       </value>
     </option>
     <option name="DEFAULT_REASSIGNED_PARAMETER">
       <value>
-        <option name="FOREGROUND" value="441f00" />
+        <option name="FOREGROUND" value="522a24" />
         <option name="FONT_TYPE" value="2" />
       </value>
     </option>
@@ -93,22 +93,22 @@
     </option>
     <option name="DEFAULT_FUNCTION_DECLARATION">
       <value>
-        <option name="FOREGROUND" value="004498" />
+        <option name="FOREGROUND" value="3524cc" />
       </value>
     </option>
     <option name="DEFAULT_FUNCTION_CALL">
       <value>
-        <option name="FOREGROUND" value="004498" />
+        <option name="FOREGROUND" value="3524cc" />
       </value>
     </option>
     <option name="DEFAULT_INSTANCE_METHOD">
       <value>
-        <option name="FOREGROUND" value="004498" />
+        <option name="FOREGROUND" value="3524cc" />
       </value>
     </option>
     <option name="DEFAULT_STATIC_METHOD">
       <value>
-        <option name="FOREGROUND" value="004498" />
+        <option name="FOREGROUND" value="3524cc" />
       </value>
     </option>
     <option name="DEFAULT_CLASS_NAME">
@@ -128,7 +128,7 @@
     </option>
     <option name="DEFAULT_STRING">
       <value>
-        <option name="FOREGROUND" value="00440c" />
+        <option name="FOREGROUND" value="264002" />
       </value>
     </option>
     <option name="DEFAULT_VALID_STRING_ESCAPE">
@@ -145,17 +145,17 @@
     </option>
     <option name="DEFAULT_NUMBER">
       <value>
-        <option name="FOREGROUND" value="451700" />
+        <option name="FOREGROUND" value="3d0f00" />
       </value>
     </option>
     <option name="DEFAULT_CONSTANT">
       <value>
-        <option name="FOREGROUND" value="451700" />
+        <option name="FOREGROUND" value="3d0f00" />
       </value>
     </option>
     <option name="DEFAULT_PREDEFINED_SYMBOL">
       <value>
-        <option name="FOREGROUND" value="451700" />
+        <option name="FOREGROUND" value="3d0f00" />
       </value>
     </option>
     <option name="DEFAULT_LINE_COMMENT">
@@ -225,12 +225,12 @@
     </option>
     <option name="DEFAULT_METADATA">
       <value>
-        <option name="FOREGROUND" value="004498" />
+        <option name="FOREGROUND" value="3524cc" />
       </value>
     </option>
     <option name="DEFAULT_LABEL">
       <value>
-        <option name="FOREGROUND" value="550036" />
+        <option name="FOREGROUND" value="3b0849" />
         <option name="FONT_TYPE" value="1" />
       </value>
     </option>
@@ -247,7 +247,7 @@
     </option>
     <option name="DEFAULT_ENTITY">
       <value>
-        <option name="FOREGROUND" value="451700" />
+        <option name="FOREGROUND" value="3d0f00" />
       </value>
     </option>
     <option name="DEFAULT_TEMPLATE_LANGUAGE_COLOR">
@@ -288,17 +288,17 @@
     </option>
     <option name="PY.DOC_COMMENT">
       <value>
-        <option name="FOREGROUND" value="00440c" />
+        <option name="FOREGROUND" value="264002" />
       </value>
     </option>
     <option name="PY.DECORATOR">
       <value>
-        <option name="FOREGROUND" value="004498" />
+        <option name="FOREGROUND" value="3524cc" />
       </value>
     </option>
     <option name="PY.BUILTIN_NAME">
       <value>
-        <option name="FOREGROUND" value="004498" />
+        <option name="FOREGROUND" value="3524cc" />
       </value>
     </option>
     <option name="PY.SELF_PARAMETER">
@@ -323,7 +323,7 @@
     </option>
     <option name="ERRORS_ATTRIBUTES">
       <value>
-        <option name="EFFECT_COLOR" value="770004" />
+        <option name="EFFECT_COLOR" value="62031e" />
         <option name="EFFECT_TYPE" value="2" />
       </value>
     </option>
@@ -408,7 +408,7 @@
     </option>
     <option name="TODO_DEFAULT_ATTRIBUTES">
       <value>
-        <option name="FOREGROUND" value="550036" />
+        <option name="FOREGROUND" value="3b0849" />
         <option name="FONT_TYPE" value="3" />
       </value>
     </option>
@@ -445,7 +445,7 @@
     </option>
     <option name="CONSOLE_ERROR_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="770004" />
+        <option name="FOREGROUND" value="62031e" />
       </value>
     </option>
     <option name="CONSOLE_SYSTEM_OUTPUT">
@@ -455,13 +455,13 @@
     </option>
     <option name="CONSOLE_USER_INPUT">
       <value>
-        <option name="FOREGROUND" value="004498" />
+        <option name="FOREGROUND" value="3524cc" />
         <option name="FONT_TYPE" value="2" />
       </value>
     </option>
     <option name="LOG_ERROR_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="770004" />
+        <option name="FOREGROUND" value="62031e" />
       </value>
     </option>
     <option name="LOG_WARNING_OUTPUT">

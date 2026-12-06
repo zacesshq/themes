@@ -5,8 +5,9 @@ Windows Terminal. In the dark
 themes every one of the 16 terminal colours keeps at least 7:1 contrast on the background, ANSI
 black included: in Zacess Dark, Zacess Yellow on Black and Zacess High Contrast Dark it is a mid
 grey, so text a program prints in black stays readable. Zacess Deep Contrast Dark keeps ANSI black true black for use as a
-background. The light themes keep their coloured slots vivid at the 4.5:1 terminal allowance, since
-at 7:1 they would read as black, while their black, white and grey slots keep 7:1.
+background. Zacess Light and Zacess Cream keep their coloured slots vivid at the 4.5:1 terminal
+allowance, while their black, white and grey slots keep 7:1. Zacess High Contrast Light and Zacess
+Deep Contrast Light take no allowance: every one of their 16 colours keeps 7:1 or more.
 Zacess Warm Dark and Zacess Warm Light are the gentler pair: every one of their 16 colours keeps
 4.5:1, the floor the Warm pair is held to.
 [ACCESSIBILITY.md](../../ACCESSIBILITY.md#terminal-colours) explains all three.

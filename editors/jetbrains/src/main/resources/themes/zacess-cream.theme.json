@@ -20,7 +20,7 @@
       "separatorColor": "#6e6555",
       "focusColor": "#004498",
       "focusedBorderColor": "#004498",
-      "errorForeground": "#770004",
+      "errorForeground": "#62031e",
       "acceleratorForeground": "#3f382c"
     },
     "Component": {
@@ -28,8 +28,8 @@
       "focusColor": "#004498",
       "focusedBorderColor": "#004498",
       "borderColor": "#6e6555",
-      "errorFocusColor": "#770004",
-      "inactiveErrorFocusColor": "#770004",
+      "errorFocusColor": "#62031e",
+      "inactiveErrorFocusColor": "#62031e",
       "warningFocusColor": "#803200",
       "inactiveWarningFocusColor": "#803200"
     },

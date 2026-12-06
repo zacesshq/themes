@@ -1,6 +1,6 @@
 // every measurement the checks, the tables and the website data share, so a number in the
 // README is always the number CI enforced
-import { DEFICIENCIES, contrast, distance, luminance, oklab, ratio, simulate } from "./colour.mjs";
+import { DEFICIENCIES, contrast, distance, luminance, oklab, parseHex, ratio, simulate, toHex } from "./colour.mjs";
 import { CURSOR_NEIGHBOURS, LINE_NEIGHBOURS, SELECTION_NEIGHBOURS, SELECTION_TEXT, TEXT_SURFACES, UI_TEXT, UI_NON_TEXT, rulesFor, styleOf, terminalText } from "./palette.mjs";
 
 // tone is the cube root of relative luminance: the OKLab lightness of the grey with the same
@@ -150,3 +150,24 @@ export function measureTheme(palette, theme) {
 }
 
 export const measureAll = (palette) => palette.themes.map((t) => ({ theme: t, ...measureTheme(palette, t) }));
+
+// a colour stepped towards another until a test passes, so a derived colour moves no further
+// from its palette role than it has to
+export function towards(from, to, ok) {
+  const a = parseHex(from);
+  const b = parseHex(to);
+  for (let t = 0; t <= 1.0001; t += 0.02) {
+    const c = toHex(a.map((v, i) => Math.round(v + (b[i] - v) * t)));
+    if (ok(c)) return c;
+  }
+  return to;
+}
+
+// the selection in VS Code's text fields and debug console. It sits on the panel as well as the
+// background, so it takes the palette's selection strengthened until it shows on both: at 2:1 in
+// a high contrast theme and 1.35:1 in the others. The editor's own selection is left alone
+export function widgetSelection(theme) {
+  const u = theme.ui;
+  const floor = theme.vscodeUiTheme.startsWith("hc") ? 2.05 : 1.38;
+  return towards(u.selection, u.foreground, (c) => contrast(c, u.surface) >= floor && contrast(c, u.background) >= floor);
+}

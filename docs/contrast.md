@@ -7,7 +7,7 @@ the ones CI enforced. Every ratio is rounded down.
 | Theme | Text on background | Lowest syntax colour on background | Lowest syntax colour over a diff or a selected row | Current line | Selection |
 | --- | --- | --- | --- | --- | --- |
 | Zacess Light | `#111111` on `#ffffff`, 18.8:1 | 8.2:1 (comment) | 7.1:1 (comment on a removed line) | `#d6dde8` 1.3:1 on the background, syntax 6.0:1 (comment) | `#ffffff` on `#0150b2`, 7.5:1; background only `#9bc3ff`, syntax 4.5:1 (comment) |
-| Zacess Dark | `#f5f5f5` on `#121212`, 17.1:1 | 8.5:1 (comment) | 7.0:1 (comment on an added line) | `#2f2f2f` 1.3:1 on the background, syntax 6.1:1 (comment) | `#121212` on `#4fbdff`, 8.9:1; background only `#004769`, syntax 4.5:1 (comment) |
+| Zacess Dark | `#f5f5f5` on `#121212`, 17.1:1 | 8.7:1 (removed) | 7.1:1 (removed on an added line) | `#2f2f2f` 1.3:1 on the background, syntax 6.2:1 (removed) | `#121212` on `#4fbdff`, 8.9:1; background only `#004769`, syntax 4.6:1 (removed) |
 | Zacess Yellow on Black | `#ffeb3b` on `#000000`, 17.1:1 | 9.7:1 (comment) | 7.0:1 (comment on a selected row) | `#262626` 1.3:1 on the background, syntax 7.0:1 (comment) | `#000000` on `#09bcc4`, 9.0:1; background only `#024b4e`, syntax 4.6:1 (comment) |
 | Zacess Cream | `#000000` on `#fdf6e3`, 19.4:1 | 8.4:1 (added) | 7.3:1 (added on a selected row) | `#c8dadd` 1.3:1 on the background, syntax 6.2:1 (added) | `#fdf6e3` on `#7401ca`, 7.4:1; background only `#c8a9ff`, syntax 4.5:1 (added) |
 | Zacess High Contrast Dark | `#ffffff` on `#000000`, 21.0:1 | 9.9:1 (comment) | 7.1:1 (comment on a selected row) | `#262626` 1.3:1 on the background, syntax 7.1:1 (comment) | `#000000` on `#bf96ff`, 9.0:1; background only `#6501ae`, syntax 4.5:1 (comment) |
@@ -15,7 +15,7 @@ the ones CI enforced. Every ratio is rounded down.
 | Zacess Deep Contrast Dark | `#ffffff` on `#000000`, 21.0:1 | 9.0:1 (property) | 7.0:1 (property on a selected row) | `#262626` 1.3:1 on the background, syntax 6.4:1 (property) | `#000000` on `#ff70ff`, 9.0:1; background only `#720072`, syntax 4.6:1 (property) |
 | Zacess Deep Contrast Light | `#000000` on `#ffffff`, 21.0:1 | 7.7:1 (number) | 7.0:1 (number on a selected row) | `#c8debd` 1.4:1 on the background, syntax 5.3:1 (number) | `#ffffff` on `#990098`, 7.4:1; background only `#ffbcfa`, syntax 5.0:1 (number) |
 | Zacess Warm Dark | `#e5d5b6` on `#211b17`, 11.7:1 | 8.0:1 (type) | 5.7:1 (type on a selected row) | `#36322d` 1.3:1 on the background, syntax 6.0:1 (type) | `#211b17` on `#7abad3`, 7.9:1; background only `#2c465c`, syntax 4.6:1 (type) |
-| Zacess Warm Light | `#342410` on `#f4ead5`, 12.5:1 | 6.0:1 (added) | 5.0:1 (added on a selected row) | `#d0cec0` 1.3:1 on the background, syntax 4.5:1 (added) | `#f4ead5` on `#215779`, 6.5:1; background only `#a0d2fe`, syntax 4.5:1 (added) |
+| Zacess Warm Light | `#342410` on `#f4ead5`, 12.5:1 | 6.2:1 (attribute) | 5.1:1 (attribute on a selected row) | `#d0cec0` 1.3:1 on the background, syntax 4.6:1 (added) | `#f4ead5` on `#215779`, 6.5:1; background only `#9dcffb`, syntax 4.5:1 (attribute) |
 <!-- contrast summary end -->
 
 Every token in every theme, the interface colours, the terminal colours and the colour vision results
@@ -48,8 +48,8 @@ themes.
 | Interface text: muted text, links, errors, warnings, information, line numbers and button text | 7:1, 4.5:1 in the Warm pair |
 | Borders, dividers, focus outlines, indent guides and whitespace markers, on every surface they divide | 3:1 |
 | Find match, word and bracket outlines and the diff marks in the gutter, on the background, the current line and the match | 3:1 |
-| Every terminal colour in a dark theme plus the black, white and grey slots in a light theme | 7:1, 4.5:1 in the Warm pair |
-| The coloured terminal slots in a light theme, listed as dim and named in ACCESSIBILITY.md | 4.5:1 |
+| Every terminal colour in a dark theme and in both high contrast light themes, plus the black, white and grey slots in Zacess Light and Zacess Cream | 7:1, 4.5:1 in the Warm pair |
+| The coloured terminal slots in Zacess Light and Zacess Cream, listed as dim and named in ACCESSIBILITY.md | 4.5:1 |
 | Every coloured terminal output against the terminal's default text: tone difference or OKLab distance in normal vision and under each simulation | 0.05 or 0.04 |
 | Two paired tokens: tone difference (the cube root of relative luminance) | 0.05 |
 | Two paired tokens under simulated protanopia, deuteranopia and tritanopia: OKLab distance | 0.04 |

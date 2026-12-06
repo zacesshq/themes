@@ -28,7 +28,7 @@
 	<key>DVTConsoleTextInsertionPointColor</key>
 	<string>0.356863 0.07451 0.003922 1</string>
 	<key>DVTConsoleTextSelectionColor</key>
-	<string>0.627451 0.823529 0.996078 1</string>
+	<string>0.615686 0.811765 0.984314 1</string>
 	<key>DVTDebuggerInstructionPointerColor</key>
 	<string>0.854902 0.913725 0.823529 1</string>
 	<key>DVTFontAndColorVersion</key>
@@ -76,15 +76,15 @@
 	<key>DVTScrollbarMarkerBreakpointColor</key>
 	<string>0.427451 0.231373 0.007843 1</string>
 	<key>DVTScrollbarMarkerDiffColor</key>
-	<string>0.015686 0.282353 0.552941 1</string>
+	<string>0.027451 0.27451 0.529412 1</string>
 	<key>DVTScrollbarMarkerDiffConflictColor</key>
 	<string>0.443137 0.007843 0.019608 1</string>
 	<key>DVTScrollbarMarkerErrorColor</key>
 	<string>0.443137 0.007843 0.019608 1</string>
 	<key>DVTScrollbarMarkerRuntimeIssueColor</key>
-	<string>0.513725 0.164706 0.003922 1</string>
+	<string>0.564706 0.086275 0.192157 1</string>
 	<key>DVTScrollbarMarkerWarningColor</key>
-	<string>0.384314 0.239216 0.007843 1</string>
+	<string>0.435294 0.278431 0.05098 1</string>
 	<key>DVTSourceTextBackground</key>
 	<string>0.956863 0.917647 0.835294 1</string>
 	<key>DVTSourceTextBlockDimBackgroundColor</key>
@@ -96,65 +96,65 @@
 	<key>DVTSourceTextInvisiblesColor</key>
 	<string>0.509804 0.458824 0.407843 1</string>
 	<key>DVTSourceTextSelectionColor</key>
-	<string>0.627451 0.823529 0.996078 1</string>
+	<string>0.615686 0.811765 0.984314 1</string>
 	<key>DVTSourceTextSyntaxColors</key>
 	<dict>
 		<key>xcode.syntax.attribute</key>
-		<string>0.54902 0.254902 0.019608 1</string>
+		<string>0.584314 0.215686 0.039216 1</string>
 		<key>xcode.syntax.character</key>
-		<string>0.015686 0.321569 0.227451 1</string>
+		<string>0.023529 0.309804 0.317647 1</string>
 		<key>xcode.syntax.comment</key>
-		<string>0.384314 0.321569 0.25098 1</string>
+		<string>0.247059 0.235294 0.035294 1</string>
 		<key>xcode.syntax.comment.doc</key>
-		<string>0.384314 0.321569 0.25098 1</string>
+		<string>0.247059 0.235294 0.035294 1</string>
 		<key>xcode.syntax.comment.doc.keyword</key>
-		<string>0.384314 0.321569 0.25098 1</string>
+		<string>0.247059 0.235294 0.035294 1</string>
 		<key>xcode.syntax.declaration.other</key>
-		<string>0.454902 0.309804 0.003922 1</string>
+		<string>0.47451 0.294118 0.035294 1</string>
 		<key>xcode.syntax.declaration.type</key>
-		<string>0.015686 0.321569 0.278431 1</string>
+		<string>0.184314 0.294118 0.192157 1</string>
 		<key>xcode.syntax.identifier.class</key>
-		<string>0.015686 0.321569 0.278431 1</string>
+		<string>0.184314 0.294118 0.192157 1</string>
 		<key>xcode.syntax.identifier.class.system</key>
-		<string>0.015686 0.321569 0.278431 1</string>
+		<string>0.184314 0.294118 0.192157 1</string>
 		<key>xcode.syntax.identifier.constant</key>
-		<string>0.588235 0.168627 0.439216 1</string>
+		<string>0.388235 0.027451 0.447059 1</string>
 		<key>xcode.syntax.identifier.constant.system</key>
-		<string>0.588235 0.168627 0.439216 1</string>
+		<string>0.388235 0.027451 0.447059 1</string>
 		<key>xcode.syntax.identifier.function</key>
-		<string>0.454902 0.309804 0.003922 1</string>
+		<string>0.47451 0.294118 0.035294 1</string>
 		<key>xcode.syntax.identifier.function.system</key>
-		<string>0.454902 0.309804 0.003922 1</string>
+		<string>0.47451 0.294118 0.035294 1</string>
 		<key>xcode.syntax.identifier.macro</key>
-		<string>0.454902 0.309804 0.003922 1</string>
+		<string>0.47451 0.294118 0.035294 1</string>
 		<key>xcode.syntax.identifier.macro.system</key>
-		<string>0.454902 0.309804 0.003922 1</string>
+		<string>0.47451 0.294118 0.035294 1</string>
 		<key>xcode.syntax.identifier.type</key>
-		<string>0.015686 0.321569 0.278431 1</string>
+		<string>0.184314 0.294118 0.192157 1</string>
 		<key>xcode.syntax.identifier.type.system</key>
-		<string>0.015686 0.321569 0.278431 1</string>
+		<string>0.184314 0.294118 0.192157 1</string>
 		<key>xcode.syntax.identifier.variable</key>
-		<string>0.007843 0.192157 0.552941 1</string>
+		<string>0.003922 0.180392 0.537255 1</string>
 		<key>xcode.syntax.identifier.variable.system</key>
-		<string>0.007843 0.192157 0.552941 1</string>
+		<string>0.003922 0.180392 0.537255 1</string>
 		<key>xcode.syntax.keyword</key>
-		<string>0.513725 0.164706 0.003922 1</string>
+		<string>0.564706 0.086275 0.192157 1</string>
 		<key>xcode.syntax.mark</key>
-		<string>0.462745 0.007843 0.266667 1</string>
+		<string>0.427451 0.015686 0.243137 1</string>
 		<key>xcode.syntax.markup.aside.kind</key>
-		<string>0.513725 0.164706 0.003922 1</string>
+		<string>0.564706 0.086275 0.192157 1</string>
 		<key>xcode.syntax.markup.code</key>
 		<string>0.203922 0.141176 0.062745 1</string>
 		<key>xcode.syntax.number</key>
-		<string>0.588235 0.168627 0.439216 1</string>
+		<string>0.388235 0.027451 0.447059 1</string>
 		<key>xcode.syntax.plain</key>
 		<string>0.203922 0.141176 0.062745 1</string>
 		<key>xcode.syntax.preprocessor</key>
-		<string>0.462745 0.007843 0.266667 1</string>
+		<string>0.427451 0.015686 0.243137 1</string>
 		<key>xcode.syntax.string</key>
-		<string>0.015686 0.321569 0.227451 1</string>
+		<string>0.023529 0.309804 0.317647 1</string>
 		<key>xcode.syntax.url</key>
-		<string>0.454902 0.309804 0.003922 1</string>
+		<string>0.47451 0.294118 0.035294 1</string>
 	</dict>
 	<key>DVTSourceTextSyntaxFonts</key>
 	<dict>

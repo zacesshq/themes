@@ -20,7 +20,7 @@
     <option name="WHITESPACES" value="8c8c8c" />
     <option name="METHOD_SEPARATORS_COLOR" value="00ffff" />
     <option name="TEARLINE_COLOR" value="00ffff" />
-    <option name="ADDED_LINES_COLOR" value="00f000" />
+    <option name="ADDED_LINES_COLOR" value="38f216" />
     <option name="MODIFIED_LINES_COLOR" value="67aeff" />
     <option name="DELETED_LINES_COLOR" value="ffaa7c" />
     <option name="WHITESPACES_MODIFIED_LINES_COLOR" value="67aeff" />
@@ -30,10 +30,10 @@
     <option name="QUESTION_HINT" value="000000" />
     <option name="LOOKUP_COLOR" value="000000" />
     <option name="CONSOLE_BACKGROUND_KEY" value="000000" />
-    <option name="FILESTATUS_ADDED" value="00f000" />
+    <option name="FILESTATUS_ADDED" value="38f216" />
     <option name="FILESTATUS_MODIFIED" value="67aeff" />
     <option name="FILESTATUS_DELETED" value="ffaa7c" />
-    <option name="FILESTATUS_UNKNOWN" value="00f000" />
+    <option name="FILESTATUS_UNKNOWN" value="38f216" />
     <option name="FILESTATUS_IDEA_FILESTATUS_IGNORED" value="b3b3b3" />
   </colors>
   <attributes>
@@ -93,22 +93,22 @@
     </option>
     <option name="DEFAULT_FUNCTION_DECLARATION">
       <value>
-        <option name="FOREGROUND" value="ffdf5a" />
+        <option name="FOREGROUND" value="ffed79" />
       </value>
     </option>
     <option name="DEFAULT_FUNCTION_CALL">
       <value>
-        <option name="FOREGROUND" value="ffdf5a" />
+        <option name="FOREGROUND" value="ffed79" />
       </value>
     </option>
     <option name="DEFAULT_INSTANCE_METHOD">
       <value>
-        <option name="FOREGROUND" value="ffdf5a" />
+        <option name="FOREGROUND" value="ffed79" />
       </value>
     </option>
     <option name="DEFAULT_STATIC_METHOD">
       <value>
-        <option name="FOREGROUND" value="ffdf5a" />
+        <option name="FOREGROUND" value="ffed79" />
       </value>
     </option>
     <option name="DEFAULT_CLASS_NAME">
@@ -145,46 +145,46 @@
     </option>
     <option name="DEFAULT_NUMBER">
       <value>
-        <option name="FOREGROUND" value="e19e00" />
+        <option name="FOREGROUND" value="bfae31" />
       </value>
     </option>
     <option name="DEFAULT_CONSTANT">
       <value>
-        <option name="FOREGROUND" value="e19e00" />
+        <option name="FOREGROUND" value="bfae31" />
       </value>
     </option>
     <option name="DEFAULT_PREDEFINED_SYMBOL">
       <value>
-        <option name="FOREGROUND" value="e19e00" />
+        <option name="FOREGROUND" value="bfae31" />
       </value>
     </option>
     <option name="DEFAULT_LINE_COMMENT">
       <value>
-        <option name="FOREGROUND" value="00c600" />
+        <option name="FOREGROUND" value="97e008" />
         <option name="FONT_TYPE" value="2" />
       </value>
     </option>
     <option name="DEFAULT_BLOCK_COMMENT">
       <value>
-        <option name="FOREGROUND" value="00c600" />
+        <option name="FOREGROUND" value="97e008" />
         <option name="FONT_TYPE" value="2" />
       </value>
     </option>
     <option name="DEFAULT_DOC_COMMENT">
       <value>
-        <option name="FOREGROUND" value="00c600" />
+        <option name="FOREGROUND" value="97e008" />
         <option name="FONT_TYPE" value="2" />
       </value>
     </option>
     <option name="DEFAULT_DOC_COMMENT_TAG">
       <value>
-        <option name="FOREGROUND" value="00c600" />
+        <option name="FOREGROUND" value="97e008" />
         <option name="FONT_TYPE" value="3" />
       </value>
     </option>
     <option name="DEFAULT_DOC_MARKUP">
       <value>
-        <option name="FOREGROUND" value="00c600" />
+        <option name="FOREGROUND" value="97e008" />
         <option name="FONT_TYPE" value="2" />
       </value>
     </option>
@@ -225,12 +225,12 @@
     </option>
     <option name="DEFAULT_METADATA">
       <value>
-        <option name="FOREGROUND" value="ffdf5a" />
+        <option name="FOREGROUND" value="ffed79" />
       </value>
     </option>
     <option name="DEFAULT_LABEL">
       <value>
-        <option name="FOREGROUND" value="ffabfd" />
+        <option name="FOREGROUND" value="f9affa" />
         <option name="FONT_TYPE" value="1" />
       </value>
     </option>
@@ -247,7 +247,7 @@
     </option>
     <option name="DEFAULT_ENTITY">
       <value>
-        <option name="FOREGROUND" value="e19e00" />
+        <option name="FOREGROUND" value="bfae31" />
       </value>
     </option>
     <option name="DEFAULT_TEMPLATE_LANGUAGE_COLOR">
@@ -293,12 +293,12 @@
     </option>
     <option name="PY.DECORATOR">
       <value>
-        <option name="FOREGROUND" value="ffdf5a" />
+        <option name="FOREGROUND" value="ffed79" />
       </value>
     </option>
     <option name="PY.BUILTIN_NAME">
       <value>
-        <option name="FOREGROUND" value="ffdf5a" />
+        <option name="FOREGROUND" value="ffed79" />
       </value>
     </option>
     <option name="PY.SELF_PARAMETER">
@@ -408,7 +408,7 @@
     </option>
     <option name="TODO_DEFAULT_ATTRIBUTES">
       <value>
-        <option name="FOREGROUND" value="ffabfd" />
+        <option name="FOREGROUND" value="f9affa" />
         <option name="FONT_TYPE" value="3" />
       </value>
     </option>
@@ -455,7 +455,7 @@
     </option>
     <option name="CONSOLE_USER_INPUT">
       <value>
-        <option name="FOREGROUND" value="ffdf5a" />
+        <option name="FOREGROUND" value="ffed79" />
         <option name="FONT_TYPE" value="2" />
       </value>
     </option>

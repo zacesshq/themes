@@ -30,8 +30,8 @@
       "borderColor": "#0f4a85",
       "errorFocusColor": "#aa0000",
       "inactiveErrorFocusColor": "#aa0000",
-      "warningFocusColor": "#642600",
-      "inactiveWarningFocusColor": "#642600"
+      "warningFocusColor": "#571b02",
+      "inactiveWarningFocusColor": "#571b02"
     },
     "Link": {
       "activeForeground": "#003df6",

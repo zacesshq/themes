@@ -21,9 +21,9 @@
     <option name="METHOD_SEPARATORS_COLOR" value="262626" />
     <option name="TEARLINE_COLOR" value="262626" />
     <option name="ADDED_LINES_COLOR" value="005518" />
-    <option name="MODIFIED_LINES_COLOR" value="00307a" />
+    <option name="MODIFIED_LINES_COLOR" value="002a74" />
     <option name="DELETED_LINES_COLOR" value="4a0000" />
-    <option name="WHITESPACES_MODIFIED_LINES_COLOR" value="00307a" />
+    <option name="WHITESPACES_MODIFIED_LINES_COLOR" value="002a74" />
     <option name="DOCUMENTATION_COLOR" value="f7f7f7" />
     <option name="ERROR_HINT" value="f7f7f7" />
     <option name="INFORMATION_HINT" value="f7f7f7" />
@@ -31,7 +31,7 @@
     <option name="LOOKUP_COLOR" value="f7f7f7" />
     <option name="CONSOLE_BACKGROUND_KEY" value="ffffff" />
     <option name="FILESTATUS_ADDED" value="005518" />
-    <option name="FILESTATUS_MODIFIED" value="00307a" />
+    <option name="FILESTATUS_MODIFIED" value="002a74" />
     <option name="FILESTATUS_DELETED" value="4a0000" />
     <option name="FILESTATUS_UNKNOWN" value="005518" />
     <option name="FILESTATUS_IDEA_FILESTATUS_IGNORED" value="2e2e2e" />
@@ -45,7 +45,7 @@
     </option>
     <option name="DEFAULT_KEYWORD">
       <value>
-        <option name="FOREGROUND" value="4b0091" />
+        <option name="FOREGROUND" value="530091" />
         <option name="FONT_TYPE" value="1" />
       </value>
     </option>
@@ -71,13 +71,13 @@
     </option>
     <option name="DEFAULT_PARAMETER">
       <value>
-        <option name="FOREGROUND" value="6b3100" />
+        <option name="FOREGROUND" value="6f352e" />
         <option name="FONT_TYPE" value="2" />
       </value>
     </option>
     <option name="DEFAULT_REASSIGNED_PARAMETER">
       <value>
-        <option name="FOREGROUND" value="6b3100" />
+        <option name="FOREGROUND" value="6f352e" />
         <option name="FONT_TYPE" value="2" />
       </value>
     </option>
@@ -93,22 +93,22 @@
     </option>
     <option name="DEFAULT_FUNCTION_DECLARATION">
       <value>
-        <option name="FOREGROUND" value="00347f" />
+        <option name="FOREGROUND" value="00105d" />
       </value>
     </option>
     <option name="DEFAULT_FUNCTION_CALL">
       <value>
-        <option name="FOREGROUND" value="00347f" />
+        <option name="FOREGROUND" value="00105d" />
       </value>
     </option>
     <option name="DEFAULT_INSTANCE_METHOD">
       <value>
-        <option name="FOREGROUND" value="00347f" />
+        <option name="FOREGROUND" value="00105d" />
       </value>
     </option>
     <option name="DEFAULT_STATIC_METHOD">
       <value>
-        <option name="FOREGROUND" value="00347f" />
+        <option name="FOREGROUND" value="00105d" />
       </value>
     </option>
     <option name="DEFAULT_CLASS_NAME">
@@ -128,7 +128,7 @@
     </option>
     <option name="DEFAULT_STRING">
       <value>
-        <option name="FOREGROUND" value="005518" />
+        <option name="FOREGROUND" value="374e00" />
       </value>
     </option>
     <option name="DEFAULT_VALID_STRING_ESCAPE">
@@ -145,17 +145,17 @@
     </option>
     <option name="DEFAULT_NUMBER">
       <value>
-        <option name="FOREGROUND" value="521e00" />
+        <option name="FOREGROUND" value="4e1d00" />
       </value>
     </option>
     <option name="DEFAULT_CONSTANT">
       <value>
-        <option name="FOREGROUND" value="521e00" />
+        <option name="FOREGROUND" value="4e1d00" />
       </value>
     </option>
     <option name="DEFAULT_PREDEFINED_SYMBOL">
       <value>
-        <option name="FOREGROUND" value="521e00" />
+        <option name="FOREGROUND" value="4e1d00" />
       </value>
     </option>
     <option name="DEFAULT_LINE_COMMENT">
@@ -225,12 +225,12 @@
     </option>
     <option name="DEFAULT_METADATA">
       <value>
-        <option name="FOREGROUND" value="00347f" />
+        <option name="FOREGROUND" value="00105d" />
       </value>
     </option>
     <option name="DEFAULT_LABEL">
       <value>
-        <option name="FOREGROUND" value="8a0046" />
+        <option name="FOREGROUND" value="8e004c" />
         <option name="FONT_TYPE" value="1" />
       </value>
     </option>
@@ -247,7 +247,7 @@
     </option>
     <option name="DEFAULT_ENTITY">
       <value>
-        <option name="FOREGROUND" value="521e00" />
+        <option name="FOREGROUND" value="4e1d00" />
       </value>
     </option>
     <option name="DEFAULT_TEMPLATE_LANGUAGE_COLOR">
@@ -282,28 +282,28 @@
     </option>
     <option name="PY.KEYWORD">
       <value>
-        <option name="FOREGROUND" value="4b0091" />
+        <option name="FOREGROUND" value="530091" />
         <option name="FONT_TYPE" value="1" />
       </value>
     </option>
     <option name="PY.DOC_COMMENT">
       <value>
-        <option name="FOREGROUND" value="005518" />
+        <option name="FOREGROUND" value="374e00" />
       </value>
     </option>
     <option name="PY.DECORATOR">
       <value>
-        <option name="FOREGROUND" value="00347f" />
+        <option name="FOREGROUND" value="00105d" />
       </value>
     </option>
     <option name="PY.BUILTIN_NAME">
       <value>
-        <option name="FOREGROUND" value="00347f" />
+        <option name="FOREGROUND" value="00105d" />
       </value>
     </option>
     <option name="PY.SELF_PARAMETER">
       <value>
-        <option name="FOREGROUND" value="4b0091" />
+        <option name="FOREGROUND" value="530091" />
         <option name="FONT_TYPE" value="1" />
       </value>
     </option>
@@ -323,7 +323,7 @@
     </option>
     <option name="ERRORS_ATTRIBUTES">
       <value>
-        <option name="EFFECT_COLOR" value="8b0000" />
+        <option name="EFFECT_COLOR" value="8d0e3f" />
         <option name="EFFECT_TYPE" value="2" />
       </value>
     </option>
@@ -408,7 +408,7 @@
     </option>
     <option name="TODO_DEFAULT_ATTRIBUTES">
       <value>
-        <option name="FOREGROUND" value="8a0046" />
+        <option name="FOREGROUND" value="8e004c" />
         <option name="FONT_TYPE" value="3" />
       </value>
     </option>
@@ -445,7 +445,7 @@
     </option>
     <option name="CONSOLE_ERROR_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="8b0000" />
+        <option name="FOREGROUND" value="8d0e3f" />
       </value>
     </option>
     <option name="CONSOLE_SYSTEM_OUTPUT">
@@ -455,13 +455,13 @@
     </option>
     <option name="CONSOLE_USER_INPUT">
       <value>
-        <option name="FOREGROUND" value="00347f" />
+        <option name="FOREGROUND" value="00105d" />
         <option name="FONT_TYPE" value="2" />
       </value>
     </option>
     <option name="LOG_ERROR_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="8b0000" />
+        <option name="FOREGROUND" value="8d0e3f" />
       </value>
     </option>
     <option name="LOG_WARNING_OUTPUT">
@@ -481,32 +481,32 @@
     </option>
     <option name="CONSOLE_RED_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="ca0000" />
+        <option name="FOREGROUND" value="960101" />
       </value>
     </option>
     <option name="CONSOLE_GREEN_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="017424" />
+        <option name="FOREGROUND" value="015518" />
       </value>
     </option>
     <option name="CONSOLE_YELLOW_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="875b00" />
+        <option name="FOREGROUND" value="634200" />
       </value>
     </option>
     <option name="CONSOLE_BLUE_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="005bdc" />
+        <option name="FOREGROUND" value="0142a4" />
       </value>
     </option>
     <option name="CONSOLE_MAGENTA_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="b400ac" />
+        <option name="FOREGROUND" value="84007e" />
       </value>
     </option>
     <option name="CONSOLE_CYAN_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="006f6e" />
+        <option name="FOREGROUND" value="035251" />
       </value>
     </option>
     <option name="CONSOLE_GRAY_OUTPUT">
@@ -521,32 +521,32 @@
     </option>
     <option name="CONSOLE_RED_BRIGHT_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="e90100" />
+        <option name="FOREGROUND" value="b30201" />
       </value>
     </option>
     <option name="CONSOLE_GREEN_BRIGHT_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="018726" />
+        <option name="FOREGROUND" value="00661a" />
       </value>
     </option>
     <option name="CONSOLE_YELLOW_BRIGHT_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="9c6a01" />
+        <option name="FOREGROUND" value="775001" />
       </value>
     </option>
     <option name="CONSOLE_BLUE_BRIGHT_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="016eee" />
+        <option name="FOREGROUND" value="0153b7" />
       </value>
     </option>
     <option name="CONSOLE_MAGENTA_BRIGHT_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="cf00c6" />
+        <option name="FOREGROUND" value="9f0398" />
       </value>
     </option>
     <option name="CONSOLE_CYAN_BRIGHT_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="028181" />
+        <option name="FOREGROUND" value="036262" />
       </value>
     </option>
     <option name="CONSOLE_WHITE_OUTPUT">

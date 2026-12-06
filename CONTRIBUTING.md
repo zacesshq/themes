@@ -39,7 +39,10 @@ npm run preview
 # 4. prove nothing generated is left out of the commit
 npm run verify
 
-# 5. after changing the installer
+# 5. measure the VS Code themes with the independent audit
+npm run audit
+
+# 6. after changing the installer
 shellcheck install.sh
 ```
 
