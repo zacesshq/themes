@@ -1,5 +1,5 @@
 // The button and its commands, run against a small stand-in for the VS Code API, so the tests need
-// no editor: node --test editors/vscode/test/
+// no editor: npm test
 "use strict";
 
 const assert = require("node:assert/strict");
