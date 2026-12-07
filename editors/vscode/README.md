@@ -1,17 +1,74 @@
 # Zacess Themes
 
-Ten accessible code themes. Four match the [Zacess](https://zacess.com) reader, so a student sees
-the same page in the reader and in the editor. Four more give the highest contrast a screen can show.
-Every text and syntax colour keeps at least 7:1 contrast (WCAG AAA) on the background, comments
-included. Zacess Warm Dark and Zacess Warm Light are the gentler pair for anyone who finds high
-contrast too intense: warm, earthy colours held to 4.5:1 (WCAG AA) instead, with every other check
-unchanged. The current line is a visible band with plain text at the text floor and every syntax colour at
-4.5:1 or more over it. In the five high contrast themes and in the terminal a selection is a bold
-block with every selected character in one colour at 7:1 or more (4.5:1 or more in the Warm
-pair). In Zacess Light, Dark, Cream,
-Warm Dark and Warm Light the editor keeps each token's colour inside a selection, at 4.5:1 or more. The current find match
-is filled and outlined while the other matches, the word under the cursor and a matched bracket
-are outlined only. Changed lines carry a gutter mark as well as their fill.
+Ten accessible code themes for VS Code and the editors built on it. Every text and syntax colour is
+measured against its background: at least 7:1 (WCAG AAA) in eight themes and at least 4.5:1 (WCAG
+AA) in the gentler Warm pair. A status bar button switches between them in one click.
+
+**On this page:** [Install](#install) · [Switch from the status bar](#switch-from-the-status-bar) ·
+[The ten themes](#the-ten-themes) · [How they stay readable](#how-they-stay-readable) ·
+[Colour is never the only signal](#colour-is-never-the-only-signal) · [Other editors and the tables](#other-editors-and-the-tables)
+
+## Install
+
+1. Search for **Zacess Themes** in the Extensions view (`Cmd+Shift+X` on macOS, `Ctrl+Shift+X`
+   elsewhere) and select **Install**. It is on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=zacess.zacess-themes)
+   and, for Cursor, Windsurf, VSCodium, Antigravity, Kiro and other editors built on VS Code, on
+   [Open VSX](https://open-vsx.org/extension/zacess/zacess-themes).
+2. Run **Preferences: Color Theme** (`Cmd+K Cmd+T` on macOS, `Ctrl+K Ctrl+T` elsewhere) and pick a
+   Zacess theme.
+
+From a terminal the first step is:
+
+```sh
+code --install-extension zacess.zacess-themes
+```
+
+To install offline, download `zacess-themes-<version>.vsix` from the
+[latest release](https://github.com/zacesshq/themes/releases/latest) and run
+**Extensions: Install from VSIX...**.
+
+## Switch from the status bar
+
+A button on the right of the status bar names the current Zacess theme.
+
+![The status bar button in VS Code, shown step by step: a click on the name switches Zacess Dark to Zacess Light and back, then the right arrow steps to Zacess Yellow on Black, Zacess Cream and Zacess High Contrast Dark](https://raw.githubusercontent.com/zacesshq/themes/main/assets/demo/status-bar-button.gif)
+
+The animation plays twice and stops. The same view as a still picture:
+
+![VS Code in Zacess Cream with the status bar button reading Cream, an arrow on each side of it](https://raw.githubusercontent.com/zacesshq/themes/main/assets/demo/status-bar-button.png)
+
+| Part | What a click does |
+| --- | --- |
+| The name | Switches between the light and the dark theme of the same pair, such as Zacess Warm Dark and Zacess Warm Light |
+| The left and right arrows | Step to the previous or the next pair and keep the side you are on. The tooltip names the theme each one leads to |
+
+Zacess Yellow on Black and Zacess Cream have no partner, so a click on the name opens the list of
+all ten themes. With a theme from another extension the button reads **Zacess** and opens the same
+list.
+
+The same actions are in the Command Palette (`Cmd+Shift+P` on macOS, `Ctrl+Shift+P` elsewhere) under
+**Zacess Themes**: **Choose a Theme**, **Switch Between Light and Dark**, **Next Theme** and
+**Previous Theme**. Each can take a keyboard shortcut in **Keyboard Shortcuts**. The list previews
+each theme as you move through it and puts the old one back when you press `Escape`.
+
+![The list of ten Zacess themes in VS Code, shown step by step: moving down from Zacess Light previews Zacess Dark, Zacess Yellow on Black, Zacess Cream and Zacess High Contrast Dark, which is then chosen](https://raw.githubusercontent.com/zacesshq/themes/main/assets/demo/theme-list.gif)
+
+Two cases are worth knowing:
+
+- When **Window: Auto Detect Color Scheme** is on, your system picks light or dark. A choice is then
+  saved as your preferred light or dark theme and the arrows stay on the side your system shows.
+- When a workspace sets its own theme, a choice is saved for your other windows and a message says
+  so.
+
+To hide the button, right-click the status bar and untick **Zacess Themes**. The commands keep
+working.
+
+## The ten themes
+
+Four match the [Zacess](https://zacess.com) reader, so a student sees the same page in the reader
+and in the editor. Four more give the highest contrast a screen can show. Zacess Warm Dark and
+Zacess Warm Light are the gentler pair for anyone who finds high contrast too intense: warm, earthy
+colours held to 4.5:1 instead, with every other check unchanged.
 
 | Theme | For | Text on background |
 | --- | --- | --- |
@@ -46,6 +103,20 @@ are outlined only. Changed lines carry a gutter mark as well as their fill.
 
 ![Zacess Warm Light: the same code in dark brown and deep rust, olive, teal and plum on warm paper](https://raw.githubusercontent.com/zacesshq/themes/main/previews/zacess-warm-light.png)
 
+## How they stay readable
+
+- **Text and syntax:** every colour keeps at least 7:1 contrast on the background, comments
+  included. The Warm pair keeps 4.5:1.
+- **The current line:** a visible band, with plain text at the text floor and every syntax colour
+  at 4.5:1 or more over it.
+- **Selections:** in the five high contrast themes and in the terminal a selection is a bold block
+  with every selected character in one colour at 7:1 or more (4.5:1 or more in the Warm pair). In
+  Zacess Light, Dark, Cream, Warm Dark and Warm Light the editor keeps each token's colour inside a
+  selection, at 4.5:1 or more.
+- **Find:** the current match is filled and outlined. The other matches, the word under the cursor
+  and a matched bracket are outlined only.
+- **Changed lines:** each carries a gutter mark as well as its fill.
+
 ## Colour is never the only signal
 
 - Keywords, control flow and markup tags are **bold**.
@@ -55,26 +126,7 @@ are outlined only. Changed lines carry a gutter mark as well as their fill.
   numbers, added and removed lines and other red and green pairs are checked under simulated
   protanopia, deuteranopia and tritanopia.
 
-## Install
-
-1. Search for **Zacess Themes** in the Extensions view (`Cmd+Shift+X` on macOS, `Ctrl+Shift+X`
-   elsewhere) and select **Install**. It is on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=zacess.zacess-themes)
-   and, for Cursor, Windsurf, VSCodium, Antigravity, Kiro and other editors built on VS Code, on
-   [Open VSX](https://open-vsx.org/extension/zacess/zacess-themes).
-2. Run **Preferences: Color Theme** (`Cmd+K Cmd+T` on macOS, `Ctrl+K Ctrl+T` elsewhere) and pick a
-   Zacess theme.
-
-From a terminal the first step is:
-
-```sh
-code --install-extension zacess.zacess-themes
-```
-
-To install offline, download `zacess-themes-<version>.vsix` from the
-[latest release](https://github.com/zacesshq/themes/releases/latest) and run
-**Extensions: Install from VSIX...**.
-
-## More
+## Other editors and the tables
 
 The contrast tables, the palette and the same themes for JetBrains IDEs, Obsidian, Neovim, Zed and
 terminals are in the [zacesshq/themes](https://github.com/zacesshq/themes) repository.

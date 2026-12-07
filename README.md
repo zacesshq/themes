@@ -91,7 +91,7 @@ Every colour of every theme is in [docs/palette.md](docs/palette.md).
 
 | App | Install | Details |
 | --- | --- | --- |
-| VS Code | Search **Zacess Themes** in Extensions or run `code --install-extension zacess.zacess-themes`. Editors built on VS Code use [Open VSX](https://open-vsx.org/extension/zacess/zacess-themes) | [editors/vscode](editors/vscode/README.md) |
+| VS Code | Search **Zacess Themes** in Extensions or run `code --install-extension zacess.zacess-themes`. Editors built on VS Code use [Open VSX](https://open-vsx.org/extension/zacess/zacess-themes). A status bar button switches theme | [editors/vscode](editors/vscode/README.md) |
 | JetBrains IDEs | **Settings**, **Plugins**, **Marketplace**, search **Zacess Themes** (IntelliJ Platform 2025.3 or later) | [editors/jetbrains](editors/jetbrains/README.md) |
 | Obsidian | **Settings**, **Appearance**, **Themes**, **Manage**, search **Zacess**. Five themes, one per pair of looks, each following light and dark mode | [editors/obsidian](editors/obsidian/README.md) |
 | Neovim | `{ "zacesshq/zacess.nvim", lazy = false, priority = 1000 }` with lazy.nvim | [editors/neovim](editors/neovim/README.md) |

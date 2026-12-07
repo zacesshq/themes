@@ -2,7 +2,7 @@
   "name": "zacess-themes",
   "displayName": "Zacess Themes",
   "description": "Ten accessible code themes: four matching the Zacess reader (Light, Dark, Yellow on Black for low vision and Cream for dyslexia), four maximum contrast themes (High Contrast Dark, High Contrast Light, Deep Contrast Dark and Deep Contrast Light) and the gentler Warm Dark and Warm Light. Every text and syntax colour keeps 7:1 contrast on the background (4.5:1 in the Warm pair) and selections stand out in a colour of their own.",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "publisher": "zacess",
   "license": "MIT",
   "icon": "icon.png",
@@ -25,6 +25,21 @@
   "categories": [
     "Themes"
   ],
+  "main": "./extension.js",
+  "browser": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
   "keywords": [
     "theme",
     "high contrast",
@@ -89,6 +104,28 @@
         "label": "Zacess Warm Light",
         "uiTheme": "vs",
         "path": "./themes/zacess-warm-light-color-theme.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zacessThemes.chooseTheme",
+        "title": "Choose a Theme",
+        "category": "Zacess Themes"
+      },
+      {
+        "command": "zacessThemes.switchLightDark",
+        "title": "Switch Between Light and Dark",
+        "category": "Zacess Themes"
+      },
+      {
+        "command": "zacessThemes.nextTheme",
+        "title": "Next Theme",
+        "category": "Zacess Themes"
+      },
+      {
+        "command": "zacessThemes.previousTheme",
+        "title": "Previous Theme",
+        "category": "Zacess Themes"
       }
     ]
   }

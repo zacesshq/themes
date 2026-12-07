@@ -4,6 +4,18 @@ All notable changes to the Zacess Themes extension are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-07
+
+### Added
+
+- A status bar button that names the current Zacess theme. A click switches between the light and the dark theme of the same pair. An arrow on each side steps to the previous or the next pair and keeps the side you are on. Yellow on Black and Cream have no partner, so a click on either opens the list of all ten themes.
+- Four commands under **Zacess Themes** in the Command Palette: **Choose a Theme**, **Switch Between Light and Dark**, **Next Theme** and **Previous Theme**. The list previews each theme as you move through it.
+- Every part of the button has a spoken name and a tooltip that says what a click does.
+
+### Changed
+
+- The extension now runs a small amount of code for the button. It reads and writes only the colour theme settings and works in the browser and in a workspace that is not trusted.
+
 ## [1.2.0] - 2026-12-06
 
 ### Added

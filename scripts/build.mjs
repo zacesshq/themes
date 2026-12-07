@@ -491,8 +491,22 @@ function buildVscode() {
     bugs: { url: `${REPO}/issues` },
     engines: { vscode: "^1.85.0" },
     categories: ["Themes"],
+    // the button and its commands need no workspace, no trust and no Node, so they run everywhere
+    main: "./extension.js",
+    browser: "./extension.js",
+    activationEvents: ["onStartupFinished"],
+    extensionKind: ["ui", "workspace"],
+    capabilities: { untrustedWorkspaces: { supported: true }, virtualWorkspaces: true },
     keywords: ["theme", "high contrast", "accessibility", "low vision", "dyslexia", "WCAG", "AAA", "colour blind", "yellow on black", "cream", "warm"],
-    contributes: { themes: contributes },
+    contributes: {
+      themes: contributes,
+      commands: [
+        { command: "zacessThemes.chooseTheme", title: "Choose a Theme", category: "Zacess Themes" },
+        { command: "zacessThemes.switchLightDark", title: "Switch Between Light and Dark", category: "Zacess Themes" },
+        { command: "zacessThemes.nextTheme", title: "Next Theme", category: "Zacess Themes" },
+        { command: "zacessThemes.previousTheme", title: "Previous Theme", category: "Zacess Themes" },
+      ],
+    },
   }));
   copyFileSync(join(ROOT, "LICENSE"), join(ROOT, "editors/vscode/LICENSE"));
   written.push("editors/vscode/LICENSE");

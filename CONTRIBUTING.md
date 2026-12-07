@@ -44,6 +44,9 @@ npm run audit
 
 # 6. after changing the installer
 shellcheck install.sh
+
+# 7. after changing the VS Code extension's code
+npm test
 ```
 
 Commit the palette change together with every file the build and the previews rewrote. When a check
@@ -75,7 +78,9 @@ terminal also goes into `install.sh`.
 
 ## Building the editor packages
 
-- VS Code: `npx @vscode/vsce@4.0.0 package --no-dependencies` in `editors/vscode`.
+- VS Code: `npx @vscode/vsce@4.0.0 package --no-dependencies` in `editors/vscode`. The status bar
+  button is `editors/vscode/extension.js`, one file with no dependencies so it also runs in the
+  browser. Its tests in `editors/vscode/test/` use a stand-in for the VS Code API and need no editor.
 - JetBrains: `./gradlew buildPlugin` in `editors/jetbrains`, with Java 21.
 
 CI runs both on every pull request.
