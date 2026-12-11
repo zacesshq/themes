@@ -463,11 +463,6 @@ function buildVscode() {
   write("editors/vscode/.vscode-theme-audit.json", json({
     $schema: "https://raw.githubusercontent.com/mickaellherminez/vscode-theme-audit/main/schema/config-v1.schema.json",
     ignore: [
-      ...palette.themes.filter((t) => t.vscodeUiTheme.startsWith("hc")).map((t) => ({
-        check: "Editor: text / inactive selection",
-        theme: t.name,
-        reason: "High contrast themes draw editor.selectionForeground on an unfocused selection too (viewLine.ts adds inline-selected-text with no focus test), so the text is measured by the selected text check",
-      })),
       // a selection as light as its line is told from it by hue. Darkening it far enough to differ
       // in lightness would push every ink of a soft theme to 7:1
       ...palette.themes.filter((t) => contrast(t.ui.selection, t.ui.lineHighlight) < 1.2 && !t.vscodeUiTheme.startsWith("hc")).map((t) => ({

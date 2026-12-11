@@ -25,8 +25,8 @@ flowchart LR
 5. `npm run verify` runs the build and the previews again and fails if anything committed differs.
 6. `npm run audit` measures the VS Code themes with
    [vscode-theme-audit](https://github.com/mickaellherminez/vscode-theme-audit), an independent
-   tool pinned at 0.3.0. It checks contrast and how far apart 37 pairs of colours stay under
-   simulated colour vision deficiency. The results it sets aside, each with a reason, are in
+   tool pinned at 0.4.0. It checks contrast and how far apart 37 pairs of colours stay under
+   simulated colour vision deficiency. Any result it sets aside, with its reason, is in
    `editors/vscode/.vscode-theme-audit.json`, which the build writes.
 
 The checks need Node.js 24 and nothing else: the scripts have no dependencies. The audit is the one

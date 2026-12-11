@@ -14,6 +14,6 @@
     "preview": "node scripts/preview.mjs",
     "verify": "node scripts/verify.mjs",
     "test": "node --test \"editors/vscode/test/*.test.js\"",
-    "audit": "npx --yes vscode-theme-audit@0.3.0 editors/vscode"
+    "audit": "npx --yes vscode-theme-audit@0.4.0 editors/vscode"
   }
 }

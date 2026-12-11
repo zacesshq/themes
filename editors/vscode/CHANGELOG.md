@@ -4,6 +4,12 @@ All notable changes to the Zacess Themes extension are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- The themes are checked against vscode-theme-audit 0.4.0. The five high contrast themes now pass the check on text in an unfocused selection with no exception. The theme colours are unchanged.
+
 ## [1.3.0] - 2026-12-07
 
 ### Added

@@ -89,21 +89,22 @@ is why font styles carry meaning too.
 
 The checks above are our own, so the VS Code themes are also measured by a tool we did not write:
 [vscode-theme-audit](https://github.com/mickaellherminez/vscode-theme-audit) by Mickaël Lherminez,
-pinned at 0.3.0. It reads the ten theme files as VS Code would. It checks the WCAG contrast of the
+pinned at 0.4.0. It reads the ten theme files as VS Code would. It checks the WCAG contrast of the
 text and marks an editor draws. It also asks that 37 pairs of colours a reader has to tell apart
 stay at least 7 apart in CIEDE2000, in normal vision and under simulated protanopia, deuteranopia
 and tritanopia. `npm run audit` runs it and CI fails on any failure.
 
-All ten themes pass with no failures. Two results are set aside in
-`editors/vscode/.vscode-theme-audit.json`, each with its reason:
+All ten themes pass with no failures. VS Code draws the selected text colour on an unfocused
+selection in a high contrast theme. Since 0.4.0 the audit measures that text the same way, so the
+five high contrast themes pass the check with nothing set aside. We reported the old measure in
+[issue 86](https://github.com/mickaellherminez/vscode-theme-audit/issues/86) and the fix came in
+[pull request 87](https://github.com/mickaellherminez/vscode-theme-audit/pull/87).
 
-- **Text on an unfocused selection, in the five high contrast themes.** VS Code draws the selected
-  text colour on an unfocused selection in a high contrast theme, so that text is measured by the
-  selected text check and passes it.
-- **The selection against the current line, in Zacess Warm Light.** The background only selection
-  is blue and the current line is a warm grey of the same lightness, so the two differ by hue and
-  not by contrast. They stay 0.08 apart in OKLab in normal vision and under each simulation. A
-  reader with no colour vision cannot tell them apart by fill alone, so this is a known limit.
+One result is set aside in `editors/vscode/.vscode-theme-audit.json`, with its reason: the selection
+against the current line in Zacess Warm Light. The background only selection is blue and the
+current line is a warm grey of the same lightness, so the two differ by hue and not by contrast.
+They stay 0.08 apart in OKLab in normal vision and under each simulation. A reader with no colour
+vision cannot tell them apart by fill alone, so this is a known limit.
 
 The audit reports greyscale (achromatopsia) as information only. Tone difference and font style
 carry the difference there, as described above.

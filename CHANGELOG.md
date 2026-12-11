@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+### Changed
+
+- The independent audit is pinned at vscode-theme-audit 0.4.0. It now measures the text on an unfocused selection in a high contrast theme with the selected text colour, as VS Code draws it. The five high contrast themes pass that check, so their five exceptions are gone from `editors/vscode/.vscode-theme-audit.json`. Only the Zacess Warm Light selection against the current line is still set aside. The theme colours are unchanged.
+
 ## [1.3.0] - 2026-12-07
 
 ### Added
