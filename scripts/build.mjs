@@ -460,18 +460,10 @@ function buildVscode() {
     }));
     contributes.push({ label: theme.name, uiTheme: theme.vscodeUiTheme, path: `./${file}` });
   }
-  // the one audit check that does not match what VS Code draws, set aside with its reason
+  // nothing is set aside, so a theme that fails any of the audit's checks fails CI
   write("editors/vscode/.vscode-theme-audit.json", json({
     $schema: "https://raw.githubusercontent.com/mickaellherminez/vscode-theme-audit/main/schema/config-v1.schema.json",
-    ignore: [
-      // a selection as light as its line is told from it by hue. Darkening it far enough to differ
-      // in lightness would push every ink of a soft theme to 7:1
-      ...palette.themes.filter((t) => contrast(t.ui.selection, t.ui.lineHighlight) < 1.2 && !t.vscodeUiTheme.startsWith("hc")).map((t) => ({
-        check: "Editor: selection distinct from the current line",
-        theme: t.name,
-        reason: "The selection is blue and the current line is a warm grey of the same lightness, so the two differ by hue and not by contrast. A viewer with no colour vision cannot tell them apart by fill alone",
-      })),
-    ],
+    ignore: [],
   }));
   write("editors/vscode/package.json", json({
     name: "zacess-themes",

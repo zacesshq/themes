@@ -15,7 +15,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 ### Changed
 
 - CI and release checks use Design Token Kit 4.0.0 from the lockfile. We install it with scripts disabled and run the local validator offline.
-- The independent audit is pinned at vscode-theme-audit 0.4.0. It now measures the text on an unfocused selection in a high contrast theme with the selected text colour, as VS Code draws it. The five high contrast themes pass that check, so their five exceptions are gone from `editors/vscode/.vscode-theme-audit.json`. Only the Zacess Warm Light selection against the current line is still set aside. The theme colours are unchanged.
+- The independent audit is pinned at vscode-theme-audit 0.4.0. It now measures the text on an unfocused selection in a high contrast theme with the selected text colour, as VS Code draws it. The five high contrast themes pass that check, so their five exceptions are gone from `editors/vscode/.vscode-theme-audit.json`. That change moved no theme colours.
+- The Zacess Warm Light selection now stands apart from the current line at 1.2:1 instead of 1.04:1, so a reader who cannot see the difference in hue can still see where a selection starts ([issue 100](https://github.com/zacesshq/themes/issues/100)). We darkened the background only selection from `#9dcffb` to `#90c1ed` and moved nine syntax colours so each keeps 4.5:1 on it and every pair a reader has to tell apart stays apart: function `#794b09` to `#4d3b0a`, type `#2f4b31` to `#315238`, property `#012e89` to `#06006b`, string `#064f51` to `#005555`, comment `#3f3c09` to `#2d2923`, attribute `#95370a` to `#7d1400`, added `#3a5f18` to `#2f5526`, removed `#6f050f` to `#6b010d` and changed `#074687` to `#013e7d`. Comments are now a warm grey and properties a deeper blue. The last exception is gone from `editors/vscode/.vscode-theme-audit.json`.
 
 ## [1.3.0] - 2026-12-07
 

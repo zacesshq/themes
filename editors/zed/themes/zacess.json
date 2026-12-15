@@ -3129,9 +3129,9 @@
         "editor.document_highlight.read_background": "#e7d6b3",
         "editor.document_highlight.write_background": "#e7d6b3",
         "editor.document_highlight.bracket_background": "#e7d6b3",
-        "version_control.added": "#3a5f18",
-        "version_control.modified": "#074687",
-        "version_control.deleted": "#6f050f",
+        "version_control.added": "#2f5526",
+        "version_control.modified": "#013e7d",
+        "version_control.deleted": "#6b010d",
         "version_control.conflict_marker.ours": "#dae9d2",
         "version_control.conflict_marker.theirs": "#fdddda",
         "terminal.background": "#f4ead5",
@@ -3142,12 +3142,12 @@
         "conflict": "#6f470d",
         "conflict.background": "#ece1ca",
         "conflict.border": "#6f470d",
-        "created": "#3a5f18",
+        "created": "#2f5526",
         "created.background": "#dae9d2",
-        "created.border": "#3a5f18",
-        "deleted": "#6f050f",
+        "created.border": "#2f5526",
+        "deleted": "#6b010d",
         "deleted.background": "#fdddda",
-        "deleted.border": "#6f050f",
+        "deleted.border": "#6b010d",
         "error": "#710205",
         "error.background": "#ece1ca",
         "error.border": "#710205",
@@ -3163,18 +3163,18 @@
         "info": "#01385c",
         "info.background": "#ece1ca",
         "info.border": "#01385c",
-        "modified": "#074687",
+        "modified": "#013e7d",
         "modified.background": "#e7d6b3",
-        "modified.border": "#074687",
+        "modified.border": "#013e7d",
         "predictive": "#483b2c",
         "predictive.background": "#ece1ca",
         "predictive.border": "#7e6f5f",
-        "renamed": "#074687",
+        "renamed": "#013e7d",
         "renamed.background": "#ece1ca",
-        "renamed.border": "#074687",
-        "success": "#3a5f18",
+        "renamed.border": "#013e7d",
+        "success": "#2f5526",
         "success.background": "#ece1ca",
-        "success.border": "#3a5f18",
+        "success.border": "#2f5526",
         "unreachable": "#483b2c",
         "unreachable.background": "#ece1ca",
         "unreachable.border": "#7e6f5f",
@@ -3185,12 +3185,12 @@
           {
             "cursor": "#5b1301",
             "background": "#5b1301",
-            "selection": "#9dcffb"
+            "selection": "#90c1ed"
           }
         ],
         "syntax": {
           "attribute": {
-            "color": "#95370a",
+            "color": "#7d1400",
             "font_style": null,
             "font_weight": null
           },
@@ -3200,12 +3200,12 @@
             "font_weight": null
           },
           "comment": {
-            "color": "#3f3c09",
+            "color": "#2d2923",
             "font_style": "italic",
             "font_weight": null
           },
           "comment.doc": {
-            "color": "#3f3c09",
+            "color": "#2d2923",
             "font_style": "italic",
             "font_weight": null
           },
@@ -3215,7 +3215,7 @@
             "font_weight": null
           },
           "constructor": {
-            "color": "#2f4b31",
+            "color": "#315238",
             "font_style": null,
             "font_weight": null
           },
@@ -3235,12 +3235,12 @@
             "font_weight": 700
           },
           "enum": {
-            "color": "#2f4b31",
+            "color": "#315238",
             "font_style": null,
             "font_weight": null
           },
           "function": {
-            "color": "#794b09",
+            "color": "#4d3b0a",
             "font_style": null,
             "font_weight": null
           },
@@ -3295,7 +3295,7 @@
             "font_weight": null
           },
           "property": {
-            "color": "#012e89",
+            "color": "#06006b",
             "font_style": null,
             "font_weight": null
           },
@@ -3325,7 +3325,7 @@
             "font_weight": null
           },
           "string": {
-            "color": "#064f51",
+            "color": "#005555",
             "font_style": null,
             "font_weight": null
           },
@@ -3355,7 +3355,7 @@
             "font_weight": 700
           },
           "text.literal": {
-            "color": "#064f51",
+            "color": "#005555",
             "font_style": null,
             "font_weight": null
           },
@@ -3365,7 +3365,7 @@
             "font_weight": 700
           },
           "type": {
-            "color": "#2f4b31",
+            "color": "#315238",
             "font_style": null,
             "font_weight": null
           },
@@ -3380,7 +3380,7 @@
             "font_weight": 700
           },
           "variant": {
-            "color": "#2f4b31",
+            "color": "#315238",
             "font_style": null,
             "font_weight": null
           }

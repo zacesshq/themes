@@ -12,20 +12,20 @@ in [ACCESSIBILITY.md](../ACCESSIBILITY.md).
 | Text | | `#111111` | `#f5f5f5` | `#ffeb3b` | `#000000` | `#ffffff` | `#000000` | `#ffffff` | `#000000` | `#e5d5b6` | `#342410` |
 | keyword: Declarations and other keywords such as const, class and fn | bold | `#030091` | `#eac9fd` | `#ffffff` | `#530093` | `#f0f87f` | `#530091` | `#67aeff` | `#002ec2` | `#fd9c3e` | `#901631` |
 | control: Control flow such as if, return, for and import | bold | `#6b0243` | `#fbe0fd` | `#3df7fd` | `#3b0849` | `#ffcdf0` | `#8e004c` | `#f9affa` | `#580083` | `#fcafca` | `#6d043e` |
-| function: Function and method names | plain | `#0049a3` | `#84b7fa` | `#90cbfe` | `#3524cc` | `#b8c4fc` | `#00105d` | `#ffed79` | `#7b3839` | `#fefca8` | `#794b09` |
-| type: Types, classes, interfaces and enums | plain | `#014353` | `#23dfd0` | `#c9a7d5` | `#003232` | `#28f6cb` | `#004f4e` | `#00ebb1` | `#003a39` | `#71c0b6` | `#2f4b31` |
+| function: Function and method names | plain | `#0049a3` | `#84b7fa` | `#90cbfe` | `#3524cc` | `#b8c4fc` | `#00105d` | `#ffed79` | `#7b3839` | `#fefca8` | `#4d3b0a` |
+| type: Types, classes, interfaces and enums | plain | `#014353` | `#23dfd0` | `#c9a7d5` | `#003232` | `#28f6cb` | `#004f4e` | `#00ebb1` | `#003a39` | `#71c0b6` | `#315238` |
 | variable: Variables and identifiers | plain | `#111111` | `#f5f5f5` | `#ffeb3b` | `#000000` | `#ffffff` | `#000000` | `#ffffff` | `#000000` | `#e5d5b6` | `#342410` |
 | parameter: Function parameters | italic | `#653931` | `#ffb97f` | `#f6c0a6` | `#522a24` | `#febea7` | `#6f352e` | `#ffffff` | `#000000` | `#fed6b1` | `#3f0f00` |
-| property: Object properties, fields and keys | plain | `#030075` | `#c5e1ff` | `#ffffff` | `#020068` | `#c7a4fb` | `#1e0090` | `#c195ff` | `#28017c` | `#a4c9e9` | `#012e89` |
-| string: Strings and characters | plain | `#264607` | `#92e118` | `#7cfd8c` | `#264002` | `#82f51d` | `#374e00` | `#ffaa7c` | `#6e0116` | `#a0bd77` | `#064f51` |
+| property: Object properties, fields and keys | plain | `#030075` | `#c5e1ff` | `#ffffff` | `#020068` | `#c7a4fb` | `#1e0090` | `#c195ff` | `#28017c` | `#a4c9e9` | `#06006b` |
+| string: Strings and characters | plain | `#264607` | `#92e118` | `#7cfd8c` | `#264002` | `#82f51d` | `#374e00` | `#ffaa7c` | `#6e0116` | `#a0bd77` | `#005555` |
 | number: Numbers, booleans and other constants | plain | `#431301` | `#ffd9ba` | `#f8a17a` | `#3d0f00` | `#efa267` | `#4e1d00` | `#bfae31` | `#a3005f` | `#d2bcef` | `#630772` |
-| comment: Comments, never dimmed below the contrast floor | italic | `#97016b` | `#8fc13c` | `#88c200` | `#8b0162` | `#c7b404` | `#1701fb` | `#97e008` | `#285d11` | `#beb19e` | `#3f3c09` |
+| comment: Comments, never dimmed below the contrast floor | italic | `#97016b` | `#8fc13c` | `#88c200` | `#8b0162` | `#c7b404` | `#1701fb` | `#97e008` | `#285d11` | `#beb19e` | `#2d2923` |
 | operator: Operators and punctuation | plain | `#111111` | `#f5f5f5` | `#ffeb3b` | `#000000` | `#ffffff` | `#000000` | `#ffffff` | `#000000` | `#e5d5b6` | `#342410` |
 | tag: Markup tags | bold | `#59029f` | `#d3bdff` | `#ffffff` | `#530093` | `#f5c400` | `#4b0091` | `#67aeff` | `#002ec2` | `#f89b7b` | `#930e04` |
-| attribute: Markup attributes | plain | `#412300` | `#ffdb9e` | `#ffffff` | `#3a1f00` | `#fff0b8` | `#4f3200` | `#c195ff` | `#2e0078` | `#ffce9f` | `#95370a` |
+| attribute: Markup attributes | plain | `#412300` | `#ffdb9e` | `#ffffff` | `#3a1f00` | `#fff0b8` | `#4f3200` | `#c195ff` | `#2e0078` | `#ffce9f` | `#7d1400` |
 | regex: Regular expressions | plain | `#5b0020` | `#f3989e` | `#ffa1ce` | `#52001c` | `#ffa6c9` | `#720030` | `#ff80c5` | `#a60049` | `#a6e3cd` | `#043d42` |
 | invalid: Invalid code and illegal characters | underline | `#5d0002` | `#ffd7d2` | `#ffa59d` | `#540002` | `#ff9e94` | `#600000` | `#fd8b78` | `#aa0000` | `#ffb1aa` | `#62020b` |
-| added: Added lines in a diff | plain | `#005b14` | `#01ea45` | `#28f74f` | `#005512` | `#3bff59` | `#005518` | `#38f216` | `#0b6023` | `#8ec171` | `#3a5f18` |
-| removed: Removed lines in a diff | plain | `#5d0002` | `#f39992` | `#ffa59d` | `#540002` | `#ffaba3` | `#4a0000` | `#ffaa7c` | `#6c0902` | `#ffb1aa` | `#6f050f` |
-| changed: Changed lines in a diff | plain | `#001940` | `#c9e0ff` | `#ddedff` | `#001538` | `#e6f2ff` | `#002a74` | `#67aeff` | `#5c08b6` | `#b6dbfc` | `#074687` |
+| added: Added lines in a diff | plain | `#005b14` | `#01ea45` | `#28f74f` | `#005512` | `#3bff59` | `#005518` | `#38f216` | `#0b6023` | `#8ec171` | `#2f5526` |
+| removed: Removed lines in a diff | plain | `#5d0002` | `#f39992` | `#ffa59d` | `#540002` | `#ffaba3` | `#4a0000` | `#ffaa7c` | `#6c0902` | `#ffb1aa` | `#6b010d` |
+| changed: Changed lines in a diff | plain | `#001940` | `#c9e0ff` | `#ddedff` | `#001538` | `#e6f2ff` | `#002a74` | `#67aeff` | `#5c08b6` | `#b6dbfc` | `#013e7d` |
 <!-- palette table end -->

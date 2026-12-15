@@ -15,7 +15,7 @@ the ones CI enforced. Every ratio is rounded down.
 | Zacess Deep Contrast Dark | `#ffffff` on `#000000`, 21.0:1 | 9.0:1 (property) | 7.0:1 (property on a selected row) | `#262626` 1.3:1 on the background, syntax 6.4:1 (property) | `#000000` on `#ff70ff`, 9.0:1; background only `#720072`, syntax 4.6:1 (property) |
 | Zacess Deep Contrast Light | `#000000` on `#ffffff`, 21.0:1 | 7.7:1 (number) | 7.0:1 (number on a selected row) | `#c8debd` 1.4:1 on the background, syntax 5.3:1 (number) | `#ffffff` on `#990098`, 7.4:1; background only `#ffbcfa`, syntax 5.0:1 (number) |
 | Zacess Warm Dark | `#e5d5b6` on `#211b17`, 11.7:1 | 8.0:1 (type) | 5.7:1 (type on a selected row) | `#36322d` 1.3:1 on the background, syntax 6.0:1 (type) | `#211b17` on `#7abad3`, 7.9:1; background only `#2c465c`, syntax 4.6:1 (type) |
-| Zacess Warm Light | `#342410` on `#f4ead5`, 12.5:1 | 6.2:1 (attribute) | 5.1:1 (attribute on a selected row) | `#d0cec0` 1.3:1 on the background, syntax 4.6:1 (added) | `#f4ead5` on `#215779`, 6.5:1; background only `#9dcffb`, syntax 4.5:1 (attribute) |
+| Zacess Warm Light | `#342410` on `#f4ead5`, 12.5:1 | 7.1:1 (added) | 5.9:1 (added on a selected row) | `#d0cec0` 1.3:1 on the background, syntax 5.4:1 (added) | `#f4ead5` on `#215779`, 6.5:1; background only `#90c1ed`, syntax 4.5:1 (added) |
 <!-- contrast summary end -->
 
 Every token in every theme, the interface colours, the terminal colours and the colour vision results

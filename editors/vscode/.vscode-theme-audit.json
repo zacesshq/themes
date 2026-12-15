@@ -1,10 +1,4 @@
 {
   "$schema": "https://raw.githubusercontent.com/mickaellherminez/vscode-theme-audit/main/schema/config-v1.schema.json",
-  "ignore": [
-    {
-      "check": "Editor: selection distinct from the current line",
-      "theme": "Zacess Warm Light",
-      "reason": "The selection is blue and the current line is a warm grey of the same lightness, so the two differ by hue and not by contrast. A viewer with no colour vision cannot tell them apart by fill alone"
-    }
-  ]
+  "ignore": []
 }

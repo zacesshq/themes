@@ -8,7 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Changed
 
-- The themes are checked against vscode-theme-audit 0.4.0. The five high contrast themes now pass the check on text in an unfocused selection with no exception. The theme colours are unchanged.
+- The themes are checked against vscode-theme-audit 0.4.0. The five high contrast themes now pass the check on text in an unfocused selection with no exception.
+- The Zacess Warm Light selection is darker, so it stands apart from the current line by lightness as well as hue. Nine syntax colours moved with it to stay readable: comments are now a warm grey, properties a deeper blue and functions a darker olive. The other nine themes keep their colours.
 
 ## [1.3.0] - 2026-12-07
 
