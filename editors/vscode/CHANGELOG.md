@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-15
+
 ### Changed
 
 - The themes are checked against vscode-theme-audit 0.4.0. The five high contrast themes now pass the check on text in an unfocused selection with no exception.
@@ -200,6 +202,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - Editor, workbench, terminal and semantic token colours, with every text and syntax colour at 7:1 contrast or more.
 - Bold keywords, italic comments and parameters and underlined invalid code, so colour is never the only signal.
 
+[1.4.0]: https://github.com/zacesshq/themes/releases/tag/v1.4.0
+[1.3.0]: https://github.com/zacesshq/themes/releases/tag/v1.3.0
 [0.12.1]: https://github.com/zacesshq/themes/releases/tag/v0.12.1
 [0.12.0]: https://github.com/zacesshq/themes/releases/tag/v0.12.0
 [0.11.0]: https://github.com/zacesshq/themes/releases/tag/v0.11.0
