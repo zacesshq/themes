@@ -3,7 +3,7 @@
 // every failure so CI shows exactly which colour or file to fix
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
-import { ANSI_NAMES, OBSIDIAN_NON_TEXT_PAIRS, OBSIDIAN_SELECTION_TEXT_PAIRS, OBSIDIAN_SIGNAL_PAIRS, OBSIDIAN_SIGNAL_TEXT_PAIRS, OBSIDIAN_TEXT_PAIRS, OBSIDIAN_THEMES, ROOT, VSCODE_FALLBACK_KEYS, VSCODE_FILL_TEXT_PAIRS, VSCODE_HC_TEXT_PAIRS, VSCODE_NON_TEXT_PAIRS, VSCODE_TEXT_PAIRS, XCODE_KEYS, XCODE_SYNTAX_KEYS, loadPalette, loadSchema, rulesFor, styleOf } from "./lib/palette.mjs";
+import { ANSI_NAMES, OBSIDIAN_NON_TEXT_PAIRS, OBSIDIAN_SELECTION_TEXT_PAIRS, OBSIDIAN_SIGNAL_PAIRS, OBSIDIAN_SIGNAL_TEXT_PAIRS, OBSIDIAN_TEXT_PAIRS, OBSIDIAN_THEMES, ROOT, VSCODE_FALLBACK_KEYS, VSCODE_FILL_TEXT_PAIRS, VSCODE_HC_TEXT_PAIRS, VSCODE_NON_TEXT_PAIRS, VSCODE_TEXT_PAIRS, XCODE_KEYS, XCODE_SYNTAX_KEYS, loadPalette, loadSchema, rulesFor, styleOf, terminalText } from "./lib/palette.mjs";
 import { validate } from "./lib/schema.mjs";
 import { measureAll, widgetSelection, windowsSelectionText } from "./lib/measure.mjs";
 import { contrast, ratio } from "./lib/colour.mjs";
@@ -48,10 +48,8 @@ for (const { theme, contrastRows, terminalRows, terminalTextRows, pairRows, sele
   for (const x of selectionRows.filter((r) => !r.pass)) {
     fail("distance", `${theme.id} ${x.item} and ${x.on}`, `${x.colour} and ${x.background} are ${x.distance.toFixed(3)} apart in OKLab at the closest, needs ${x.floor}`);
   }
-  const dim = theme.terminal.dim ?? [];
   for (const x of terminalRows) {
-    const index = Number(x.item.split(".")[1]);
-    const floor = dim.includes(index) ? palette.rules.ansiFloor : rulesFor(palette, theme).textContrast;
+    const { floor } = x;
     if (x.ratio < floor) {
       const what = x.role === "background" ? `${x.text} text on the background shade ${x.colour}` : `${x.colour} on ${x.background}`;
       fail("terminal", `${theme.id} ${x.item}`, `${what} is ${x.ratio}:1, needs ${floor}:1`);
@@ -173,6 +171,9 @@ for (const file of files) {
       checkLines(text, /^(palette = \d{1,2}=#[0-9a-f]{6}|[a-z-]+ = #[0-9a-f]{6})$/);
     } else if (file.endsWith(".conf")) {
       checkLines(text, /^[a-z_0-9]+ #[0-9a-f]{6}$/);
+    } else if (file.endsWith(".kdl")) {
+      if (/\/zacess-[a-z-]+\.kdl$/.test(name)) checkZellij(text, name);
+      else checkKdlBraces(text);
     }
   } catch (error) {
     fail("parse", name, error.message);
@@ -553,6 +554,7 @@ for (const theme of palette.themes) {
     `editors/terminals/terminal-app/${theme.name}.terminal`,
     `editors/terminals/warp/zacess-${theme.id}.yaml`,
     `editors/terminals/wezterm/${theme.name}.toml`,
+    `editors/terminals/zellij/zacess-${theme.id}.kdl`,
   ]) {
     if (!existsSync(join(ROOT, path))) fail("files", path, `missing for ${theme.name}`);
   }
@@ -804,6 +806,74 @@ function checkWezterm(data, name) {
     if (!Array.isArray(c[key]) || c[key].length !== 8) throw new Error(`colors.${key} must list 8 colours`);
     for (const v of c[key]) if (!colours.has(v)) throw new Error(`colors.${key} has ${v}, which is not a palette colour`);
   }
+}
+
+// a Zellij theme: every component Zellij 0.46 draws is present, every colour comes from the
+// palette, every text colour keeps its floor on the background it is drawn over (the terminal
+// colours the ANSI floor, everything else the theme's text floor), the focused pane's frame differs
+// from the others and the sixteen terminal colours are the palette's
+function checkZellij(text, name) {
+  // a function declaration is hoisted but a constant is not. The parse loop above runs first
+  const ZELLIJ_PARTS = [
+    "text_unselected", "text_selected", "ribbon_selected", "ribbon_unselected", "ribbon_hover",
+    "table_title", "table_cell_selected", "table_cell_unselected", "list_selected", "list_unselected",
+    "frame_unselected", "frame_selected", "frame_highlight", "exit_code_success", "exit_code_error",
+  ];
+  const theme = palette.themes.find((t) => name.endsWith(`/zacess-${t.id}.kdl`));
+  if (!theme) throw new Error("matches no theme in the palette");
+  checkKdlBraces(text);
+  if (!new RegExp(`^ {4}zacess-${theme.id} \\{$`, "m").test(text)) throw new Error(`does not define the theme zacess-${theme.id}`);
+  const block = (part) => {
+    const body = new RegExp(`^ {8}${part} \\{\\n([\\s\\S]*?)\\n {8}\\}`, "m").exec(text)?.[1];
+    if (body === undefined) throw new Error(`has no ${part} block`);
+    const values = {};
+    for (const [, key, r, g, b] of body.matchAll(/^ {12}([a-z_0-9]+) (\d{1,3}) (\d{1,3}) (\d{1,3})$/gm)) {
+      if ([r, g, b].some((v) => Number(v) > 255)) throw new Error(`${part} ${key} is not a colour`);
+      values[key] = fromRgb(`${r},${g},${b}`);
+    }
+    return values;
+  };
+  const colours = coloursOf(theme);
+  const ansi = theme.terminal.ansi.map((c) => c.toLowerCase());
+  const text_ = new Set([terminalText(theme).foreground, theme.ui.foreground].map((c) => c.toLowerCase()));
+  const textFloor = rulesFor(palette, theme).textContrast;
+  const floorOf = (colour) => (ansi.includes(colour) && !text_.has(colour) ? palette.rules.ansiFloor : textFloor);
+  const parts = Object.fromEntries(ZELLIJ_PARTS.map((part) => [part, block(part)]));
+  for (const [part, v] of Object.entries(parts)) {
+    for (const key of ["base", "background", "emphasis_0", "emphasis_1", "emphasis_2", "emphasis_3"]) {
+      if (!v[key]) throw new Error(`${part} has no ${key}`);
+      if (!colours.has(v[key])) fail("zellij", name, `${part} ${key} ${v[key]} is not a palette colour`);
+      if (key === "background") continue;
+      const r = contrast(v[key], v.background);
+      if (r < floorOf(v[key])) fail("zellij", name, `${part} ${key} is ${r.toFixed(2)}:1 on its background, under ${floorOf(v[key])}:1`);
+    }
+  }
+  if (parts.frame_selected.base === parts.frame_unselected.base) fail("zellij", name, "the focused pane's frame matches the other frames");
+  const players = block("multiplayer_user_colors");
+  for (let i = 1; i <= 10; i++) {
+    const c = players[`player_${i}`];
+    if (!c) throw new Error(`multiplayer_user_colors has no player_${i}`);
+    const r = contrast(c, theme.ui.background);
+    if (r < palette.rules.ansiFloor) fail("zellij", name, `player_${i} is ${r.toFixed(2)}:1 on the background`);
+  }
+  const term = block("terminal_colors");
+  ANSI_NAMES.forEach((ansiName, i) => {
+    const key = ansiName.replace(/^bright/, "bright_").replace(/([a-z])([A-Z])/g, "$1_$2").toLowerCase();
+    if (term[key] !== ansi[i]) fail("zellij", name, `terminal ${key} is ${term[key]}, not the palette's ${ansi[i]}`);
+  });
+}
+
+// the example configuration is written by hand, so it only has to close every block it opens
+function checkKdlBraces(text) {
+  let depth = 0;
+  for (const line of text.split("\n")) {
+    const code = line.replace(/\/\/.*$/, "").replace(/"[^"]*"/g, "");
+    for (const ch of code) {
+      if (ch === "{") depth++;
+      if (ch === "}" && --depth < 0) throw new Error("a block closes before it opens");
+    }
+  }
+  if (depth !== 0) throw new Error("unbalanced braces");
 }
 
 function checkLines(text, pattern) {

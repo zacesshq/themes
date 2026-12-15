@@ -39,6 +39,18 @@ curl -fsSL https://raw.githubusercontent.com/zacesshq/themes/main/install.sh | b
 | btop | [`btop/`](btop/) | Run the installer with `bash -s -- btop`, which copies the files to `~/.config/btop/themes/`. Then open btop, press `Esc`, choose **Options** and set **Color theme**. On Windows, run `$env:ZACESS_THEMES_APP = 'btop'; irm https://raw.githubusercontent.com/zacesshq/themes/main/install.ps1 \| iex` in PowerShell, which copies them to the `themes` folder btop4win reads beside its exe |
 | Windows Terminal | [`windows-terminal/zacess.json`](windows-terminal/zacess.json) | Run `irm https://raw.githubusercontent.com/zacesshq/themes/main/install.ps1 \| iex` in PowerShell, which copies the file to the `Fragments\Zacess` folder Windows Terminal reads. You can also add the ten objects to the `schemes` list in the settings file yourself. Then choose **Color scheme** under a profile's **Appearance** |
 
+Zellij is a terminal workspace that splits one terminal into panes and tabs. Copy the files in
+[`zellij/`](zellij/) to `~/.config/zellij/themes/` and set `theme "zacess-dark"` in
+`~/.config/zellij/config.kdl`. To follow the system appearance, set `theme_dark` and `theme_light` instead.
+Every text colour in the tab bar, status bar, pane frames and menus keeps its floor on the
+background it is drawn over. The focused pane's frame takes the theme's accent while the others
+take the muted text. Zellij also writes the session name in the focused frame only, so focus is
+shown by a word as well as by colour.
+[`zellij/low-vision.kdl`](zellij/low-vision.kdl) is an example configuration for low vision. It
+follows the system appearance with the two high contrast themes, draws a full heavy frame round
+every pane, keeps the key hints on screen and turns off the bell flash, hover highlights and pop-up
+tips.
+
 btop is a system monitor, not a terminal, but it draws in the terminal and takes the same
 colours. Every btop text colour is the terminal text, the muted text or one of the 16 terminal
 colours, so it keeps the contrast above. The CPU, memory, network and process boxes each keep their

@@ -9,6 +9,7 @@ import { UID, bplist } from "./lib/bplist.mjs";
 import { validate } from "./lib/schema.mjs";
 import { contrastTables } from "./lib/tables.mjs";
 import { towards, widgetSelection } from "./lib/measure.mjs";
+import { buildTokens } from "./lib/tokens.mjs";
 
 const palette = loadPalette();
 const schemaErrors = validate(loadSchema(), palette);
@@ -3162,6 +3163,62 @@ function btop(theme) {
   return [`# ${theme.name}`, `# ${HEADER}`, "", ...values.map(([key, value]) => `theme[${key}]="${value}"`), ""].join("\n");
 }
 
+// a Zellij theme in the component format Zellij 0.46 reads from its themes folder. Every text
+// colour sits on a background the palette already measures: interface text on the surfaces it is
+// checked against and the terminal colours on the terminal background. The focused pane's frame
+// takes the accent while the others take the muted text. Zellij also writes the session name in
+// the focused frame only, so focus is shown by a word as well as by colour
+const ZELLIJ_COMPONENTS = [
+  "text_unselected", "text_selected", "ribbon_selected", "ribbon_unselected", "ribbon_hover",
+  "table_title", "table_cell_selected", "table_cell_unselected", "list_selected", "list_unselected",
+  "frame_unselected", "frame_selected", "frame_highlight", "exit_code_success", "exit_code_error",
+];
+function zellijColours(theme) {
+  const t = terminalColours(theme);
+  const u = theme.ui;
+  const slot = (i) => (theme.terminal.backgroundRole.includes(i) ? t.foreground : t.ansi[i]);
+  const onBackground = [slot(3), slot(4), slot(2), slot(5)];
+  const plain = { base: t.foreground, background: u.background, emphasis: onBackground };
+  const picked = { base: u.foreground, background: u.listSelection, emphasis: Array(4).fill(u.accent) };
+  return {
+    text_unselected: plain,
+    text_selected: picked,
+    ribbon_selected: { base: u.accentForeground, background: u.accent, emphasis: Array(4).fill(u.accentForeground) },
+    ribbon_unselected: { base: u.foreground, background: u.surfaceAlt, emphasis: Array(4).fill(u.accent) },
+    ribbon_hover: picked,
+    table_title: { base: u.accent, background: u.background, emphasis: onBackground },
+    table_cell_selected: picked,
+    table_cell_unselected: plain,
+    list_selected: picked,
+    list_unselected: plain,
+    frame_unselected: { base: u.muted, background: u.background, emphasis: onBackground },
+    frame_selected: { base: u.accent, background: u.background, emphasis: onBackground },
+    frame_highlight: { base: u.warning, background: u.background, emphasis: onBackground },
+    exit_code_success: { base: slot(2), background: u.background, emphasis: onBackground },
+    exit_code_error: { base: u.error, background: u.background, emphasis: onBackground },
+    players: [5, 4, 3, 6, 2, 1, 13, 12, 11, 14].map(slot),
+    ansi: t.ansi,
+  };
+}
+function zellij(theme) {
+  const c = zellijColours(theme);
+  const rgb = (hex) => parseHex(hex).join(" ");
+  const lines = [`// ${theme.name}`, `// ${HEADER}`, "themes {", `    ${slug(theme)} {`];
+  for (const name of ZELLIJ_COMPONENTS) {
+    const part = c[name];
+    lines.push(`        ${name} {`, `            base ${rgb(part.base)}`, `            background ${rgb(part.background)}`);
+    part.emphasis.forEach((colour, i) => lines.push(`            emphasis_${i} ${rgb(colour)}`));
+    lines.push("        }");
+  }
+  lines.push("        multiplayer_user_colors {");
+  c.players.forEach((colour, i) => lines.push(`            player_${i + 1} ${rgb(colour)}`));
+  lines.push("        }", "        terminal_colors {");
+  const names = ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"];
+  c.ansi.forEach((colour, i) => lines.push(`            ${i < 8 ? names[i] : `bright_${names[i - 8]}`} ${rgb(colour)}`));
+  lines.push("        }", "    }", "}", "");
+  return lines.join("\n");
+}
+
 function buildTerminals() {
   for (const theme of palette.themes) {
     const name = slug(theme);
@@ -3173,6 +3230,7 @@ function buildTerminals() {
     write(`editors/terminals/warp/${name}.yaml`, warp(theme));
     write(`editors/terminals/wezterm/${theme.name}.toml`, wezterm(theme));
     write(`editors/terminals/btop/${name}.theme`, btop(theme));
+    write(`editors/terminals/zellij/${name}.kdl`, zellij(theme));
   }
   write("editors/terminals/windows-terminal/zacess.json", windowsTerminal());
 }
@@ -3358,6 +3416,7 @@ function buildDocs() {
   replaceBetween("ACCESSIBILITY.md", "colour vision detail", tables.vision);
 }
 
+buildTokens(palette, write);
 buildVscode();
 buildJetbrains();
 buildObsidian();

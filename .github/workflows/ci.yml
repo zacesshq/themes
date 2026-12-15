@@ -24,10 +24,14 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
+      - name: Install the pinned token validator
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Measure contrast and colour vision pairs, parse every generated file
         run: npm run check
       - name: Prove the committed files match the palette
         run: npm run verify
+      - name: Parse the design tokens against DTCG 2025.10
+        run: npm run --offline check:tokens
       - name: Audit the VS Code themes with an independent tool
         run: npm run audit
       - name: Lint the terminal installer

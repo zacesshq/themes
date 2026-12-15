@@ -6,8 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+### Added
+
+- The private `@zacess/tokens` package provides the ten themes as CSS custom properties, Design Tokens JSON and typed JavaScript. We generate it from `palette/zacess.json` with the measured colour pairs and their contrast floors.
+- Zellij themes for all ten Zacess themes in `editors/terminals/zellij/`, written by `scripts/build.mjs` in the component format Zellij 0.46 reads. Every text colour stays on a background the palette already measures. The focused pane's frame takes the accent and carries the session name, so focus shows as a word as well as a colour. `npm run check` measures every component and holds the terminal colours to the palette.
+- `editors/terminals/zellij/low-vision.kdl`, an example Zellij configuration for low vision. It follows the system appearance with the two high contrast themes, draws a full heavy frame round every pane, keeps the key hints on screen and turns off the bell flash, hover highlights and pop-up tips.
+
 ### Changed
 
+- CI and release checks use Design Token Kit 4.0.0 from the lockfile. We install it with scripts disabled and run the local validator offline.
 - The independent audit is pinned at vscode-theme-audit 0.4.0. It now measures the text on an unfocused selection in a high contrast theme with the selected text colour, as VS Code draws it. The five high contrast themes pass that check, so their five exceptions are gone from `editors/vscode/.vscode-theme-audit.json`. Only the Zacess Warm Light selection against the current line is still set aside. The theme colours are unchanged.
 
 ## [1.3.0] - 2026-12-07

@@ -1,0 +1,33 @@
+// An example Zellij configuration for low vision, to copy into ~/.config/zellij/config.kdl
+// alongside the Zacess themes in ~/.config/zellij/themes. Written by hand for Zellij 0.46
+
+// follow the terminal's light or dark appearance with the two high contrast themes
+theme_dark "zacess-high-contrast-dark"
+theme_light "zacess-high-contrast-light"
+
+// plain separators in the tab and status bars, so they read in any font at any size
+simplified_ui true
+
+// the default layout keeps the tab bar and the status bar with its key hints on screen
+default_layout "default"
+
+// a full, heavy frame round every pane. The focused pane's frame takes the theme's accent and
+// carries the session name, so focus is shown by a word as well as by colour
+pane_frames true
+pane_frame_style "full"
+ui {
+    pane_frames {
+        rounded_corners false
+        hide_session_name false
+        border_style "heavy"
+    }
+}
+
+// nothing moves or flashes on its own: no bell flash, no hover highlight that could be mistaken
+// for focus and no pop-up tips or release notes when a session starts
+visual_bell false
+mouse_hover_effects false
+mouse_hover_tips false
+focus_follows_mouse false
+show_startup_tips false
+show_release_notes false

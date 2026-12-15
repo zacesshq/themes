@@ -52,6 +52,14 @@ npm test
 Commit the palette change together with every file the build and the previews rewrote. When a check
 fails it prints a table naming the theme, the colour, the surface and the floor it missed.
 
+## Checking the tokens
+
+We generate [the local package](tokens/README.md) from the palette during `npm run build`.
+Only its README is hand-written. Run `npm run check` for the measurements and output tests,
+`npm run verify` for drift and `npm run check:tokens` for an independent DTCG 2025.10 check.
+Run `npm ci --ignore-scripts` first. CI and the tag workflow run the pinned local copy of
+Design Token Kit offline. The token package stays private.
+
 ## Adding an editor
 
 Add a function to `scripts/build.mjs` that writes the editor's files from the palette, use the

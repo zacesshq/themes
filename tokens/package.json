@@ -1,0 +1,18 @@
+{
+  "name": "@zacess/tokens",
+  "version": "1.3.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./themes.json": "./themes.json",
+    "./pairs.json": "./pairs.json",
+    "./zacess.tokens.json": "./zacess.tokens.json",
+    "./css/*.css": "./css/*.css"
+  }
+}

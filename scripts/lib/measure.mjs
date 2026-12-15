@@ -16,9 +16,9 @@ export const windowsSelectionText = (selection) => (oklab(selection)[0] < 0.5 ? 
 const SIMULATIONS = DEFICIENCIES.filter((d) => d !== "achromatopsia");
 export const leastDistance = (a, b) => Math.min(distance(a, b), ...SIMULATIONS.map((d) => distance(simulate(a, d), simulate(b, d))));
 
-const row = (theme, item, colour, on, background, floor) => {
+const row = (theme, item, colour, on, background, floor, kind = "text") => {
   const value = contrast(colour, background);
-  return { theme: theme.id, item, colour, on, background, ratio: ratio(colour, background), floor, pass: value >= floor };
+  return { theme: theme.id, item, colour, on, background, kind, ratio: ratio(colour, background), floor, pass: value >= floor };
 };
 
 export function measureTheme(palette, theme) {
@@ -39,12 +39,14 @@ export function measureTheme(palette, theme) {
     contrastRows.push(row(theme, `syntax.${token}`, colour, "lineHighlight", u.lineHighlight, lineFloor));
   }
   // the band itself must be visible on the background
-  contrastRows.push(row(theme, "ui.lineHighlight", u.lineHighlight, "background", u.background, r.signalContrast));
+  contrastRows.push(row(theme, "ui.lineHighlight", u.lineHighlight, "background", u.background, r.signalContrast, "signal"));
   for (const item of SELECTION_TEXT) contrastRows.push(row(theme, `selectionText.${item}`, u[item], "selection", u.selection, r.selectionContrast));
   for (const [item, surfaces] of UI_TEXT) {
     for (const surface of surfaces) contrastRows.push(row(theme, `ui.${item}`, u[item], surface, u[surface], r.textContrast));
   }
-  for (const [item, surface] of UI_NON_TEXT) contrastRows.push(row(theme, `ui.${item}`, u[item], surface, u[surface], r.nonTextContrast));
+  for (const [item, surface] of UI_NON_TEXT) contrastRows.push(row(theme, `ui.${item}`, u[item], surface, u[surface], r.nonTextContrast, "non-text"));
+  // inline code uses the string colour unless the theme gives it a separate ink
+  contrastRows.push(row(theme, "ui.code", u.code ?? theme.syntax.string, "surface", u.surface, r.textContrast));
   const term = terminalText(theme);
   contrastRows.push(row(theme, "terminal.foreground", term.foreground, "background", u.background, r.textContrast));
   // Zed's terminal draws the editor's background only selection under the terminal text
@@ -64,8 +66,9 @@ export function measureTheme(palette, theme) {
   // the word and bracket outlines keep the non-text floor where they are drawn and stay apart from
   // the find match outline, so an outlined word never passes for another find match
   const outlines = [["ui.border", u.border], ["ui.matchOutline", u.matchOutline ?? u.accent]];
-  for (const [item, colour] of outlines) {
-    for (const on of ["background", "lineHighlight"]) contrastRows.push(row(theme, item, colour, on, u[on], r.nonTextContrast));
+  // the border is already measured on both surfaces in UI_NON_TEXT
+  for (const on of ["background", "lineHighlight"]) {
+    contrastRows.push(row(theme, "ui.matchOutline", u.matchOutline ?? u.accent, on, u[on], r.nonTextContrast, "non-text"));
   }
   const outlineRows = outlines.map(([item, colour]) => {
     const value = leastDistance(colour, u.findMatchBorder);
@@ -80,12 +83,13 @@ export function measureTheme(palette, theme) {
   ];
 
   const terminalRows = theme.terminal.ansi.map((colour, i) => {
+    const floor = theme.terminal.dim?.includes(i) ? r.ansiFloor : r.textContrast;
     if (theme.terminal.backgroundRole.includes(i)) {
       // a background role colour sits under text, so the text is measured on it instead
-      const measured = row(theme, `ansi.${i}`, term.foreground, `ansi.${i}`, colour, r.textContrast);
+      const measured = row(theme, `ansi.${i}`, term.foreground, `ansi.${i}`, colour, floor);
       return { ...measured, role: "background", colour, text: term.foreground };
     }
-    const measured = row(theme, `ansi.${i}`, colour, "background", u.background, r.textContrast);
+    const measured = row(theme, `ansi.${i}`, colour, "background", u.background, floor);
     return { ...measured, role: "text" };
   });
 

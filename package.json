@@ -10,10 +10,14 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node scripts/check.mjs",
+    "check": "node scripts/check.mjs && node --test scripts/tokens.test.mjs",
     "preview": "node scripts/preview.mjs",
     "verify": "node scripts/verify.mjs",
-    "test": "node --test \"editors/vscode/test/*.test.js\"",
-    "audit": "npx --yes vscode-theme-audit@0.4.0 editors/vscode"
+    "test": "node --test \"editors/vscode/test/*.test.js\" scripts/tokens.test.mjs",
+    "audit": "npx --yes vscode-theme-audit@0.4.0 editors/vscode",
+    "check:tokens": "dtokens check tokens/zacess.tokens.json --schema 2025.10 --scope validate"
+  },
+  "devDependencies": {
+    "@design-token-kit/cli": "4.0.0"
   }
 }

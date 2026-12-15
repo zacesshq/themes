@@ -15,7 +15,7 @@ colour below 7:1 contrast (WCAG AAA) on the background. The Warm pair is held to
 
 Built for VS Code, JetBrains IDEs, Obsidian, Neovim, Zed, Sublime Text, Helix, Emacs, Eclipse,
 Xcode, Terminal.app, iTerm2, Ghostty, kitty, WezTerm, Warp, Alacritty and Windows Terminal, plus the
-btop system monitor and the Chrome and Firefox browsers.
+btop system monitor, the Zellij terminal workspace and the Chrome and Firefox browsers.
 
 > [!NOTE]
 > Zacess Themes is on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=zacess.zacess-themes),
@@ -120,6 +120,12 @@ every editor's files from it, `npm run check` measures them against the floors a
 draws the images above. `npm run audit` measures the VS Code themes a second time with an independent
 tool. The pipeline and the repository layout are in
 [docs/how-it-works.md](docs/how-it-works.md).
+
+## Using the colours in a project
+
+We generate [design tokens](tokens/README.md) for all ten themes. Choose a single CSS file or
+switch themes with `data-zacess-theme`. The same colours are available as JSON and a typed ES
+module. Each measured foreground and background pair comes with its contrast ratio and floor.
 
 ## Contributing
 

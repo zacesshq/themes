@@ -34,3 +34,5 @@ previews/**                                              linguist-generated
 editors/jetbrains/gradlew                                linguist-generated
 editors/jetbrains/gradlew.bat                            linguist-generated
 editors/jetbrains/gradle/wrapper/**                      linguist-generated
+tokens/** linguist-generated
+tokens/README.md -linguist-generated
