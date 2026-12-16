@@ -99,10 +99,14 @@ export default themes;
 `);
   write("tokens/LICENSE", readFileSync(join(ROOT, "LICENSE"), "utf8"));
   write("tokens/package.json", json({
-    name: "@zacess/tokens",
+    name: "zacess-tokens",
     version: palette.version,
-    private: true,
+    description: "The Zacess colour themes as design tokens, CSS and JavaScript with the measured contrast of every pair",
     license: "MIT",
+    homepage: "https://zacess.com/themes/",
+    repository: { type: "git", url: "git+https://github.com/zacesshq/themes.git", directory: "tokens" },
+    bugs: "https://github.com/zacesshq/themes/issues",
+    keywords: ["accessibility", "contrast", "design-tokens", "low-vision", "theme", "wcag"],
     type: "module",
     types: "./index.d.ts",
     exports: {
@@ -112,5 +116,7 @@ export default themes;
       "./zacess.tokens.json": "./zacess.tokens.json",
       "./css/*.css": "./css/*.css",
     },
+    sideEffects: ["*.css"],
+    files: ["css", "index.js", "index.d.ts", "pairs.json", "themes.json", "zacess.tokens.json"],
   }));
 }

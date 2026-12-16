@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+### Added
+
+- The design tokens can be installed from npm with `npm install zacess-tokens`. The README shows how to import each file. The release workflow publishes every new version through npm trusted publishing with provenance, so no npm token is stored.
+
+### Changed
+
+- The token package is now called `zacess-tokens` instead of `@zacess/tokens` and is no longer private.
+
 ## [1.4.0] - 2026-12-15
 
 ### Added

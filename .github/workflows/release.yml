@@ -17,7 +17,7 @@ jobs:
     permissions:
       # the GitHub release and the read-only copies are made afterwards by scripts/release.mjs, so this job never writes to the repository
       contents: read
-      # Open VSX trusted publishing and the Marketplace sign-in both trade this job's ID token for short-lived ones
+      # Open VSX and npm trusted publishing and the Marketplace sign-in all trade this job's ID token for short-lived ones
       id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -117,6 +117,23 @@ jobs:
           fi
           ./gradlew publishPlugin
           echo "Published $VERSION to the JetBrains Marketplace." >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish the design tokens to npm
+        working-directory: tokens
+        run: |
+          # a version on npm can never be replaced, so one that is already there is left alone
+          if [ "$(npm view "zacess-tokens@$VERSION" version 2>/dev/null || true)" = "$VERSION" ]; then
+            echo "Skipped npm: zacess-tokens $VERSION is already published." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # no stored token: npm accepts this repository, workflow and environment as a trusted publisher
+          # npm is pinned because trusted publishing needs 11.5.1 or later, whatever version the runner's Node.js carries
+          if npx --yes npm@11.19.1 publish --access public --provenance --ignore-scripts; then
+            echo "Published zacess-tokens $VERSION to npm." >> "$GITHUB_STEP_SUMMARY"
+          else
+            # the editor stores already have this version, so a failed publish is reported but never fails the run
+            echo "::warning title=zacess-tokens is not on npm::npm refused zacess-tokens $VERSION. Trusted publishing may not be set up yet; the step's log has the reason."
+            echo "**Not published to npm:** zacess-tokens $VERSION. Check that the package trusts \`release.yml\` in the \`release\` environment, then publish this version by hand as CONTRIBUTING.md describes. The step's log has npm's reason." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Say what is left
         run: |
           echo "Built and published $VERSION. Run \`node scripts/release.mjs $VERSION\` to create the GitHub release and update the read-only copies." >> "$GITHUB_STEP_SUMMARY"

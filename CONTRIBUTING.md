@@ -54,11 +54,11 @@ fails it prints a table naming the theme, the colour, the surface and the floor 
 
 ## Checking the tokens
 
-We generate [the local package](tokens/README.md) from the palette during `npm run build`.
+We generate [the `zacess-tokens` package](tokens/README.md) from the palette during `npm run build`.
 Only its README is hand-written. Run `npm run check` for the measurements and output tests,
 `npm run verify` for drift and `npm run check:tokens` for an independent DTCG 2025.10 check.
 Run `npm ci --ignore-scripts` first. CI and the tag workflow run the pinned local copy of
-Design Token Kit offline. The token package stays private.
+Design Token Kit offline. The README is also the package's page on npm, so its links are absolute.
 
 ## Adding an editor
 
@@ -113,7 +113,8 @@ GitHub release and updates the read-only copies, so every tag and release is sig
 
 3. The tag runs [`release.yml`](.github/workflows/release.yml). It checks and builds everything,
    publishes to the VS Code Marketplace, Open VSX and the JetBrains Marketplace and uploads the
-   built files as a workflow artifact named `zacess-themes-<version>`. Its last step sends a
+   built files as a workflow artifact named `zacess-themes-<version>`. It also publishes the design
+   tokens to npm as `zacess-tokens`, as [described below](#publishing-the-tokens-to-npm). Its last step sends a
    `themes-release` dispatch to zacesshq/website, which rebuilds [zacess.com](https://zacess.com/themes/)
    with the new palette. Without the `SITE_DISPATCH_TOKEN` secret it skips that and the website's
    daily deploy picks the release up instead.
@@ -139,6 +140,27 @@ GitHub release and updates the read-only copies, so every tag and release is sig
    that creates it. Running it again skips anything already done. A release that exists before the
    script runs (one made from the tag by hand) keeps its notes and gets whichever of the built
    files it lacks.
+
+### Publishing the tokens to npm
+
+The release workflow publishes `zacess-tokens` through
+[trusted publishing](https://docs.npmjs.com/trusted-publishers), so no npm token is stored. The
+package trusts the `zacesshq/themes` repository, the `release.yml` workflow and the `release`
+environment, with `npm publish` allowed. npm only offers that setting once the package exists, so an
+owner publishes the first version by hand. A new setting expires unless a workflow publishes through it
+within two days, so add it just before tagging a release.
+
+If npm refuses a publish, the release carries on with a warning, because the editor stores already
+have the version. Fix the cause, then publish that version by hand from its tag, signed in to npm
+as an owner of the package:
+
+```sh
+git switch --detach v0.2.1
+cd tokens
+npm publish --access public --ignore-scripts
+```
+
+A version published by hand has no provenance, which npm can only record from a workflow.
 
 ## Using AI
 

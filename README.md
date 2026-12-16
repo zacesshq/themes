@@ -123,8 +123,9 @@ tool. The pipeline and the repository layout are in
 
 ## Using the colours in a project
 
-We generate [design tokens](tokens/README.md) for all ten themes. Choose a single CSS file or
-switch themes with `data-zacess-theme`. The same colours are available as JSON and a typed ES
+Our [design tokens](tokens/README.md) for all ten themes are on npm as `zacess-tokens`. Install
+them with `npm install zacess-tokens`, then choose a single CSS file or switch themes with
+`data-zacess-theme`. The same colours are available as JSON and a typed ES
 module. Each measured foreground and background pair comes with its contrast ratio and floor.
 
 ## Contributing

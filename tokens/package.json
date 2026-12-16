@@ -1,8 +1,23 @@
 {
-  "name": "@zacess/tokens",
+  "name": "zacess-tokens",
   "version": "1.4.0",
-  "private": true,
+  "description": "The Zacess colour themes as design tokens, CSS and JavaScript with the measured contrast of every pair",
   "license": "MIT",
+  "homepage": "https://zacess.com/themes/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zacesshq/themes.git",
+    "directory": "tokens"
+  },
+  "bugs": "https://github.com/zacesshq/themes/issues",
+  "keywords": [
+    "accessibility",
+    "contrast",
+    "design-tokens",
+    "low-vision",
+    "theme",
+    "wcag"
+  ],
   "type": "module",
   "types": "./index.d.ts",
   "exports": {
@@ -14,5 +29,16 @@
     "./pairs.json": "./pairs.json",
     "./zacess.tokens.json": "./zacess.tokens.json",
     "./css/*.css": "./css/*.css"
-  }
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "css",
+    "index.js",
+    "index.d.ts",
+    "pairs.json",
+    "themes.json",
+    "zacess.tokens.json"
+  ]
 }
