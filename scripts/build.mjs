@@ -159,8 +159,12 @@ function vscodeColors(theme) {
     "editor.lineHighlightBackground": u.lineHighlight,
     "editor.lineHighlightBorder": u.lineHighlight,
     // the current find match is filled and outlined, the other matches outlined only, so the
-    // two are told apart by the fill and each keeps its border on the current line and a selection
-    "editor.findMatchBackground": u.findMatch,
+    // two are told apart by the fill and each keeps its border on the current line and a selection.
+    // In high contrast themes the find widget selects the current match and VS Code draws its text
+    // in editor.selectionForeground. An opaque fill there would hide the selection and leave that
+    // text on a colour it was never measured against. The fill stays transparent and the selection
+    // block underneath becomes the current match's fill
+    "editor.findMatchBackground": highContrast ? `${u.background}00` : u.findMatch,
     "editor.findMatchBorder": u.findMatchBorder,
     "editor.findMatchHighlightBackground": `${u.background}00`,
     "editor.findMatchHighlightBorder": u.findMatchBorder,

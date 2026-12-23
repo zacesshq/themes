@@ -105,6 +105,11 @@ for (const theme of palette.themes) {
     ...(highContrast ? VSCODE_HC_TEXT_PAIRS.map((p) => [...p, textFloor]) : []),
     ...VSCODE_NON_TEXT_PAIRS.map((p) => [...p, palette.rules.nonTextContrast]),
   ];
+  // the find widget selects the current match and a high contrast theme draws its text in the
+  // selection text colour; any opaque find match fill there puts that text on an unmeasured colour
+  if (highContrast && !/^#[0-9a-f]{6}00$/i.test(colors["editor.findMatchBackground"] ?? "")) {
+    fail("vscode", `${theme.id} editor.findMatchBackground`, `${colors["editor.findMatchBackground"]} must be fully transparent on a high contrast base: the selection text colour is drawn over it`);
+  }
   for (const [fg, bg, floor] of pairs) {
     const a = colors[fg];
     const b = colors[bg];
@@ -354,7 +359,7 @@ function shippedSignals(theme) {
   v("editorCursor.foreground", "cursor", u.cursor); v("editorCursor.background", "cursor text", u.background);
   v("terminalCursor.foreground", "terminal cursor", term.cursor); v("terminalCursor.background", "terminal cursor text", u.background);
   v("editor.lineHighlightBackground", "current line", u.lineHighlight);
-  v("editor.findMatchBackground", "current find match", u.findMatch); v("editor.findMatchBorder", "current find match border", u.findMatchBorder);
+  v("editor.findMatchBackground", "current find match", theme.vscodeUiTheme.startsWith("hc") ? `${u.background}00` : u.findMatch); v("editor.findMatchBorder", "current find match border", u.findMatchBorder);
   v("editor.findMatchHighlightBorder", "other find match border", u.findMatchBorder);
   v("editor.wordHighlightBorder", "word border", u.border); v("editor.wordHighlightStrongBorder", "written word border", outline); v("editorBracketMatch.border", "bracket border", outline);
   v("editorGutter.addedBackground", "added mark", s.added); v("editorGutter.modifiedBackground", "changed mark", s.changed); v("editorGutter.deletedBackground", "removed mark", s.removed);

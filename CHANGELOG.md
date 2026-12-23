@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - The design tokens can be installed from npm with `npm install zacess-tokens`. The README shows how to import each file. The release workflow publishes every new version through npm trusted publishing with provenance, so no npm token is stored.
 
+### Fixed
+
+- Search matches in VS Code are readable again in the five high contrast themes. VS Code selects the current match and draws its text in the selected text colour. Our opaque match fill hid the selection and left that text at 1.1:1 to 1.9:1. The fill is now transparent. The match shows on the selection block at 7.5:1 to 9:1 and keeps its border. `npm run check` now refuses an opaque match fill on a high contrast base (#104).
+
 ### Changed
 
 - The token package is now called `zacess-tokens` instead of `@zacess/tokens` and is no longer private.
