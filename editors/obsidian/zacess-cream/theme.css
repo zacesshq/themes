@@ -761,8 +761,11 @@
    match colour instead, so a selection never passes for a search hit; the match the
    cursor is on is outlined as well */
 .cm-s-obsidian span.cm-highlight.obsidian-search-match-highlight,
+.cm-s-obsidian span.obsidian-search-match-highlight,
 .cm-s-obsidian .cm-searchMatch {
+  color: var(--text-normal);
   background-color: var(--text-highlight-bg);
+  mix-blend-mode: normal;
 }
 
 .cm-s-obsidian .cm-searchMatch.cm-searchMatch-selected {

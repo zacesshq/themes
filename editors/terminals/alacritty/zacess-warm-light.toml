@@ -5,6 +5,28 @@
 background = "#f4ead5"
 foreground = "#342410"
 
+dim_foreground = "#483b2c"
+
+[colors.search]
+matches = { foreground = "#342410", background = "#fdc436" }
+focused_match = { foreground = "#f4ead5", background = "#6d3b02" }
+
+[colors.hints]
+start = { foreground = "#f4ead5", background = "#6d3b02" }
+end = { foreground = "#342410", background = "#fdc436" }
+
+[colors.footer_bar]
+foreground = "#342410"
+background = "#e4d8be"
+
+[colors.line_indicator]
+foreground = "#f4ead5"
+background = "#215779"
+
+[colors.vi_mode_cursor]
+cursor = "#5b1301"
+text = "#f4ead5"
+
 [colors.cursor]
 cursor = "#5b1301"
 text = "#f4ead5"

@@ -11,6 +11,31 @@ selection_bg = "#7401ca"
 selection_fg = "#fdf6e3"
 ansi = ["#000000", "#c1000a", "#016f1b", "#815601", "#015ac2", "#a901a6", "#016969", "#434343"]
 brights = ["#484848", "#df0010", "#008120", "#966501", "#0069e3", "#c500bf", "#027b7b", "#000000"]
+split = "#6e6555"
+scrollbar_thumb = "#6e6555"
+compose_cursor = "#000000"
+copy_mode_active_highlight_fg = { Color = "#ffffff" }
+copy_mode_active_highlight_bg = { Color = "#004498" }
+quick_select_label_fg = { Color = "#ffffff" }
+quick_select_label_bg = { Color = "#004498" }
+input_selector_label_fg = { Color = "#ffffff" }
+input_selector_label_bg = { Color = "#004498" }
+launcher_label_fg = { Color = "#ffffff" }
+launcher_label_bg = { Color = "#004498" }
+copy_mode_inactive_highlight_fg = { Color = "#000000" }
+copy_mode_inactive_highlight_bg = { Color = "#ffd400" }
+quick_select_match_fg = { Color = "#000000" }
+quick_select_match_bg = { Color = "#ffd400" }
+
+[colors.tab_bar]
+background = "#f2efe9"
+inactive_tab_edge = "#6e6555"
+inactive_tab_edge_hover = "#004498"
+active_tab = { fg_color = "#000000", bg_color = "#fdf6e3", intensity = "Bold", underline = "Single" }
+inactive_tab = { fg_color = "#3f382c", bg_color = "#f2efe9" }
+inactive_tab_hover = { fg_color = "#000000", bg_color = "#f9e79a", underline = "Single" }
+new_tab = { fg_color = "#3f382c", bg_color = "#f2efe9" }
+new_tab_hover = { fg_color = "#000000", bg_color = "#f9e79a", underline = "Single" }
 
 [metadata]
 name = "Zacess Cream"

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Zacess Deep Contrast Light",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Black on white with vivid deep colours, red focus outlines and navy frames, for low vision.",
   "homepage_url": "https://github.com/zacesshq/themes",
   "browser_specific_settings": {
@@ -51,7 +51,10 @@
       "sidebar_highlight_text": "#ffffff",
       "ntp_background": "#ffffff",
       "ntp_text": "#000000",
-      "focus_outline": "#0f4a85"
+      "ntp_card_background": "#f0f5ff",
+      "button_background_hover": "#c8debd",
+      "button_background_active": "#f0f5ff",
+      "tab_background_separator": "#ffffff"
     },
     "properties": {
       "color_scheme": "light"

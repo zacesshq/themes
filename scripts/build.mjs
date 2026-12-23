@@ -67,8 +67,12 @@ function textmateRules(s) {
   ];
 }
 
-function vscodeTokenColors(s) {
-  return textmateRules(s).map(({ name, scope, colour, style }) => ({ name, scope, settings: { foreground: colour, fontStyle: style } }));
+function vscodeTokenColors(s, u) {
+  const rules = textmateRules(s).map(({ name, scope, colour, style }) => ({ name, scope, settings: { foreground: colour, fontStyle: style } }));
+  // VS Code colours the levels in a log file itself when a theme does not, down to 2.6:1 on white
+  // and puts its own rules last unless it finds this scope written as a string, not a list
+  const levels = [["info", u.info], ["warn", u.warning], ["error", u.error], ["debug", s.keyword]];
+  return [...rules, ...levels.map(([level, foreground]) => ({ name: `Log ${level}`, scope: `token.${level}-token`, settings: { foreground } }))];
 }
 
 function vscodeSemantic(s) {
@@ -414,7 +418,10 @@ function vscodeColors(theme) {
     "scmGraph.historyItemBaseRefColor": s.number,
     "scmGraph.historyItemHoverAdditionsForeground": s.added,
     "scmGraph.historyItemHoverDeletionsForeground": s.removed,
-    "scmGraph.historyItemHoverLabelForeground": u.foreground,
+    // a branch label is a chip filled with one of the graph's inks, which each read on the background
+    "scmGraph.historyItemHoverLabelForeground": u.background,
+    "scmGraph.historyItemHoverDefaultLabelForeground": u.accentForeground,
+    "scmGraph.historyItemHoverDefaultLabelBackground": u.accent,
     "chat.linesAddedForeground": s.added,
     "chat.linesRemovedForeground": s.removed,
     "chat.editedFileForeground": s.changed,
@@ -438,6 +445,118 @@ function vscodeColors(theme) {
     // VS Code draws the command centre's text at 60 percent, so it takes the strongest ink there is
     "commandCenter.foreground": theme.appearance === "light" ? "#000000" : "#ffffff",
     "commandCenter.activeForeground": u.foreground,
+    // VS Code fades unused code to about half strength, which takes every token under its floor. It
+    // stays at full strength here and a dashed line marks it, as the high contrast themes do
+    "editorUnnecessaryCode.opacity": "#000000ff",
+    "editorUnnecessaryCode.border": u.border,
+    // suggested text not yet accepted is outlined, which keeps it apart from real code without fading it
+    "editorGhostText.foreground": u.muted,
+    "editorGhostText.border": u.border,
+    "editor.placeholder.foreground": u.muted,
+    "editor.foldPlaceholderForeground": u.muted,
+    "editor.inlineValuesForeground": u.muted,
+    "editor.inlineValuesBackground": u.surface,
+    "editorHint.foreground": u.muted,
+    // these sit behind whole lines of code, which means they take fills the syntax colours are measured on
+    "editor.stackFrameHighlightBackground": u.findMatch,
+    "editor.focusedStackFrameHighlightBackground": u.diffAddedBackground,
+    "editor.linkedEditingBackground": u.selection,
+    "mergeEditor.conflictingLines.background": u.findMatch,
+    "mergeEditor.changeBase.background": u.diffRemovedBackground,
+    "mergeEditor.changeBase.word.background": u.diffRemovedBackground,
+    "editorLightBulb.foreground": u.warning,
+    "editorLightBulbAutoFix.foreground": u.info,
+    "editorLightBulbAi.foreground": u.accent,
+    "editorSuggestWidget.selectedIconForeground": u.foreground,
+    "editorSuggestWidgetStatus.foreground": u.muted,
+    "terminal.initialHintForeground": u.muted,
+    // review comments mark their lines with a bar and a filled sign in the gutter
+    "editorGutter.commentRangeForeground": u.muted,
+    "editorGutter.commentGlyphForeground": u.background,
+    "editorGutter.commentUnresolvedGlyphForeground": u.background,
+    "editorGutter.commentDraftGlyphForeground": u.background,
+    "editorGutter.itemBackground": u.muted,
+    "editorGutter.itemGlyphForeground": u.background,
+    "inlineEdit.gutterIndicator.primaryBackground": u.accent,
+    "inlineEdit.gutterIndicator.primaryForeground": u.accentForeground,
+    "inlineEdit.gutterIndicator.secondaryBackground": u.surface,
+    "inlineEdit.gutterIndicator.secondaryForeground": u.foreground,
+    "inlineEdit.gutterIndicator.successfulBackground": u.accent,
+    "inlineEdit.gutterIndicator.successfulForeground": u.accentForeground,
+    // a split editor without the focus keeps its tab names readable. The active one keeps its line
+    "tab.unfocusedActiveForeground": u.foreground,
+    "tab.unfocusedInactiveForeground": u.muted,
+    "activityBarTop.foreground": u.foreground,
+    "activityBarTop.inactiveForeground": u.muted,
+    "activityErrorBadge.background": u.error,
+    "activityErrorBadge.foreground": u.background,
+    "activityWarningBadge.background": u.warning,
+    "activityWarningBadge.foreground": u.background,
+    "statusBarItem.offlineBackground": u.error,
+    "statusBarItem.offlineForeground": u.background,
+    "statusBarItem.offlineHoverBackground": u.error,
+    "statusBarItem.offlineHoverForeground": u.background,
+    "inputValidation.errorBackground": u.surface,
+    "inputValidation.errorForeground": u.foreground,
+    "inputValidation.warningBackground": u.surface,
+    "inputValidation.warningForeground": u.foreground,
+    "inputValidation.infoBackground": u.surface,
+    "inputValidation.infoForeground": u.foreground,
+    "list.deemphasizedForeground": u.muted,
+    "list.invalidItemForeground": u.error,
+    "settings.headerForeground": u.foreground,
+    "settings.settingsHeaderHoverForeground": u.foreground,
+    "peekViewTitleLabel.foreground": u.foreground,
+    "peekViewTitleDescription.foreground": u.muted,
+    "peekViewResult.fileForeground": u.foreground,
+    "peekViewResult.lineForeground": u.muted,
+    "gitDecoration.renamedResourceForeground": s.added,
+    "gitDecoration.stageModifiedResourceForeground": s.changed,
+    "gitDecoration.stageDeletedResourceForeground": s.removed,
+    "gitDecoration.submoduleResourceForeground": s.function,
+    "testing.message.error.badgeBackground": u.error,
+    "testing.message.error.badgeForeground": u.background,
+    "testing.message.info.decorationForeground": u.muted,
+    "debugIcon.breakpointForeground": u.error,
+    "debugIcon.breakpointDisabledForeground": u.muted,
+    "debugIcon.breakpointUnverifiedForeground": u.muted,
+    "debugIcon.breakpointCurrentStackframeForeground": u.warning,
+    "debugIcon.breakpointStackframeForeground": s.added,
+    "debugTokenExpression.name": s.property,
+    "debugTokenExpression.value": u.foreground,
+    "debugTokenExpression.string": s.string,
+    "debugTokenExpression.boolean": s.number,
+    "debugTokenExpression.number": s.number,
+    "debugTokenExpression.type": s.type,
+    "debugTokenExpression.error": u.error,
+    "charts.foreground": u.foreground,
+    "charts.lines": u.border,
+    "charts.red": u.error,
+    "charts.orange": s.parameter,
+    "charts.yellow": u.warning,
+    "charts.green": s.added,
+    "charts.blue": u.info,
+    "charts.purple": s.keyword,
+    "markdownAlert.note.foreground": u.info,
+    "markdownAlert.tip.foreground": s.added,
+    "markdownAlert.important.foreground": s.keyword,
+    "markdownAlert.warning.foreground": u.warning,
+    "markdownAlert.caution.foreground": u.error,
+    "extensionIcon.starForeground": u.warning,
+    "extensionIcon.verifiedForeground": u.info,
+    "extensionIcon.preReleaseForeground": s.added,
+    "extensionIcon.sponsorForeground": s.keyword,
+    "extensionIcon.privateForeground": u.muted,
+    "chat.slashCommandBackground": u.surface,
+    "chat.slashCommandForeground": u.link,
+    "chat.mcpCompatibilityWarningForeground": u.warning,
+    "chat.workingProgressStableIconForeground": u.accent,
+    "chat.workingProgressInsidersIconForeground": u.accent,
+    "agentSessionNeedsInput.foreground": u.warning,
+    "agentSessionReadIndicator.foreground": u.muted,
+    "agentsCIBanner.buttonBackground": u.warning,
+    "agentsCIBanner.buttonForeground": u.background,
+    "agentsCIBanner.buttonHoverBackground": u.warning,
   });
   if (highContrast) {
     // high contrast themes draw contrastBorder around nearly every part, so it takes the calm
@@ -459,7 +578,7 @@ function buildVscode() {
       type: theme.vscodeUiTheme === "vs" ? "light" : theme.vscodeUiTheme === "vs-dark" ? "dark" : theme.vscodeUiTheme === "hc-black" ? "hcDark" : "hcLight",
       semanticHighlighting: true,
       colors: vscodeColors(theme),
-      tokenColors: vscodeTokenColors(theme.syntax),
+      tokenColors: vscodeTokenColors(theme.syntax, theme.ui),
       semanticTokenColors: vscodeSemantic(theme.syntax),
     }));
     contributes.push({ label: theme.name, uiTheme: theme.vscodeUiTheme, path: `./${file}` });
@@ -623,9 +742,9 @@ function icls(theme) {
     TYPO: { effect: 2, effectColour: u.info },
     HYPERLINK_ATTRIBUTES: { fg: u.link, effect: 1, effectColour: u.link },
     FOLLOWED_HYPERLINK_ATTRIBUTES: { fg: u.link, effect: 1, effectColour: u.link },
-    SEARCH_RESULT_ATTRIBUTES: { bg: u.findMatch, effect: 0, effectColour: u.findMatchBorder },
-    TEXT_SEARCH_RESULT_ATTRIBUTES: { bg: u.findMatch, effect: 0, effectColour: u.findMatchBorder },
-    WRITE_SEARCH_RESULT_ATTRIBUTES: { bg: u.findMatch, effect: 0, effectColour: u.findMatchBorder },
+    SEARCH_RESULT_ATTRIBUTES: { fg: u.foreground, bg: u.findMatch, effect: 0, effectColour: u.findMatchBorder },
+    TEXT_SEARCH_RESULT_ATTRIBUTES: { fg: u.foreground, bg: u.findMatch, effect: 0, effectColour: u.findMatchBorder },
+    WRITE_SEARCH_RESULT_ATTRIBUTES: { fg: u.foreground, bg: u.findMatch, effect: 0, effectColour: u.findMatchBorder },
     // the word under the caret and a matched brace are boxed with no fill, so they never hide a
     // character and stay apart from the filled search results and the selection
     // EFFECT_TYPE 5 is a bold dotted underline, the nearest the IDE gets to a dashed outline
@@ -1260,8 +1379,11 @@ const OBSIDIAN_RULES = `
    match colour instead, so a selection never passes for a search hit; the match the
    cursor is on is outlined as well */
 .cm-s-obsidian span.cm-highlight.obsidian-search-match-highlight,
+.cm-s-obsidian span.obsidian-search-match-highlight,
 .cm-s-obsidian .cm-searchMatch {
+  color: var(--text-normal);
   background-color: var(--text-highlight-bg);
+  mix-blend-mode: normal;
 }
 
 .cm-s-obsidian .cm-searchMatch.cm-searchMatch-selected {
@@ -1593,8 +1715,9 @@ function neovim(theme) {
     Pmenu: { fg: u.foreground, bg: u.surface },
     PmenuSel: { fg: u.foreground, bg: u.listSelection, bold: true },
     PmenuSbar: { bg: u.surfaceAlt },
-    PmenuThumb: { bg: u.indentGuide },
+    PmenuThumb: { bg: u.border },
     PmenuMatch: { fg: u.accent, bold: true },
+    PmenuMatchSel: { fg: u.accent, bold: true, underline: true },
     WildMenu: { fg: u.foreground, bg: u.listSelection },
     QuickFixLine: { bg: u.listSelection },
     SpellBad: { undercurl: true, sp: u.error },
@@ -1794,6 +1917,20 @@ function zedTheme(theme) {
   const u = theme.ui;
   const s = theme.syntax;
   const a = theme.terminal.ansi;
+  // Zed keeps the syntax ink over both fills. Preserve as much of the search tint as each token allows.
+  const floor = rulesFor(palette, theme).textContrast;
+  const searchTint = (start) => {
+    const page = parseHex(u.background);
+    const match = parseHex(u.findMatch);
+    for (let n = start; n > 0; n--) {
+      const fill = toHex(match.map((v, i) => page[i] + (v - page[i]) * n / 100));
+      if (Object.values(s).every((ink) => contrast(ink, fill) >= floor)) return { fill, n };
+    }
+    throw new Error("No readable Zed search tint for " + theme.name);
+  };
+  const hover = [u.accent, u.muted].every((ink) => contrast(ink, u.lineHighlight) >= floor) ? u.lineHighlight : u.surfaceAlt;
+  const active = searchTint(100);
+  const link = contrast(u.link, active.fill) >= floor ? u.link : u.accent;
   const syn = (token, colour = s[token]) => {
     const out = { color: colour, font_style: has(token, "italic") ? "italic" : null, font_weight: has(token, "bold") ? 700 : null };
     return out;
@@ -1809,13 +1946,13 @@ function zedTheme(theme) {
     "elevated_surface.background": u.surface,
     "surface.background": u.surface,
     "element.background": u.surfaceAlt,
-    "element.hover": u.lineHighlight,
+    "element.hover": hover,
     "element.active": u.listSelection,
     "element.selected": u.listSelection,
     "element.disabled": u.surface,
     "drop_target.background": u.listSelection,
     "ghost_element.background": `${u.surface}00`,
-    "ghost_element.hover": u.lineHighlight,
+    "ghost_element.hover": hover,
     "ghost_element.active": u.listSelection,
     "ghost_element.selected": u.listSelection,
     "ghost_element.disabled": `${u.surface}00`,
@@ -1836,12 +1973,43 @@ function zedTheme(theme) {
     "tab_bar.background": u.surface,
     "tab.inactive_background": u.surface,
     "tab.active_background": u.background,
-    "search.match_background": u.findMatch,
+    "search.match_background": searchTint(Math.round(active.n * 0.6)).fill,
+    "search.active_match_background": active.fill,
     "panel.background": u.surface,
     "panel.focused_border": u.borderActive,
     "pane.focused_border": u.borderActive,
-    "scrollbar.thumb.background": `${u.indentGuide}80`,
-    "scrollbar.thumb.hover_background": u.indentGuide,
+    "scrollbar.thumb.background": u.border,
+    "scrollbar.thumb.active_background": u.accent,
+    "minimap.thumb.background": u.border,
+    "minimap.thumb.active_background": u.accent,
+    "minimap.thumb.hover_background": u.accent,
+    "minimap.thumb.border": u.border,
+    "panel.indent_guide": u.border,
+    "panel.indent_guide_active": u.foreground,
+    "panel.indent_guide_hover": u.accent,
+    "panel.overlay_background": u.surface,
+    "panel.overlay_hover": u.listSelection,
+    "drop_target.border": u.accent,
+    "pane_group.border": u.border,
+    "element.selection_background": u.listSelection,
+    "editor.hover_line_number": u.lineNumberActive,
+    "editor.code_lens.foreground": u.muted,
+    "debugger.accent": u.accent,
+    "editor.debugger_active_line.background": u.listSelection,
+    "editor.diff_hunk.added.background": u.diffAddedBackground,
+    "editor.diff_hunk.added.hollow_background": u.diffAddedBackground,
+    "editor.diff_hunk.added.hollow_border": s.added,
+    "editor.diff_hunk.deleted.background": u.diffRemovedBackground,
+    "editor.diff_hunk.deleted.hollow_background": u.diffRemovedBackground,
+    "editor.diff_hunk.deleted.hollow_border": s.removed,
+    "version_control.renamed": s.changed,
+    "version_control.conflict": u.warning,
+    "version_control.ignored": u.muted,
+    "version_control.word_added": u.diffAddedBackground,
+    "version_control.word_deleted": u.diffRemovedBackground,
+    "vim.yank.background": u.listSelection,
+    "vim.helix_jump_label.foreground": u.foreground,
+    "scrollbar.thumb.hover_background": u.accent,
     "scrollbar.thumb.border": u.indentGuide,
     "scrollbar.track.background": `${u.background}00`,
     "scrollbar.track.border": `${u.background}00`,
@@ -1934,8 +2102,8 @@ function zedTheme(theme) {
       hint: { color: u.muted, font_style: "italic", font_weight: null },
       keyword: syn("keyword"),
       label: syn("control"),
-      link_text: { color: u.link, font_style: null, font_weight: null },
-      link_uri: { color: u.link, font_style: null, font_weight: null },
+      link_text: { color: link, font_style: null, font_weight: null },
+      link_uri: { color: link, font_style: null, font_weight: null },
       number: syn("number"),
       operator: syn("operator"),
       predictive: { color: u.muted, font_style: "italic", font_weight: null },
@@ -1965,6 +2133,10 @@ function zedTheme(theme) {
     const key = name.startsWith("bright") ? `bright_${name.slice(6).toLowerCase()}` : name;
     style[`terminal.ansi.${key}`] = a[i];
   });
+  for (const mode of ["normal", "insert", "replace", "visual", "visual_line", "visual_block", "helix_normal", "helix_select"]) {
+    style["vim." + mode + ".foreground"] = u.selectionForeground;
+    style["vim." + mode + ".background"] = u.selectionStrong;
+  }
   return { name: theme.name, appearance: theme.appearance, style };
 }
 
@@ -2033,6 +2205,11 @@ function sublimeScheme(theme) {
       background: v("background"),
       foreground: v("foreground"),
       caret: v("cursor"),
+      block_caret: v("cursor"),
+      block_caret_border: v("cursor"),
+      fold_marker: v("muted"),
+      scroll_highlight: v("find_match_border"),
+      scroll_selected_highlight: v("cursor"),
       line_highlight: v("line_highlight"),
       selection: v("selection_strong"),
       selection_foreground: v("selection_foreground"),
@@ -2119,7 +2296,7 @@ function helix(theme) {
     "ui.popup.info": ui("foreground", "surface"),
     "ui.menu": ui("foreground", "surface"),
     "ui.menu.selected": ui("foreground", "list_selection", bold),
-    "ui.menu.scroll": ui("indent_guide", "surface_alt"),
+    "ui.menu.scroll": ui("border", "surface_alt"),
     "ui.picker.header": ui("foreground", "surface_alt", bold),
     "ui.virtual.whitespace": ui("whitespace"),
     "ui.virtual.indent-guide": ui("indent_guide"),
@@ -2221,7 +2398,15 @@ function emacs(theme) {
     default: { foreground: u.foreground, background: u.background },
     cursor: { background: u.cursor },
     region: { foreground: u.selectionForeground, background: u.selectionStrong, extend: true },
-    "secondary-selection": { background: u.lineHighlight, extend: true },
+    // the secondary selection and the current candidate would otherwise look like the current line
+    "secondary-selection": { foreground: u.selectionForeground, background: u.selectionStrong, underline: true, extend: true },
+    "completions-highlight": { foreground: u.foreground, background: u.listSelection, weight: "bold", underline: true },
+    "tab-bar": { foreground: u.foreground, background: u.surfaceAlt },
+    "tab-bar-tab": { foreground: u.foreground, background: u.background, weight: "bold", underline: true },
+    "tab-bar-tab-inactive": { foreground: u.muted, background: u.surfaceAlt },
+    "tab-line": { foreground: u.foreground, background: u.surfaceAlt },
+    "tab-line-tab-current": { foreground: u.foreground, background: u.background, weight: "bold", underline: true },
+    "tab-line-tab-inactive": { foreground: u.muted, background: u.surfaceAlt },
     highlight: { background: u.lineHighlight },
     "hl-line": { background: u.lineHighlight, extend: true },
     fringe: { foreground: u.lineNumber, background: u.gutter },
@@ -2931,6 +3116,29 @@ function alacritty(theme) {
     `background = "${t.background}"`,
     `foreground = "${t.foreground}"`,
     "",
+    `dim_foreground = "${theme.ui.muted}"`,
+    "",
+    // search and hint labels otherwise inherit the same dark red default on every theme
+    "[colors.search]",
+    `matches = { foreground = "${theme.ui.foreground}", background = "${theme.ui.findMatch}" }`,
+    `focused_match = { foreground = "${theme.ui.accentForeground}", background = "${theme.ui.accent}" }`,
+    "",
+    "[colors.hints]",
+    `start = { foreground = "${theme.ui.accentForeground}", background = "${theme.ui.accent}" }`,
+    `end = { foreground = "${theme.ui.foreground}", background = "${theme.ui.findMatch}" }`,
+    "",
+    "[colors.footer_bar]",
+    `foreground = "${theme.ui.foreground}"`,
+    `background = "${theme.ui.surfaceAlt}"`,
+    "",
+    "[colors.line_indicator]",
+    `foreground = "${theme.ui.selectionForeground}"`,
+    `background = "${theme.ui.selectionStrong}"`,
+    "",
+    "[colors.vi_mode_cursor]",
+    `cursor = "${t.cursor}"`,
+    `text = "${t.cursorText}"`,
+    "",
     "[colors.cursor]",
     `cursor = "${t.cursor}"`,
     `text = "${t.cursorText}"`,
@@ -2965,6 +3173,12 @@ function kitty(theme) {
     `selection_background ${t.selection}`,
     `selection_foreground ${t.selectionText}`,
     `url_color ${theme.ui.link}`,
+    `mark1_foreground ${theme.ui.foreground}`,
+    `mark1_background ${theme.ui.findMatch}`,
+    `mark2_foreground ${theme.ui.foreground}`,
+    `mark2_background ${theme.ui.diffAddedBackground}`,
+    `mark3_foreground ${theme.ui.foreground}`,
+    `mark3_background ${theme.ui.diffRemovedBackground}`,
     `active_border_color ${theme.ui.accent}`,
     `inactive_border_color ${theme.ui.border}`,
     `active_tab_background ${theme.ui.background}`,
@@ -2989,6 +3203,11 @@ function ghostty(theme) {
     `cursor-text = ${t.cursorText}`,
     `selection-background = ${t.selection}`,
     `selection-foreground = ${t.selectionText}`,
+    `search-foreground = ${theme.ui.foreground}`,
+    `search-background = ${theme.ui.findMatch}`,
+    `search-selected-foreground = ${t.selectionText}`,
+    `search-selected-background = ${t.selection}`,
+    `split-divider-color = ${theme.ui.border}`,
     "",
   ].join("\n");
 }
@@ -3115,6 +3334,28 @@ function wezterm(theme) {
     `selection_fg = "${t.selectionText}"`,
     `ansi = ${list(t.ansi.slice(0, 8))}`,
     `brights = ${list(t.ansi.slice(8))}`,
+    `split = "${theme.ui.border}"`,
+    `scrollbar_thumb = "${theme.ui.border}"`,
+    `compose_cursor = "${t.cursor}"`,
+    // labels use colour specifications while tabs take plain RGB values
+    ...["copy_mode_active_highlight", "quick_select_label", "input_selector_label", "launcher_label"].flatMap((key) => [
+      `${key}_fg = { Color = "${theme.ui.accentForeground}" }`,
+      `${key}_bg = { Color = "${theme.ui.accent}" }`,
+    ]),
+    ...["copy_mode_inactive_highlight", "quick_select_match"].flatMap((key) => [
+      `${key}_fg = { Color = "${theme.ui.foreground}" }`,
+      `${key}_bg = { Color = "${theme.ui.findMatch}" }`,
+    ]),
+    "",
+    "[colors.tab_bar]",
+    `background = "${theme.ui.surface}"`,
+    `inactive_tab_edge = "${theme.ui.border}"`,
+    `inactive_tab_edge_hover = "${theme.ui.borderActive}"`,
+    `active_tab = { fg_color = "${theme.ui.foreground}", bg_color = "${t.background}", intensity = "Bold", underline = "Single" }`,
+    ...["inactive_tab", "new_tab"].flatMap((key) => [
+      `${key} = { fg_color = "${theme.ui.muted}", bg_color = "${theme.ui.surface}" }`,
+      `${key}_hover = { fg_color = "${theme.ui.foreground}", bg_color = "${theme.ui.listSelection}", underline = "Single" }`,
+    ]),
     "",
     "[metadata]",
     `name = "${theme.name}"`,
@@ -3134,11 +3375,12 @@ function btop(theme) {
   const slot = (i) => (theme.terminal.backgroundRole.includes(i) ? t.foreground : t.ansi[i]);
   const [red, green, yellow, blue, magenta, cyan] = [1, 2, 3, 4, 5, 6].map(slot);
   const [brightRed, brightGreen, brightBlue, brightMagenta, brightCyan] = [9, 10, 12, 13, 14].map(slot);
+  const shortcut = contrast(cyan, t.background) >= rulesFor(palette, theme).textContrast ? cyan : u.accent;
   const values = [
     ["main_bg", t.background], ["main_fg", t.foreground], ["title", t.foreground],
-    ["hi_fg", cyan], ["selected_bg", t.selection], ["selected_fg", t.selectionText],
+    ["hi_fg", shortcut], ["selected_bg", t.selection], ["selected_fg", t.selectionText],
     ["inactive_fg", u.muted], ["graph_text", t.foreground], ["meter_bg", u.lineHighlight],
-    ["proc_misc", cyan], ["cpu_box", green], ["mem_box", yellow], ["net_box", magenta], ["proc_box", blue],
+    ["proc_misc", shortcut], ["cpu_box", green], ["mem_box", yellow], ["net_box", magenta], ["proc_box", blue],
     ["div_line", u.muted],
     ["temp_start", green], ["temp_mid", yellow], ["temp_end", red],
     ["cpu_start", green], ["cpu_mid", yellow], ["cpu_end", red],
@@ -3173,7 +3415,9 @@ function zellijColours(theme) {
   const t = terminalColours(theme);
   const u = theme.ui;
   const slot = (i) => (theme.terminal.backgroundRole.includes(i) ? t.foreground : t.ansi[i]);
-  const onBackground = [slot(3), slot(4), slot(2), slot(5)];
+  // an ANSI colour that works for a graph can be too faint for a shortcut or exit code
+  const ink = (i, fallback) => contrast(slot(i), u.background) >= rulesFor(palette, theme).textContrast ? slot(i) : fallback;
+  const onBackground = [ink(3, u.warning), ink(4, u.accent), ink(2, theme.syntax.added), ink(5, theme.syntax.changed)];
   const plain = { base: t.foreground, background: u.background, emphasis: onBackground };
   const picked = { base: u.foreground, background: u.listSelection, emphasis: Array(4).fill(u.accent) };
   return {
@@ -3190,7 +3434,7 @@ function zellijColours(theme) {
     frame_unselected: { base: u.muted, background: u.background, emphasis: onBackground },
     frame_selected: { base: u.accent, background: u.background, emphasis: onBackground },
     frame_highlight: { base: u.warning, background: u.background, emphasis: onBackground },
-    exit_code_success: { base: slot(2), background: u.background, emphasis: onBackground },
+    exit_code_success: { base: onBackground[2], background: u.background, emphasis: onBackground },
     exit_code_error: { base: u.error, background: u.background, emphasis: onBackground },
     players: [5, 4, 3, 6, 2, 1, 13, 12, 11, 14].map(slot),
     ansi: t.ansi,
@@ -3296,6 +3540,14 @@ function chromeTheme(theme) {
         tab_text: rgb(c.text),
         tab_background_text: rgb(c.frameText),
         tab_background_text_inactive: rgb(c.frameText),
+        background_tab: rgb(c.frame),
+        background_tab_inactive: rgb(c.frame),
+        background_tab_incognito: rgb(c.frame),
+        background_tab_incognito_inactive: rgb(c.frame),
+        tab_background_text_incognito: rgb(c.frameText),
+        tab_background_text_incognito_inactive: rgb(c.frameText),
+        toolbar_text: rgb(c.text),
+        ntp_header: rgb(c.text),
         bookmark_text: rgb(c.text),
         toolbar_button_icon: rgb(c.text),
         omnibox_background: rgb(c.field),
@@ -3355,7 +3607,10 @@ function firefoxTheme(theme) {
         sidebar_highlight_text: c.highlightText,
         ntp_background: c.toolbar,
         ntp_text: c.text,
-        focus_outline: c.accent,
+        ntp_card_background: c.field,
+        button_background_hover: theme.ui.lineHighlight,
+        button_background_active: theme.ui.listSelection,
+        tab_background_separator: c.frameText,
       },
       properties: { color_scheme: theme.appearance },
     },

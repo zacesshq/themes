@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Zacess Dark",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Near white on near black.",
   "homepage_url": "https://github.com/zacesshq/themes",
   "icons": {
@@ -35,6 +35,46 @@
         245
       ],
       "tab_background_text_inactive": [
+        245,
+        245,
+        245
+      ],
+      "background_tab": [
+        35,
+        35,
+        35
+      ],
+      "background_tab_inactive": [
+        35,
+        35,
+        35
+      ],
+      "background_tab_incognito": [
+        35,
+        35,
+        35
+      ],
+      "background_tab_incognito_inactive": [
+        35,
+        35,
+        35
+      ],
+      "tab_background_text_incognito": [
+        245,
+        245,
+        245
+      ],
+      "tab_background_text_incognito_inactive": [
+        245,
+        245,
+        245
+      ],
+      "toolbar_text": [
+        245,
+        245,
+        245
+      ],
+      "ntp_header": [
         245,
         245,
         245

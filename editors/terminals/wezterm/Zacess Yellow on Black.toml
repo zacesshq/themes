@@ -11,6 +11,31 @@ selection_bg = "#09bcc4"
 selection_fg = "#000000"
 ansi = ["#a3a3a3", "#ffa79b", "#01dc3f", "#edb618", "#90c1ff", "#fd9cf8", "#1fd3d3", "#d9d9d9"]
 brights = ["#c8c8c8", "#ffd5ce", "#3cff5d", "#ffda8a", "#c9e0ff", "#ffd0fa", "#00f7f5", "#ffffff"]
+split = "#7a7a7a"
+scrollbar_thumb = "#7a7a7a"
+compose_cursor = "#ffeb3b"
+copy_mode_active_highlight_fg = { Color = "#000000" }
+copy_mode_active_highlight_bg = { Color = "#ffeb3b" }
+quick_select_label_fg = { Color = "#000000" }
+quick_select_label_bg = { Color = "#ffeb3b" }
+input_selector_label_fg = { Color = "#000000" }
+input_selector_label_bg = { Color = "#ffeb3b" }
+launcher_label_fg = { Color = "#000000" }
+launcher_label_bg = { Color = "#ffeb3b" }
+copy_mode_inactive_highlight_fg = { Color = "#ffeb3b" }
+copy_mode_inactive_highlight_bg = { Color = "#4b3a00" }
+quick_select_match_fg = { Color = "#ffeb3b" }
+quick_select_match_bg = { Color = "#4b3a00" }
+
+[colors.tab_bar]
+background = "#000000"
+inactive_tab_edge = "#7a7a7a"
+inactive_tab_edge_hover = "#ffeb3b"
+active_tab = { fg_color = "#ffeb3b", bg_color = "#000000", intensity = "Bold", underline = "Single" }
+inactive_tab = { fg_color = "#e6e6e6", bg_color = "#000000" }
+inactive_tab_hover = { fg_color = "#ffeb3b", bg_color = "#0a2257", underline = "Single" }
+new_tab = { fg_color = "#e6e6e6", bg_color = "#000000" }
+new_tab_hover = { fg_color = "#ffeb3b", bg_color = "#0a2257", underline = "Single" }
 
 [metadata]
 name = "Zacess Yellow on Black"

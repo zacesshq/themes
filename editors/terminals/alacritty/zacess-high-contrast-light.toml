@@ -5,6 +5,28 @@
 background = "#ffffff"
 foreground = "#000000"
 
+dim_foreground = "#2e2e2e"
+
+[colors.search]
+matches = { foreground = "#000000", background = "#ffd400" }
+focused_match = { foreground = "#ffffff", background = "#003d99" }
+
+[colors.hints]
+start = { foreground = "#ffffff", background = "#003d99" }
+end = { foreground = "#000000", background = "#ffd400" }
+
+[colors.footer_bar]
+foreground = "#000000"
+background = "#efefef"
+
+[colors.line_indicator]
+foreground = "#ffffff"
+background = "#015f5e"
+
+[colors.vi_mode_cursor]
+cursor = "#000000"
+text = "#ffffff"
+
 [colors.cursor]
 cursor = "#000000"
 text = "#ffffff"

@@ -31,7 +31,7 @@ To install offline, download `zacess-themes-<version>.vsix` from the
 
 A button on the right of the status bar names the current Zacess theme.
 
-![The status bar button in VS Code, shown step by step: a click on the name switches Zacess Dark to Zacess Light and back, then the right arrow steps to Zacess Yellow on Black, Zacess Cream and Zacess High Contrast Dark](https://raw.githubusercontent.com/zacesshq/themes/main/assets/demo/status-bar-button.gif)
+![The status bar button in VS Code, shown step by step: a click on the name switches Zacess Dark to Zacess Light, the right arrow steps to Zacess Cream, a click switches it to Zacess Yellow on Black, the arrow steps to Zacess High Contrast Dark and a last click switches it to Zacess High Contrast Light](https://raw.githubusercontent.com/zacesshq/themes/main/assets/demo/status-bar-button.gif)
 
 The animation plays twice and stops. The same view as a still picture:
 
@@ -39,12 +39,11 @@ The animation plays twice and stops. The same view as a still picture:
 
 | Part | What a click does |
 | --- | --- |
-| The name | Switches between the light and the dark theme of the same pair, such as Zacess Warm Dark and Zacess Warm Light |
+| The name | Switches between the light and the dark theme of the same pair, such as Zacess Warm Dark and Zacess Warm Light. Zacess Cream and Zacess Yellow on Black are a pair too |
 | The left and right arrows | Step to the previous or the next pair and keep the side you are on. The tooltip names the theme each one leads to |
 
-Zacess Yellow on Black and Zacess Cream have no partner, so a click on the name opens the list of
-all ten themes. With a theme from another extension the button reads **Zacess** and opens the same
-list.
+With a theme from another extension the button reads **Zacess** and a click opens the list of
+themes.
 
 The same actions are in the Command Palette (`Cmd+Shift+P` on macOS, `Ctrl+Shift+P` elsewhere) under
 **Zacess Themes**: **Choose a Theme**, **Switch Between Light and Dark**, **Next Theme** and
@@ -53,10 +52,13 @@ each theme as you move through it and puts the old one back when you press `Esca
 
 ![The list of ten Zacess themes in VS Code, shown step by step: moving down from Zacess Light previews Zacess Dark, Zacess Yellow on Black, Zacess Cream and Zacess High Contrast Dark, which is then chosen](https://raw.githubusercontent.com/zacesshq/themes/main/assets/demo/theme-list.gif)
 
-Two cases are worth knowing:
+Three cases are worth knowing:
 
-- When **Window: Auto Detect Color Scheme** is on, your system picks light or dark. A choice is then
-  saved as your preferred light or dark theme and the arrows stay on the side your system shows.
+- When **Window: Auto Detect Color Scheme** is on, your system picks light or dark. A click on the
+  name then opens a list of the themes that can show now and the arrows stay on that side. The last
+  row of the list stops following the system and shows all ten themes.
+- When your system's high contrast mode is on, VS Code uses a separate pair of theme settings. The
+  button saves your choice there and works the same way.
 - When a workspace sets its own theme, a choice is saved for your other windows and a message says
   so.
 

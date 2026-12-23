@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Zacess Deep Contrast Dark",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "White on black with deep, fully saturated colours, yellow focus outlines and cyan frames, for low vision.",
   "homepage_url": "https://github.com/zacesshq/themes",
   "icons": {
@@ -38,6 +38,46 @@
         0,
         0,
         0
+      ],
+      "background_tab": [
+        0,
+        255,
+        255
+      ],
+      "background_tab_inactive": [
+        0,
+        255,
+        255
+      ],
+      "background_tab_incognito": [
+        0,
+        255,
+        255
+      ],
+      "background_tab_incognito_inactive": [
+        0,
+        255,
+        255
+      ],
+      "tab_background_text_incognito": [
+        0,
+        0,
+        0
+      ],
+      "tab_background_text_incognito_inactive": [
+        0,
+        0,
+        0
+      ],
+      "toolbar_text": [
+        255,
+        255,
+        255
+      ],
+      "ntp_header": [
+        255,
+        255,
+        255
       ],
       "bookmark_text": [
         255,

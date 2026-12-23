@@ -43,11 +43,12 @@ btop system monitor, the Zellij terminal workspace and the Chrome and Firefox br
 | Zacess Warm Dark | Light on dark | A gentler dark theme: cream and earthy colours on warm brown, 4.5:1 floor | `#e5d5b6` on `#211b17` |
 | Zacess Warm Light | Dark on light | A gentler light theme: dark brown and earthy colours on warm paper, 4.5:1 floor | `#342410` on `#f4ead5` |
 
-![VS Code with the Zacess status bar button: selecting the theme name switches Zacess Dark to Zacess Light and the arrows step on to the other pairs](assets/demo/status-bar-button.gif)
+![VS Code with the Zacess status bar button: selecting the theme name switches Zacess Dark to Zacess Light, the arrow beside it steps to Zacess Cream and another click switches that to Zacess Yellow on Black](assets/demo/status-bar-button.gif)
 
 In VS Code the status bar shows the theme in use. Select it to switch between light and dark. The
-arrows step to the next pair. [See all ten themes](previews/README.md) or try them on 20 languages in
-the [Studio](https://zacess.com/themes/).
+arrows step to the next pair. It works while VS Code follows the system too.
+[See all ten themes](previews/README.md) or try them on 20 languages in the
+[Studio](https://zacess.com/themes/).
 
 ## Colour is never the only signal
 

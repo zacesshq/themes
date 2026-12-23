@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Zacess Yellow on Black",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Yellow on black for low vision.",
   "homepage_url": "https://github.com/zacesshq/themes",
   "icons": {
@@ -35,6 +35,46 @@
         59
       ],
       "tab_background_text_inactive": [
+        255,
+        235,
+        59
+      ],
+      "background_tab": [
+        10,
+        34,
+        87
+      ],
+      "background_tab_inactive": [
+        10,
+        34,
+        87
+      ],
+      "background_tab_incognito": [
+        10,
+        34,
+        87
+      ],
+      "background_tab_incognito_inactive": [
+        10,
+        34,
+        87
+      ],
+      "tab_background_text_incognito": [
+        255,
+        235,
+        59
+      ],
+      "tab_background_text_incognito_inactive": [
+        255,
+        235,
+        59
+      ],
+      "toolbar_text": [
+        255,
+        235,
+        59
+      ],
+      "ntp_header": [
         255,
         235,
         59

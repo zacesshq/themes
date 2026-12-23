@@ -15,6 +15,17 @@ $app = if ($env:ZACESS_THEMES_APP) { $env:ZACESS_THEMES_APP } else { 'windows-te
 # ids in the palette's order; npm run check proves this list matches palette/zacess.json
 $ids = @('light', 'dark', 'yellow-on-black', 'cream', 'high-contrast-dark', 'high-contrast-light', 'deep-contrast-dark', 'deep-contrast-light', 'warm-dark', 'warm-light')
 
+# writing into the live scheme would leave it truncated after a dropped connection
+function Save-ZacessTheme($source, $destination) {
+    $part = Join-Path (Split-Path $destination) ([System.IO.Path]::GetRandomFileName())
+    try {
+        Invoke-WebRequest -UseBasicParsing -Uri $source -OutFile $part
+        Move-Item -LiteralPath $part -Destination $destination -Force
+    } finally {
+        if (Test-Path -LiteralPath $part) { Remove-Item -LiteralPath $part }
+    }
+}
+
 if ($app -eq 'btop') {
     $command = Get-Command btop4win, btop -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
     if (-not $command) {
@@ -30,7 +41,7 @@ if ($app -eq 'btop') {
         $themes = Join-Path $dir 'themes'
         New-Item -ItemType Directory -Force -Path $themes | Out-Null
         foreach ($id in $ids) {
-            Invoke-WebRequest -UseBasicParsing -Uri "$base/btop/zacess-$id.theme" -OutFile (Join-Path $themes "zacess-$id.theme")
+            Save-ZacessTheme "$base/btop/zacess-$id.theme" (Join-Path $themes "zacess-$id.theme")
         }
         Write-Output "Copied the ten Zacess themes to $themes"
     }
@@ -38,7 +49,7 @@ if ($app -eq 'btop') {
 } elseif ($app -eq 'windows-terminal') {
     $folder = Join-Path $env:LOCALAPPDATA 'Microsoft\Windows Terminal\Fragments\Zacess'
     New-Item -ItemType Directory -Force -Path $folder | Out-Null
-    Invoke-WebRequest -UseBasicParsing -Uri "$base/windows-terminal/zacess.json" -OutFile (Join-Path $folder 'zacess.json')
+    Save-ZacessTheme "$base/windows-terminal/zacess.json" (Join-Path $folder 'zacess.json')
     Write-Output "Copied the ten Zacess colour schemes to $folder"
     Write-Output 'To turn one on, restart Windows Terminal, open Settings, choose a profile, then Appearance, Color scheme.'
 } else {

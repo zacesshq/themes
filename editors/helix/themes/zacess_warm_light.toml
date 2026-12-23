@@ -31,7 +31,7 @@
 "ui.popup.info" = { fg = "foreground", bg = "surface" }
 "ui.menu" = { fg = "foreground", bg = "surface" }
 "ui.menu.selected" = { fg = "foreground", bg = "list_selection", modifiers = ["bold"] }
-"ui.menu.scroll" = { fg = "indent_guide", bg = "surface_alt" }
+"ui.menu.scroll" = { fg = "border", bg = "surface_alt" }
 "ui.picker.header" = { fg = "foreground", bg = "surface_alt", modifiers = ["bold"] }
 "ui.virtual.whitespace" = { fg = "whitespace" }
 "ui.virtual.indent-guide" = { fg = "indent_guide" }

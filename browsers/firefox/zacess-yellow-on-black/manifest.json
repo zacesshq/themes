@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Zacess Yellow on Black",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Yellow on black for low vision.",
   "homepage_url": "https://github.com/zacesshq/themes",
   "browser_specific_settings": {
@@ -51,7 +51,10 @@
       "sidebar_highlight_text": "#000000",
       "ntp_background": "#000000",
       "ntp_text": "#ffeb3b",
-      "focus_outline": "#ffeb3b"
+      "ntp_card_background": "#0a2257",
+      "button_background_hover": "#262626",
+      "button_background_active": "#0a2257",
+      "tab_background_separator": "#ffeb3b"
     },
     "properties": {
       "color_scheme": "dark"

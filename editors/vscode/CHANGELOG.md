@@ -4,7 +4,17 @@ All notable changes to the Zacess Themes extension are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.6.0] - 2026-12-23
+
+### Fixed
+
+- The status bar button works while VS Code follows the system. Choosing a theme for the other side used to save it and show nothing. A click now lists only the themes that can show. The last row stops following the system and shows all ten (#107).
+- The button works in the system's high contrast mode. VS Code reads two other settings there. A choice was saved where VS Code did not look and nothing changed.
+- The button does the same thing on every theme. Zacess Cream and Zacess Yellow on Black are now a pair, where a click on either used to open the list (#107).
+- A message says when VS Code refuses to save the theme, such as when the settings file has an error. It used to fail without a word.
+- About 100 colours the themes left to VS Code are now set. Many of its own choices were too faint on our backgrounds, down to 1:1. They include suggested text, inline debug values, the tabs of a split editor without the focus, the light bulb, badges, input messages, Source Control labels, chart colours, Markdown alerts and the levels in log files.
+- Unused code is no longer faded to about half strength. It keeps its full colour and a dashed line marks it. Suggested text is outlined for the same reason.
+- Branch labels in the Source Control graph are readable. Their text used the normal text colour on a coloured fill, which was yellow on yellow in Zacess Yellow on Black.
 
 ## [1.5.0] - 2026-12-23
 
@@ -208,6 +218,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - Editor, workbench, terminal and semantic token colours, with every text and syntax colour at 7:1 contrast or more.
 - Bold keywords, italic comments and parameters and underlined invalid code, so colour is never the only signal.
 
+[1.6.0]: https://github.com/zacesshq/themes/releases/tag/v1.6.0
 [1.5.0]: https://github.com/zacesshq/themes/releases/tag/v1.5.0
 [1.4.0]: https://github.com/zacesshq/themes/releases/tag/v1.4.0
 [1.3.0]: https://github.com/zacesshq/themes/releases/tag/v1.3.0

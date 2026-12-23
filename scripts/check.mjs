@@ -6,7 +6,7 @@ import { join, relative } from "node:path";
 import { ANSI_NAMES, OBSIDIAN_NON_TEXT_PAIRS, OBSIDIAN_SELECTION_TEXT_PAIRS, OBSIDIAN_SIGNAL_PAIRS, OBSIDIAN_SIGNAL_TEXT_PAIRS, OBSIDIAN_TEXT_PAIRS, OBSIDIAN_THEMES, ROOT, VSCODE_FALLBACK_KEYS, VSCODE_FILL_TEXT_PAIRS, VSCODE_HC_TEXT_PAIRS, VSCODE_NON_TEXT_PAIRS, VSCODE_TEXT_PAIRS, XCODE_KEYS, XCODE_SYNTAX_KEYS, loadPalette, loadSchema, rulesFor, styleOf, terminalText } from "./lib/palette.mjs";
 import { validate } from "./lib/schema.mjs";
 import { measureAll, widgetSelection, windowsSelectionText } from "./lib/measure.mjs";
-import { contrast, ratio } from "./lib/colour.mjs";
+import { contrast, ratio, toHex } from "./lib/colour.mjs";
 import { parseToml } from "./lib/toml.mjs";
 import { checkXml } from "./lib/xml.mjs";
 
@@ -91,7 +91,7 @@ for (const theme of palette.themes) {
 for (const theme of palette.themes) {
   const file = `editors/vscode/themes/zacess-${theme.id}-color-theme.json`;
   if (!existsSync(join(ROOT, file))) continue;
-  const { colors } = JSON.parse(readFileSync(join(ROOT, file), "utf8"));
+  const { colors, tokenColors } = JSON.parse(readFileSync(join(ROOT, file), "utf8"));
   const highContrast = theme.vscodeUiTheme.startsWith("hc");
   const textFloor = rulesFor(palette, theme).textContrast;
   for (const key of VSCODE_FALLBACK_KEYS) {
@@ -110,6 +110,17 @@ for (const theme of palette.themes) {
   if (highContrast && !/^#[0-9a-f]{6}00$/i.test(colors["editor.findMatchBackground"] ?? "")) {
     fail("vscode", `${theme.id} editor.findMatchBackground`, `${colors["editor.findMatchBackground"]} must be fully transparent on a high contrast base: the selection text colour is drawn over it`);
   }
+  // unused code is marked by a dashed line. Any see-through value fades every token under its floor
+  if (!/^#[0-9a-f]{6}(ff)?$/i.test(colors["editorUnnecessaryCode.opacity"] ?? "")) {
+    fail("vscode", `${theme.id} editorUnnecessaryCode.opacity`, `${colors["editorUnnecessaryCode.opacity"]} must be fully opaque`);
+  }
+  // a fill behind whole lines must be one the syntax colours are measured on
+  const measured = [theme.ui.background, theme.ui.findMatch, theme.ui.selection, theme.ui.lineHighlight, theme.ui.diffAddedBackground, theme.ui.diffRemovedBackground];
+  for (const key of ["editor.stackFrameHighlightBackground", "editor.focusedStackFrameHighlightBackground", "editor.linkedEditingBackground", "mergeEditor.conflictingLines.background", "mergeEditor.changeBase.background", "mergeEditor.changeBase.word.background"]) {
+    if (!measured.includes(colors[key])) fail("vscode", `${theme.id} ${key}`, `${colors[key]} is not a fill the syntax colours are measured on`);
+  }
+  // VS Code adds its own log colours after ours unless this scope is a string and not a list
+  if (!tokenColors.some((rule) => rule.scope === "token.info-token")) fail("vscode", `${theme.id} token.info-token`, "must be a rule whose scope is a string");
   for (const [fg, bg, floor] of pairs) {
     const a = colors[fg];
     const b = colors[bg];
@@ -329,13 +340,66 @@ function shippedSignals(theme) {
   const same = []; // [target, what, shipped, expected]
   const none = []; // [target, what, shipped] where shipped must be no fill at all
   const term = { cursor: theme.terminal.cursor ?? u.cursor };
+  const pair = (target, label, fg, bg, floor = rulesFor(palette, theme).textContrast) => {
+    if (!fg || !bg || contrast(fg, bg) < floor) {
+      const value = fg && bg ? ratio(fg, bg) + ":1" : "missing colour";
+      fail("contrast", theme.name + " " + target + " " + label, [fg, "on", bg, value, "needs", floor].join(" "));
+    }
+  };
+  const chrome = JSON.parse(read("browsers/chrome/zacess-" + id + "/manifest.json")).theme.colors;
+  const rgb = (key) => chrome[key] && toHex(chrome[key]);
+  for (const suffix of ["", "_inactive", "_incognito", "_incognito_inactive"]) {
+    pair("Chrome", "background tab" + suffix, rgb("tab_background_text" + suffix), rgb("background_tab" + suffix));
+  }
+  for (const key of ["tab_text", "toolbar_text", "bookmark_text"]) pair("Chrome", key, rgb(key), rgb("toolbar"));
+  for (const key of ["ntp_header", "ntp_text", "ntp_link"]) pair("Chrome", key, rgb(key), rgb("ntp_background"));
+  pair("Chrome", "address bar", rgb("omnibox_text"), rgb("omnibox_background"));
+  const firefox = JSON.parse(read("browsers/firefox/zacess-" + id + "/manifest.json")).theme;
+  const ff = firefox.colors;
+  if (firefox.properties.color_scheme !== theme.appearance || "focus_outline" in ff) fail("Firefox", id, "wrong appearance or unsupported focus key");
+  for (const [ink, fill] of [
+    ["toolbar_text", "toolbar"], ["toolbar_field_text", "toolbar_field"], ["toolbar_field_text_focus", "toolbar_field_focus"],
+    ["tab_background_text", "frame"], ["tab_background_text", "frame_inactive"], ["tab_text", "tab_selected"],
+    ["ntp_text", "ntp_background"], ["ntp_text", "ntp_card_background"], ["popup_text", "popup"], ["sidebar_text", "sidebar"],
+    ["popup_highlight_text", "popup_highlight"], ["sidebar_highlight_text", "sidebar_highlight"],
+    ["toolbar_field_highlight_text", "toolbar_field_highlight"],
+  ]) pair("Firefox", ink + " on " + fill, ff[ink], ff[fill]);
+  for (const fill of ["button_background_hover", "button_background_active"]) {
+    for (const icon of ["icons", "icons_attention"]) pair("Firefox", icon + " on " + fill, ff[icon], ff[fill], 3);
+  }
+  pair("Firefox", "field focus", ff.toolbar_field_border_focus, ff.toolbar_field_focus, 3);
+  pair("Firefox", "tab focus", ff.tab_line, ff.tab_selected, 3);
+  pair("Firefox", "tab separator", ff.tab_background_separator, ff.frame, 3);
+  const btop = Object.fromEntries([...read("editors/terminals/btop/zacess-" + id + ".theme").matchAll(/^theme\[(\w+)\]="(#\w+)"$/gm)].map(([, key, colour]) => [key, colour]));
+  for (const key of ["main_fg", "title", "hi_fg", "inactive_fg", "proc_misc", "graph_text"]) pair("btop", key, btop[key], btop.main_bg);
+  for (const key of ["proc_pause_bg", "proc_follow_bg"]) pair("btop", key, btop.main_fg, btop[key]);
+  pair("btop", "banner", btop.proc_banner_fg, btop.proc_banner_bg);
+  pair("btop", "followed", btop.followed_fg, btop.followed_bg);
   const outline = u.matchOutline ?? u.accent;
   const kitty = read(`editors/terminals/kitty/zacess-${id}.conf`);
+  const kittyColours = Object.fromEntries([...kitty.matchAll(/^(\w+) (#\w+)$/gm)].map(([, key, colour]) => [key, colour]));
+  for (const key of ["mark1", "mark2", "mark3", "active_tab", "inactive_tab"]) {
+    pair("kitty", key, kittyColours[key + "_foreground"], kittyColours[key + "_background"]);
+  }
+  for (const key of ["active_border_color", "inactive_border_color"]) pair("kitty", key, kittyColours[key], kittyColours.background, 3);
   same.push(["kitty", "cursor", hexOf(kitty, /^cursor (#\w+)$/m, "kitty"), term.cursor], ["kitty", "cursor text", hexOf(kitty, /^cursor_text_color (#\w+)$/m, "kitty"), u.background]);
   const ghostty = read(`editors/terminals/ghostty/zacess-${id}`);
   same.push(["Ghostty", "cursor", hexOf(ghostty, /^cursor-color = (#\w+)$/m, "Ghostty"), term.cursor], ["Ghostty", "cursor text", hexOf(ghostty, /^cursor-text = (#\w+)$/m, "Ghostty"), u.background]);
+  const ghostColour = (key) => hexOf(ghostty, new RegExp("^" + key + " = (#\\w+)$", "m"), "Ghostty " + key);
+  for (const key of ["search", "search-selected"]) {
+    pair("Ghostty", key, ghostColour(key + "-foreground"), ghostColour(key + "-background"));
+  }
+  pair("Ghostty", "divider", ghostColour("split-divider-color"), ghostColour("background"), 3);
+  pair("Ghostty", "search focus", ghostColour("search-selected-background"), ghostColour("search-background"), 3);
   const alacritty = parseToml(read(`editors/terminals/alacritty/zacess-${id}.toml`)).colors;
   same.push(["Alacritty", "cursor", alacritty.cursor.cursor, term.cursor], ["Alacritty", "cursor text", alacritty.cursor.text, u.background]);
+  for (const [label, data] of Object.entries({
+    match: alacritty.search?.matches, current: alacritty.search?.focused_match,
+    start: alacritty.hints?.start, end: alacritty.hints?.end, footer: alacritty.footer_bar, position: alacritty.line_indicator,
+  })) pair("Alacritty", label, data?.foreground, data?.background);
+  pair("Alacritty", "dim", alacritty.primary.dim_foreground, alacritty.primary.background);
+  pair("Alacritty", "vi cursor", alacritty.vi_mode_cursor?.text, alacritty.vi_mode_cursor?.cursor);
+  if (alacritty.search?.matches?.background === alacritty.search?.focused_match?.background) fail("search", id, "Alacritty matches look identical");
   ANSI_NAMES.slice(0, 8).forEach((name, i) => same.push(["Alacritty", `dim ${name}`, alacritty.dim[name], theme.terminal.ansi[i]]));
   const iterm = read(`editors/terminals/iterm2/${theme.name}.itermcolors`);
   const itermColour = (key) => {
@@ -349,6 +413,15 @@ function shippedSignals(theme) {
   const termText = theme.terminal.foreground ?? u.foreground;
   const wez = parseToml(read(`editors/terminals/wezterm/${theme.name}.toml`)).colors;
   same.push(["WezTerm", "cursor", wez.cursor_bg, term.cursor], ["WezTerm", "cursor border", wez.cursor_border, term.cursor], ["WezTerm", "cursor text", wez.cursor_fg, u.background], ["WezTerm", "text", wez.foreground, termText]);
+  for (const key of ["copy_mode_active_highlight", "copy_mode_inactive_highlight", "quick_select_label", "quick_select_match", "input_selector_label", "launcher_label"]) {
+    pair("WezTerm", key, wez[key + "_fg"]?.Color, wez[key + "_bg"]?.Color);
+  }
+  for (const key of ["active_tab", "inactive_tab", "inactive_tab_hover", "new_tab", "new_tab_hover"]) {
+    const tab = wez.tab_bar?.[key];
+    pair("WezTerm", key, tab?.fg_color, tab?.bg_color);
+  }
+  pair("WezTerm", "split", wez.split, wez.background, 3);
+  if (wez.tab_bar?.active_tab?.intensity !== "Bold") fail("tabs", id, "WezTerm needs a bold active tab");
   const app = terminalAppColours(read(`editors/terminals/terminal-app/${theme.name}.terminal`));
   same.push(["Terminal.app", "cursor", app.CursorColor, term.cursor], ["Terminal.app", "text", app.TextColor, termText], ["Terminal.app", "bold text", app.TextBoldColor, termText]);
   const warpTheme = read(`editors/terminals/warp/zacess-${id}.yaml`);
@@ -372,12 +445,13 @@ function shippedSignals(theme) {
     const body = new RegExp(`<option name="${name}">\\s*<value>([\\s\\S]*?)</value>`).exec(scheme)?.[1];
     if (body === undefined) throw new Error(`JetBrains ${name}: no attribute`);
     const get = (k) => { const m = new RegExp(`<option name="${k}" value="(\\w+)" />`).exec(body); return m ? (k === "EFFECT_TYPE" || k === "FONT_TYPE" ? m[1] : `#${m[1]}`) : undefined; };
-    return { bg: get("BACKGROUND"), effect: get("EFFECT_COLOR"), type: get("EFFECT_TYPE") };
+    return { fg: get("FOREGROUND"), bg: get("BACKGROUND"), effect: get("EFFECT_COLOR"), type: get("EFFECT_TYPE") };
   };
   same.push(["JetBrains", "cursor", colour("CARET_COLOR"), u.cursor], ["JetBrains", "current line", colour("CARET_ROW_COLOR"), u.lineHighlight]);
   for (const key of ["ADDED_LINES_COLOR", "MODIFIED_LINES_COLOR", "DELETED_LINES_COLOR"]) same.push(["JetBrains", `${key} mark`, colour(key), s[{ ADDED_LINES_COLOR: "added", MODIFIED_LINES_COLOR: "changed", DELETED_LINES_COLOR: "removed" }[key]]]);
-  for (const name of ["SEARCH_RESULT_ATTRIBUTES", "TEXT_SEARCH_RESULT_ATTRIBUTES"]) {
+  for (const name of ["SEARCH_RESULT_ATTRIBUTES", "TEXT_SEARCH_RESULT_ATTRIBUTES", "WRITE_SEARCH_RESULT_ATTRIBUTES"]) {
     const a = attribute(name);
+    pair("JetBrains", name, a.fg, a.bg);
     same.push(["JetBrains", `${name} fill`, a.bg, u.findMatch], ["JetBrains", `${name} box`, a.effect, u.findMatchBorder], ["JetBrains", `${name} effect type`, a.type, "0"]);
   }
   const wordEffect = theme.wordOutline === "dashed" ? "5" : "0";
@@ -392,6 +466,13 @@ function shippedSignals(theme) {
     const line = hexOf(lua, new RegExp(`^(hl\\(0, "${name}", .*)$`, "m"), `Neovim ${name}`);
     return { fg: /fg = "(#\w+)"/.exec(line)?.[1], bg: /bg = "(#\w+)"/.exec(line)?.[1], sp: /sp = "(#\w+)"/.exec(line)?.[1], underline: /under(line|dashed) = true/.test(line), dashed: /underdashed = true/.test(line) };
   };
+  pair("Neovim", "completion scrollbar", group("PmenuThumb").bg, group("PmenuSbar").bg, 3);
+  pair("Neovim", "completion match", group("PmenuMatch").fg, group("Pmenu").bg);
+  pair("Neovim", "selected completion match", group("PmenuMatchSel").fg, group("PmenuSel").bg);
+  pair("Neovim", "float border", group("FloatBorder").fg, group("NormalFloat").bg, 3);
+  for (const key of ["CurSearch", "IncSearch", "NormalFloat", "StatusLine", "StatusLineNC", "TabLine", "TabLineSel", "Pmenu", "PmenuSel"]) {
+    pair("Neovim", key, group(key).fg, group(key).bg);
+  }
   same.push(["Neovim", "Cursor", group("Cursor").bg, u.cursor], ["Neovim", "Cursor text", group("Cursor").fg, u.background], ["Neovim", "TermCursor", group("TermCursor").bg, u.cursor]);
   same.push(["Neovim", "CursorLine", group("CursorLine").bg, u.lineHighlight], ["Neovim", "CurSearch", group("CurSearch").bg, u.findMatch], ["Neovim", "IncSearch", group("IncSearch").bg, u.findMatch]);
   same.push(["Neovim", "Search underline", group("Search").sp, u.findMatchBorder], ["Neovim", "MatchParen underline", group("MatchParen").sp, outline], ["Neovim", "LspReferenceWrite underline", group("LspReferenceWrite").sp, outline]);
@@ -400,16 +481,47 @@ function shippedSignals(theme) {
   same.push(["Neovim", "DiffAdd", group("DiffAdd").bg, u.diffAddedBackground], ["Neovim", "DiffDelete", group("DiffDelete").bg, u.diffRemovedBackground]);
   for (const [name, token] of [["GitSignsAdd", "added"], ["GitSignsChange", "changed"], ["GitSignsDelete", "removed"]]) same.push(["Neovim", `${name} mark`, group(name).fg, s[token]]);
   const zed = JSON.parse(read("editors/zed/themes/zacess.json")).themes.find((x) => x.name === theme.name).style;
-  same.push(["Zed", "cursor", zed.players[0].cursor, u.cursor], ["Zed", "current line", zed["editor.active_line.background"], u.lineHighlight], ["Zed", "find match", zed["search.match_background"], u.findMatch]);
+  same.push(["Zed", "cursor", zed.players[0].cursor, u.cursor], ["Zed", "current line", zed["editor.active_line.background"], u.lineHighlight]);
+  for (const key of ["text", "text.disabled", "text.muted", "text.placeholder", "text.accent"]) {
+    for (const bg of ["surface.background", "element.disabled", "tab.active_background", "tab.inactive_background", "status_bar.background", "element.selected", "element.hover", "element.selection_background"]) {
+      pair("Zed", key + " on " + bg, zed[key], zed[bg]);
+    }
+  }
+  for (const key of ["pane_group.border", "drop_target.border", "panel.indent_guide", "panel.indent_guide_active", "panel.indent_guide_hover", "scrollbar.thumb.background", "scrollbar.thumb.active_background", "minimap.thumb.background", "minimap.thumb.active_background"]) {
+    pair("Zed", key, zed[key], zed["surface.background"], 3);
+  }
+  for (const key of ["editor.hover_line_number", "editor.code_lens.foreground", "version_control.renamed", "version_control.conflict", "version_control.ignored"]) pair("Zed", key, zed[key], zed["editor.background"]);
+  for (const action of ["added", "deleted"]) {
+    const prefix = "editor.diff_hunk." + action + ".";
+    pair("Zed", prefix + "border", zed[prefix + "hollow_border"], zed[prefix + "hollow_background"], 3);
+    for (const token of Object.values(zed.syntax)) pair("Zed", prefix + "text", token.color, zed[prefix + "background"]);
+  }
+  for (const mode of ["normal", "insert", "replace", "visual", "visual_line", "visual_block", "helix_normal", "helix_select"]) {
+    pair("Zed", mode, zed["vim." + mode + ".foreground"], zed["vim." + mode + ".background"]);
+  }
+  for (const key of ["search.match_background", "search.active_match_background"]) {
+    pair("Zed", key, zed["editor.foreground"], zed[key]);
+    for (const [name, token] of Object.entries(zed.syntax)) pair("Zed", key + " " + name, token.color, zed[key]);
+  }
+  if (zed["search.match_background"] === zed["search.active_match_background"]) fail("signals", id, "Zed search fills coincide");
   for (const key of ["editor.document_highlight.read_background", "editor.document_highlight.write_background", "editor.document_highlight.bracket_background"]) same.push(["Zed", key, zed[key], u.listSelection]);
   same.push(["Zed", "added line", zed["created.background"], u.diffAddedBackground], ["Zed", "removed line", zed["deleted.background"], u.diffRemovedBackground]);
   for (const [key, token] of [["version_control.added", "added"], ["version_control.modified", "changed"], ["version_control.deleted", "removed"], ["created.border", "added"], ["deleted.border", "removed"]]) same.push(["Zed", `${key} mark`, zed[key], s[token]]);
   const sublime = JSON.parse(read(`editors/sublime/${theme.name}.sublime-color-scheme`));
   const sublimeVar = (key) => sublime.variables[/^var\((\w+)\)$/.exec(sublime.globals[key])[1]];
+  for (const key of ["block_caret", "block_caret_border", "fold_marker", "scroll_highlight", "scroll_selected_highlight"]) {
+    pair("Sublime Text", key, sublimeVar(key), sublimeVar("background"), 3);
+  }
+  pair("Sublime Text", "find result", sublimeVar("find_highlight_foreground"), sublimeVar("find_highlight"));
   same.push(["Sublime Text", "caret", sublimeVar("caret"), u.cursor], ["Sublime Text", "line_highlight", sublimeVar("line_highlight"), u.lineHighlight], ["Sublime Text", "find_highlight", sublimeVar("find_highlight"), u.findMatch], ["Sublime Text", "highlight", sublimeVar("highlight"), u.findMatchBorder], ["Sublime Text", "brackets_foreground", sublimeVar("brackets_foreground"), outline], ["Sublime Text", "brackets_options", sublime.globals.brackets_options, "underline"]);
   for (const [key, token] of [["line_diff_added", "added"], ["line_diff_modified", "changed"], ["line_diff_deleted", "removed"]]) same.push(["Sublime Text", `${key} mark`, sublimeVar(key), s[token]]);
   const helix = parseToml(read(`editors/helix/themes/zacess_${snakeId}.toml`));
   const hx = (ref) => helix.palette[ref];
+  const menuScroll = helix["ui.menu.scroll"];
+  pair("Helix", "completion scrollbar", hx(menuScroll.fg), hx(menuScroll.bg), 3);
+  for (const key of ["ui.menu", "ui.menu.selected", "ui.popup", "ui.popup.info", "ui.statusline", "ui.statusline.inactive", "ui.bufferline", "ui.bufferline.active"]) {
+    pair("Helix", key, hx(helix[key].fg), hx(helix[key].bg));
+  }
   same.push(["Helix", "ui.cursor", hx(helix["ui.cursor"].bg), u.cursor], ["Helix", "ui.cursor text", hx(helix["ui.cursor"].fg), u.background], ["Helix", "ui.cursorline.primary", hx(helix["ui.cursorline.primary"].bg), u.lineHighlight], ["Helix", "ui.cursor.match underline", hx(helix["ui.cursor.match"].underline?.color), outline]);
   none.push(["Helix", "ui.cursor.match", helix["ui.cursor.match"].bg]);
   for (const [scope, token] of [["diff.plus", "added"], ["diff.delta", "changed"], ["diff.minus", "removed"]]) same.push(["Helix", `${scope} mark`, hx(helix[scope].fg), s[token]]);
@@ -418,6 +530,11 @@ function shippedSignals(theme) {
     const body = hexOf(el, new RegExp(`^ '\\(${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} \\(\\(t \\((.*)\\)\\)\\)\\)?$`, "m"), `Emacs ${name}`);
     return { fg: /:foreground "(#\w+)"/.exec(body)?.[1], bg: /(?<!:color ":)(?<=:background ")(#\w+)/.exec(body)?.[1], underline: /:underline \(:color "(#\w+)"/.exec(body)?.[1] ?? (/:underline t/.test(body) ? "t" : undefined) };
   };
+  for (const key of ["secondary-selection", "completions-highlight", "mode-line", "mode-line-inactive", "tooltip", "tab-bar-tab", "tab-bar-tab-inactive", "tab-line-tab-current", "tab-line-tab-inactive"]) {
+    const { fg, bg } = face(key);
+    pair("Emacs", key, fg, bg);
+    if (bg === u.lineHighlight) fail("contrast", theme.name, key + " duplicates the current line");
+  }
   same.push(["Emacs", "cursor", face("cursor").bg, u.cursor], ["Emacs", "hl-line", face("hl-line").bg, u.lineHighlight], ["Emacs", "isearch", face("isearch").bg, u.findMatch], ["Emacs", "lazy-highlight underline", face("lazy-highlight").underline, u.findMatchBorder], ["Emacs", "show-paren-match underline", face("show-paren-match").underline, outline]);
   for (const name of ["lazy-highlight", "match", "show-paren-match"]) none.push(["Emacs", name, face(name).bg]);
   same.push(["Emacs", "diff-added", face("diff-added").bg, u.diffAddedBackground], ["Emacs", "diff-removed", face("diff-removed").bg, u.diffRemovedBackground]);
@@ -464,6 +581,10 @@ palette.themes.forEach((theme, i) => {
   }
 });
 for (const [file, text] of obsidianFiles) {
+  const match = /\.cm-s-obsidian span\.obsidian-search-match-highlight,\s*\.cm-s-obsidian \.cm-searchMatch\s*\{([^}]+)\}/.exec(text)?.[1];
+  for (const rule of ["color: var(--text-normal);", "background-color: var(--text-highlight-bg);", "mix-blend-mode: normal;"]) {
+    if (!match?.includes(rule)) fail("signals", file, "search match needs " + rule);
+  }
   for (const css of ["--zacess-find-border", "--zacess-line-highlight", "--zacess-match-outline", "--zacess-focus", "--zacess-active-tab", "--zacess-on-signal"]) {
     if (!text.includes(`var(${css})`)) fail("signals", file, `${css} is defined but never drawn`);
   }
@@ -840,9 +961,7 @@ function checkZellij(text, name) {
   };
   const colours = coloursOf(theme);
   const ansi = theme.terminal.ansi.map((c) => c.toLowerCase());
-  const text_ = new Set([terminalText(theme).foreground, theme.ui.foreground].map((c) => c.toLowerCase()));
   const textFloor = rulesFor(palette, theme).textContrast;
-  const floorOf = (colour) => (ansi.includes(colour) && !text_.has(colour) ? palette.rules.ansiFloor : textFloor);
   const parts = Object.fromEntries(ZELLIJ_PARTS.map((part) => [part, block(part)]));
   for (const [part, v] of Object.entries(parts)) {
     for (const key of ["base", "background", "emphasis_0", "emphasis_1", "emphasis_2", "emphasis_3"]) {
@@ -850,7 +969,7 @@ function checkZellij(text, name) {
       if (!colours.has(v[key])) fail("zellij", name, `${part} ${key} ${v[key]} is not a palette colour`);
       if (key === "background") continue;
       const r = contrast(v[key], v.background);
-      if (r < floorOf(v[key])) fail("zellij", name, `${part} ${key} is ${r.toFixed(2)}:1 on its background, under ${floorOf(v[key])}:1`);
+      if (r < textFloor) fail("zellij", name, `${part} ${key} is ${r.toFixed(2)}:1 on its background, under ${textFloor}:1`);
     }
   }
   if (parts.frame_selected.base === parts.frame_unselected.base) fail("zellij", name, "the focused pane's frame matches the other frames");

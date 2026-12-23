@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Zacess Cream",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Black on cream for dyslexia.",
   "homepage_url": "https://github.com/zacesshq/themes",
   "icons": {
@@ -35,6 +35,46 @@
         0
       ],
       "tab_background_text_inactive": [
+        0,
+        0,
+        0
+      ],
+      "background_tab": [
+        233,
+        229,
+        221
+      ],
+      "background_tab_inactive": [
+        233,
+        229,
+        221
+      ],
+      "background_tab_incognito": [
+        233,
+        229,
+        221
+      ],
+      "background_tab_incognito_inactive": [
+        233,
+        229,
+        221
+      ],
+      "tab_background_text_incognito": [
+        0,
+        0,
+        0
+      ],
+      "tab_background_text_incognito_inactive": [
+        0,
+        0,
+        0
+      ],
+      "toolbar_text": [
+        0,
+        0,
+        0
+      ],
+      "ntp_header": [
         0,
         0,
         0

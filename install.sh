@@ -43,11 +43,15 @@ detect() {
 
 # downloads one published file into a folder, keeping its name
 fetch() {
-    local path="$1" folder="$2" name
+    local path="$1" folder="$2" name part
     name="${path##*/}"
     mkdir -p "$folder"
-    curl -fsSL "${BASE}/${path// /%20}" -o "${folder}/${name}.part" || fail "could not download ${path}"
-    mv "${folder}/${name}.part" "${folder}/${name}"
+    # parallel updates must never share a partial file
+    part="$(mktemp "${folder}/.${name}.XXXXXX")"
+    if ! curl -fsSL "${BASE}/${path// /%20}" -o "$part" || ! mv "$part" "${folder}/${name}"; then
+        rm -f "$part"
+        fail "could not download ${path}"
+    fi
 }
 
 # downloads all ten themes; the pattern names each file from the theme's id or name
