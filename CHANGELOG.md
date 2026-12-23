@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-23
+
 ### Added
 
 - The design tokens can be installed from npm with `npm install zacess-tokens`. The README shows how to import each file. The release workflow publishes every new version through npm trusted publishing with provenance, so no npm token is stored.
@@ -337,7 +339,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - SVG previews drawn as real text and the data for the themes page on the Zacess website.
 - CI that runs the checks, proves the committed files are current, packages the VS Code extension and builds the JetBrains plugin. A release workflow that attaches the `.vsix`, the JetBrains zip and an Obsidian zip to each GitHub release and publishes to each marketplace once its token is set.
 
-[Unreleased]: https://github.com/zacesshq/themes/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/zacesshq/themes/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/zacesshq/themes/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/zacesshq/themes/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/zacesshq/themes/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/zacesshq/themes/compare/v1.1.0...v1.2.0
