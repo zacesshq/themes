@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+### Fixed
+
+- Search matches are readable in Zacess High Contrast Light and Dark, Deep Contrast Light and Dark and Yellow on Black. The current match now shows the selection colour with its text in the selected text colour at 7.5:1 or more. It keeps its outline (#104).
+
 ## [1.4.0] - 2026-12-15
 
 ### Changed

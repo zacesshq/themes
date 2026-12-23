@@ -35,7 +35,7 @@
     "minimap.selectionOccurrenceHighlight": "#7a7a7a",
     "editor.lineHighlightBackground": "#262626",
     "editor.lineHighlightBorder": "#262626",
-    "editor.findMatchBackground": "#4b3a00",
+    "editor.findMatchBackground": "#00000000",
     "editor.findMatchBorder": "#ffffff",
     "editor.findMatchHighlightBackground": "#00000000",
     "editor.findMatchHighlightBorder": "#ffffff",

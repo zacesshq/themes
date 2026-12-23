@@ -45,6 +45,7 @@ themes.
 | The current line against a find match: OKLab distance in normal vision and under each simulation | 0.08 |
 | The text colour over a find match | 7:1, 4.5:1 in the Warm pair |
 | Every syntax colour over a find match, which also carries a border | 4.5:1 |
+| VS Code high contrast themes: the current find match has no fill of its own. VS Code selects it and draws its text in the selected text colour. The selection block is its fill | Selected text floor |
 | Interface text: muted text, links, errors, warnings, information, line numbers and button text | 7:1, 4.5:1 in the Warm pair |
 | Borders, dividers, focus outlines, indent guides and whitespace markers, on every surface they divide | 3:1 |
 | Find match, word and bracket outlines and the diff marks in the gutter, on the background, the current line and the match | 3:1 |
