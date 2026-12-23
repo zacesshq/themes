@@ -1,6 +1,6 @@
 {
   "name": "zacess-tokens",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "The Zacess colour themes as design tokens, CSS and JavaScript with the measured contrast of every pair",
   "license": "MIT",
   "homepage": "https://zacess.com/themes/",
