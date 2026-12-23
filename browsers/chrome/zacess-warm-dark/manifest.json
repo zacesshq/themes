@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Zacess Warm Dark",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Cream on warm dark brown with earthy amber, rust, olive and teal, a gentler theme for anyone who finds high contrast too intense.",
   "homepage_url": "https://github.com/zacesshq/themes",
   "icons": {
@@ -35,6 +35,46 @@
         182
       ],
       "tab_background_text_inactive": [
+        229,
+        213,
+        182
+      ],
+      "background_tab": [
+        63,
+        51,
+        40
+      ],
+      "background_tab_inactive": [
+        63,
+        51,
+        40
+      ],
+      "background_tab_incognito": [
+        63,
+        51,
+        40
+      ],
+      "background_tab_incognito_inactive": [
+        63,
+        51,
+        40
+      ],
+      "tab_background_text_incognito": [
+        229,
+        213,
+        182
+      ],
+      "tab_background_text_incognito_inactive": [
+        229,
+        213,
+        182
+      ],
+      "toolbar_text": [
+        229,
+        213,
+        182
+      ],
+      "ntp_header": [
         229,
         213,
         182

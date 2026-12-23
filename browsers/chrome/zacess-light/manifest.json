@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Zacess Light",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Ink on white.",
   "homepage_url": "https://github.com/zacesshq/themes",
   "icons": {
@@ -35,6 +35,46 @@
         17
       ],
       "tab_background_text_inactive": [
+        17,
+        17,
+        17
+      ],
+      "background_tab": [
+        237,
+        237,
+        237
+      ],
+      "background_tab_inactive": [
+        237,
+        237,
+        237
+      ],
+      "background_tab_incognito": [
+        237,
+        237,
+        237
+      ],
+      "background_tab_incognito_inactive": [
+        237,
+        237,
+        237
+      ],
+      "tab_background_text_incognito": [
+        17,
+        17,
+        17
+      ],
+      "tab_background_text_incognito_inactive": [
+        17,
+        17,
+        17
+      ],
+      "toolbar_text": [
+        17,
+        17,
+        17
+      ],
+      "ntp_header": [
         17,
         17,
         17

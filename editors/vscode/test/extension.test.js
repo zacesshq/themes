@@ -7,25 +7,68 @@ const { test } = require("node:test");
 const extension = require("../extension.js");
 const manifest = require("../package.json");
 
-const LABELS = manifest.contributes.themes.map((theme) => theme.label);
+const THEMES = manifest.contributes.themes;
+const LABELS = THEMES.map((theme) => theme.label);
 const COLOR_THEME = "workbench.colorTheme";
+const FOLLOW = "window.autoDetectColorScheme";
+const DETECT_HIGH_CONTRAST = "window.autoDetectHighContrast";
+const LIGHT = "workbench.preferredLightColorTheme";
+const DARK = "workbench.preferredDarkColorTheme";
+const CONTRAST_DARK = "workbench.preferredHighContrastColorTheme";
+const CONTRAST_LIGHT = "workbench.preferredHighContrastLightColorTheme";
+const SHOWN_WITHIN = 30;
 const settle = () => new Promise((resolve) => setTimeout(resolve, 260));
+const showing = () => new Promise((resolve) => setTimeout(resolve, 10));
+const BUILT_IN = { id: "vscode.theme-defaults", packageJSON: { contributes: { themes: [
+  { id: "Default Dark Modern", label: "%dark%", uiTheme: "vs-dark" },
+  { id: "Default Light Modern", label: "%light%", uiTheme: "vs" },
+  { id: "Default High Contrast", label: "%hc%", uiTheme: "hc-black" },
+  { id: "Default High Contrast Light", label: "%hcLight%", uiTheme: "hc-light" },
+] } } };
+const DEFAULTS = {
+  [COLOR_THEME]: "Default Dark Modern", [LIGHT]: "Default Light Modern", [DARK]: "Default Dark Modern",
+  [CONTRAST_DARK]: "Default High Contrast", [CONTRAST_LIGHT]: "Default High Contrast Light",
+  [FOLLOW]: false, [DETECT_HIGH_CONTRAST]: true,
+};
 
-/** the parts of the VS Code API the extension touches, with settings held in two maps */
-function fakeVscode({ global = {}, workspace = {}, shownKind = 2 } = {}) {
+/**
+ * The parts of the VS Code API the extension touches. It picks the theme on screen the way VS Code
+ * does: high contrast mode first, then the system's light or dark mode, then the one theme setting.
+ */
+function fakeVscode({ global = {}, workspace = {}, system = {}, refuse } = {}) {
+  const host = { dark: true, highContrast: false, ...system };
   const messages = [];
   const registered = new Map();
-  const listeners = { theme: [], settings: [] };
+  const listeners = { theme: new Set(), settings: new Set() };
   const pickers = [];
   const items = [];
+  const kindOf = { vs: 1, "vs-dark": 2, "hc-black": 3, "hc-light": 4 };
+  const read = (key) => workspace[key] ?? global[key] ?? DEFAULTS[key];
+  const on = (set) => (fn) => { set.add(fn); return { dispose: () => set.delete(fn) }; };
+  const shown = () => {
+    const key = read(DETECT_HIGH_CONTRAST) && host.highContrast ? (host.dark ? CONTRAST_DARK : CONTRAST_LIGHT) : read(FOLLOW) ? (host.dark ? DARK : LIGHT) : COLOR_THEME;
+    return read(key);
+  };
+  const uiTheme = (name) => [...THEMES, ...BUILT_IN.packageJSON.contributes.themes].find((theme) => (theme.id ?? theme.label) === name).uiTheme;
+  let onScreen = shown();
+  // the theme follows its setting a moment later, as it does in VS Code
+  const show = () => setTimeout(() => {
+    if (shown() === onScreen) return;
+    onScreen = shown();
+    api.window.activeColorTheme = { kind: kindOf[uiTheme(onScreen)] };
+    for (const fn of [...listeners.theme]) fn();
+  }, 2);
   const api = {
     messages, registered, pickers, items, global, workspace,
+    onScreen: () => onScreen,
+    system: (change) => { Object.assign(host, change); show(); },
     StatusBarAlignment: { Right: 2 },
     ConfigurationTarget: { Global: 1 },
     ColorThemeKind: { Light: 1, Dark: 2, HighContrast: 3, HighContrastLight: 4 },
     MarkdownString: class { constructor(value) { this.value = value; } },
+    extensions: { all: [BUILT_IN, { id: "zacess.zacess-themes", packageJSON: manifest }, { id: "no.themes", packageJSON: {} }] },
     window: {
-      activeColorTheme: { kind: shownKind },
+      activeColorTheme: { kind: kindOf[uiTheme(onScreen)] },
       createStatusBarItem: (id, alignment, priority) => { const item = { id, priority, show() { this.shown = true; }, hide() { this.shown = false; }, dispose() {} }; items.push(item); return item; },
       createQuickPick: () => {
         const handlers = {};
@@ -42,20 +85,23 @@ function fakeVscode({ global = {}, workspace = {}, shownKind = 2 } = {}) {
         pickers.push(picker);
         return picker;
       },
-      showInformationMessage: (text) => { messages.push(["information", text]); },
-      showWarningMessage: (text) => { messages.push(["warning", text]); },
-      onDidChangeActiveColorTheme: (fn) => { listeners.theme.push(fn); return { dispose() {} }; },
+      showInformationMessage: async (text, ...actions) => { messages.push(["information", text]); return api.press === undefined ? undefined : actions.find((action) => action === api.press); },
+      showWarningMessage: async (text) => { messages.push(["warning", text]); },
+      showErrorMessage: async (text) => { messages.push(["error", text]); },
+      onDidChangeActiveColorTheme: on(listeners.theme),
     },
     workspace: {
       getConfiguration: () => ({
-        get: (key) => workspace[key] ?? global[key],
+        get: read,
         inspect: (key) => ({ globalValue: global[key], workspaceValue: workspace[key] }),
         update: async (key, value) => {
+          if (refuse !== undefined) throw new Error(refuse);
           if (value === undefined) delete global[key]; else global[key] = value;
-          for (const fn of listeners.settings) fn({ affectsConfiguration: (name) => name === key });
+          for (const fn of [...listeners.settings]) fn({ affectsConfiguration: (name) => name === key });
+          show();
         },
       }),
-      onDidChangeConfiguration: (fn) => { listeners.settings.push(fn); return { dispose() {} }; },
+      onDidChangeConfiguration: on(listeners.settings),
     },
     commands: { registerCommand: (id, fn) => { registered.set(id, fn); return { dispose() {} }; } },
   };
@@ -65,7 +111,7 @@ function fakeVscode({ global = {}, workspace = {}, shownKind = 2 } = {}) {
 function start(options) {
   const api = fakeVscode(options);
   const context = { subscriptions: [], extension: { packageJSON: manifest } };
-  extension.activate(context, api);
+  extension.activate(context, api, SHOWN_WITHIN);
   return api;
 }
 
@@ -81,10 +127,10 @@ test("every family with a light and a dark theme pairs them, both ways", () => {
   for (const [label, partner] of pairs) if (partner !== undefined) assert.equal(extension.partnerOf(partner, LABELS), label);
   assert.equal(extension.partnerOf("Zacess Deep Contrast Dark", LABELS), "Zacess Deep Contrast Light");
   assert.equal(extension.partnerOf("Zacess Light", LABELS), "Zacess Dark");
-  // the two reader themes stand alone
-  assert.equal(extension.partnerOf("Zacess Cream", LABELS), undefined);
-  assert.equal(extension.partnerOf("Zacess Yellow on Black", LABELS), undefined);
-  assert.equal(pairs.filter(([, partner]) => partner !== undefined).length, 8);
+  assert.equal(extension.partnerOf("Zacess Cream", LABELS), "Zacess Yellow on Black");
+  // the button does the same thing on every theme only while each has a partner on the other side
+  const light = (label) => extension.isLight(THEMES.find((theme) => theme.label === label).uiTheme);
+  for (const [label, partner] of pairs) assert.notEqual(light(label), light(partner), label);
 });
 
 test("the button names the current Zacess theme and only the family for any other", () => {
@@ -114,15 +160,15 @@ test("the button follows a theme changed anywhere else", async () => {
   assert.equal(api.items[1].text, "$(color-mode) Cream");
 });
 
-test("the arrows go round the six families and keep the background, past the themes that have one", async () => {
+test("the arrows go round the five families and keep the background", async () => {
   const api = start({ global: { [COLOR_THEME]: "Zacess Dark" } });
   const seen = [];
-  for (let i = 0; i < 6; i += 1) {
+  for (let i = 0; i < 5; i += 1) {
     await api.registered.get("zacessThemes.nextTheme")();
-    seen.push(api.global[COLOR_THEME]);
+    await showing();
+    seen.push(api.onScreen());
   }
-  // Cream is light and has no dark partner: the dark side comes back after it
-  assert.deepEqual(seen, ["Zacess Yellow on Black", "Zacess Cream", "Zacess High Contrast Dark", "Zacess Deep Contrast Dark", "Zacess Warm Dark", "Zacess Dark"]);
+  assert.deepEqual(seen, ["Zacess Yellow on Black", "Zacess High Contrast Dark", "Zacess Deep Contrast Dark", "Zacess Warm Dark", "Zacess Dark"]);
   await api.registered.get("zacessThemes.previousTheme")();
   assert.equal(api.global[COLOR_THEME], "Zacess Warm Dark");
   await api.registered.get("zacessThemes.switchLightDark")();
@@ -139,14 +185,23 @@ test("an arrow that hides while another theme is on comes back with a Zacess the
   assert.equal(api.items[0].shown, true);
 });
 
-test("switching goes to the partner and opens the list when there is none", async () => {
-  const api = start({ global: { [COLOR_THEME]: "Zacess Warm Light" } });
-  await api.registered.get("zacessThemes.switchLightDark")();
-  assert.equal(api.global[COLOR_THEME], "Zacess Warm Dark");
-  const alone = start({ global: { [COLOR_THEME]: "Zacess Cream" } });
-  await alone.registered.get("zacessThemes.switchLightDark")();
-  assert.equal(alone.global[COLOR_THEME], "Zacess Cream");
-  assert.equal(alone.pickers.length, 1);
+test("a click switches sides on every Zacess theme and back again", async () => {
+  for (const label of LABELS) {
+    const api = start({ global: { [COLOR_THEME]: label } });
+    await api.registered.get("zacessThemes.switchLightDark")();
+    assert.equal(api.onScreen(), extension.partnerOf(label, LABELS));
+    await api.registered.get("zacessThemes.switchLightDark")();
+    assert.equal(api.onScreen(), label);
+    assert.equal(api.pickers.length, 0);
+    assert.deepEqual(api.messages, []);
+  }
+});
+
+test("with another theme on, every command opens the list", async () => {
+  const api = start({ global: { [COLOR_THEME]: "Default Dark Modern" } });
+  for (const id of ["switchLightDark", "nextTheme", "previousTheme"]) await api.registered.get(`zacessThemes.${id}`)();
+  assert.equal(api.pickers.length, 3);
+  assert.equal(api.onScreen(), "Default Dark Modern");
 });
 
 test("the list previews a theme and puts the old one back when it is left", async () => {
@@ -181,21 +236,116 @@ test("accepting keeps the theme and marks the current one in the list", async ()
   assert.deepEqual(api.messages, []);
 });
 
-test("while VS Code follows the system, a theme is saved as the preferred one of its kind", async () => {
-  const follow = { "window.autoDetectColorScheme": true, "workbench.preferredDarkColorTheme": "Zacess Dark" };
-  const api = start({ global: { ...follow }, shownKind: 2 });
-  assert.equal(api.items[1].text, "$(color-mode) Dark");
-  assert.doesNotMatch(api.items[1].tooltip.value, /switch to/);
-  // the arrows stay on the dark side, since the system would not show a light theme now
-  assert.equal(api.items[2].tooltip, "Next theme: Zacess Yellow on Black");
-  assert.equal(api.items[0].tooltip, "Previous theme: Zacess Warm Dark");
+for (const dark of [true, false]) {
+  const [side, other, key, start_] = dark ? ["dark", "light", DARK, "Zacess Dark"] : ["light", "dark", LIGHT, "Zacess Light"];
+  const onSide = THEMES.filter((theme) => extension.isLight(theme.uiTheme) !== dark).map((theme) => theme.label);
+
+  test(`while VS Code follows a ${side} system, every theme on offer can show`, async () => {
+    const api = start({ global: { [FOLLOW]: true, [key]: start_ }, system: { dark } });
+    assert.equal(api.items[1].accessibilityInformation.label, `Colour theme: ${start_}. Click to choose a ${side} Zacess theme.`);
+    assert.doesNotMatch(api.items[1].tooltip.value, /switch to/);
+    for (const label of onSide) {
+      await api.registered.get("zacessThemes.switchLightDark")();
+      const picker = api.pickers.at(-1);
+      assert.deepEqual(picker.items.map((entry) => entry.label), [...onSide, `Show the ${other} themes too`]);
+      await picker.accept(label);
+      await settle();
+      assert.equal(api.onScreen(), label);
+    }
+    for (let i = 0; i < 5; i += 1) {
+      const target = api.items[2].tooltip.replace("Next theme: ", "");
+      await api.registered.get("zacessThemes.nextTheme")();
+      await settle();
+      assert.equal(api.onScreen(), target);
+    }
+    assert.equal(api.global[COLOR_THEME], undefined);
+    assert.deepEqual(api.messages, []);
+  });
+
+  test(`the last row stops following a ${side} system and opens all ten themes`, async () => {
+    const api = start({ global: { [FOLLOW]: true, [key]: start_ }, system: { dark } });
+    api.registered.get("zacessThemes.chooseTheme")();
+    await api.pickers[0].accept(`Show the ${other} themes too`);
+    assert.equal(api.global[FOLLOW], false);
+    assert.equal(api.onScreen(), start_);
+    assert.deepEqual(api.pickers[1].items.map((entry) => entry.label), LABELS);
+    await api.pickers[1].accept(extension.partnerOf(start_, LABELS));
+    assert.equal(api.onScreen(), extension.partnerOf(start_, LABELS));
+  });
+
+  test(`in the system's high contrast mode on a ${side} system, a choice shows`, async () => {
+    const api = start({ global: { [COLOR_THEME]: start_ }, system: { dark, highContrast: true } });
+    // VS Code shows its own high contrast theme, which the button must not call ours
+    assert.equal(api.items[1].text, "$(color-mode) Zacess");
+    for (const label of onSide) {
+      api.registered.get("zacessThemes.chooseTheme")();
+      const picker = api.pickers.at(-1);
+      await picker.accept(label);
+      await settle();
+      assert.equal(api.onScreen(), label);
+    }
+    assert.deepEqual(api.messages, []);
+    // the everyday theme is not touched while the button knows the mode is on
+    assert.equal(LABELS.includes(api.global[COLOR_THEME]), true);
+  });
+}
+
+test("a high contrast theme shows even when nothing tells the two modes apart", async () => {
+  // both settings hold a dark high contrast theme, which means the one on screen says nothing about the mode
+  const api = start({ global: { [COLOR_THEME]: "Zacess High Contrast Dark" }, system: { highContrast: true } });
+  await api.registered.get("zacessThemes.nextTheme")();
+  await settle();
+  assert.equal(api.onScreen(), "Zacess Deep Contrast Dark");
+});
+
+test("a theme high contrast mode keeps off the screen is explained and can be shown", async () => {
+  const options = { global: { [COLOR_THEME]: "Zacess High Contrast Dark" }, system: { highContrast: true } };
+  const told = start({ ...options, global: { ...options.global } });
+  await told.registered.get("zacessThemes.switchLightDark")();
+  assert.match(told.messages[0][1], /Zacess High Contrast Light is saved but cannot show yet\. Your system's high contrast mode is on/);
+  const stops = start({ ...options, global: { ...options.global } });
+  stops.press = "Stop Following the System";
+  await stops.registered.get("zacessThemes.switchLightDark")();
+  await settle();
+  assert.equal(stops.onScreen(), "Zacess High Contrast Light");
+  assert.equal(stops.global[DETECT_HIGH_CONTRAST], false);
+});
+
+test("the button follows the system when it changes sides", async () => {
+  const api = start({ global: { [FOLLOW]: true, [DARK]: "Zacess Warm Dark", [LIGHT]: "Zacess Cream" } });
+  assert.equal(api.items[1].text, "$(color-mode) Warm Dark");
+  api.system({ dark: false });
+  await settle();
+  assert.equal(api.items[1].text, "$(color-mode) Cream");
+});
+
+test("leaving the list while the system picks puts every setting back", async () => {
+  for (const system of [{}, { highContrast: true }]) {
+    const global = { [FOLLOW]: true, [DARK]: "Zacess High Contrast Dark" };
+    const api = start({ global: { ...global }, system });
+    api.registered.get("zacessThemes.chooseTheme")();
+    for (const label of ["Zacess Warm Dark", "Zacess Deep Contrast Dark"]) {
+      api.pickers[0].move(label);
+      await settle();
+      assert.equal(api.onScreen(), label);
+    }
+    await api.pickers[0].hide();
+    assert.deepEqual(api.global, global);
+  }
+});
+
+test("a setting VS Code refuses to save is reported", async () => {
+  const api = start({ global: { [COLOR_THEME]: "Zacess Dark" }, refuse: "The settings file has errors." });
+  await api.registered.get("zacessThemes.switchLightDark")();
+  assert.deepEqual(api.messages, [["error", "We could not save the theme. The settings file has errors."]]);
+});
+
+test("a workspace that follows the system is named when it cannot be stopped from here", async () => {
+  const api = start({ global: { [DARK]: "Zacess Dark" }, workspace: { [FOLLOW]: true } });
   api.registered.get("zacessThemes.chooseTheme")();
-  await api.pickers[0].accept("Zacess Warm Light");
-  assert.equal(api.global["workbench.preferredLightColorTheme"], "Zacess Warm Light");
-  assert.equal(api.global["workbench.preferredDarkColorTheme"], "Zacess Dark");
-  assert.equal(COLOR_THEME in api.global, false);
-  assert.equal(api.messages.length, 1);
-  assert.match(api.messages[0][1], /saved as your light theme/);
+  await api.pickers[0].accept("Show the light themes too");
+  assert.equal(api.pickers.length, 1);
+  assert.match(api.messages[0][1], /^This workspace follows the system/);
 });
 
 test("a workspace that sets its own theme is named, since the choice cannot show there", async () => {

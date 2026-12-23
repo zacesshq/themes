@@ -4,7 +4,7 @@
 
 ;; Author: Zacess <contact@zacess.com>
 ;; URL: https://github.com/zacesshq/themes
-;; Version: 1.5.0
+;; Version: 1.6.0
 ;; SPDX-License-Identifier: MIT
 
 ;;; Commentary:
@@ -24,7 +24,14 @@
  '(default ((t (:foreground "#000000" :background "#ffffff"))))
  '(cursor ((t (:background "#000000"))))
  '(region ((t (:foreground "#ffffff" :background "#015f5e" :extend t))))
- '(secondary-selection ((t (:background "#c3e5fe" :extend t))))
+ '(secondary-selection ((t (:foreground "#ffffff" :background "#015f5e" :underline t :extend t))))
+ '(completions-highlight ((t (:foreground "#000000" :background "#fff1a0" :weight bold :underline t))))
+ '(tab-bar ((t (:foreground "#000000" :background "#efefef"))))
+ '(tab-bar-tab ((t (:foreground "#000000" :background "#ffffff" :weight bold :underline t))))
+ '(tab-bar-tab-inactive ((t (:foreground "#2e2e2e" :background "#efefef"))))
+ '(tab-line ((t (:foreground "#000000" :background "#efefef"))))
+ '(tab-line-tab-current ((t (:foreground "#000000" :background "#ffffff" :weight bold :underline t))))
+ '(tab-line-tab-inactive ((t (:foreground "#2e2e2e" :background "#efefef"))))
  '(highlight ((t (:background "#c3e5fe"))))
  '(hl-line ((t (:background "#c3e5fe" :extend t))))
  '(fringe ((t (:foreground "#262626" :background "#ffffff"))))
