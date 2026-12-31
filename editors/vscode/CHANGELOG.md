@@ -4,6 +4,12 @@ All notable changes to the Zacess Themes extension are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.1] - 2026-12-31
+
+### Fixed
+
+- Changed lines keep their text in VS Code's diff view in Zacess High Contrast Light and Dark, Deep Contrast Light and Dark and Yellow on Black. With `editor.experimentalGpuAcceleration` on, VS Code drew the coloured fill over the code. These five themes now mark a changed line with its dashed outline, its sign and the coloured gutter. The fill behind the code is gone (#109).
+
 ## [1.6.0] - 2026-12-23
 
 ### Fixed

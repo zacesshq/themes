@@ -4,7 +4,7 @@
 
 ;; Author: Zacess <contact@zacess.com>
 ;; URL: https://github.com/zacesshq/themes
-;; Version: 1.6.0
+;; Version: 1.6.1
 ;; SPDX-License-Identifier: MIT
 
 ;;; Commentary:
