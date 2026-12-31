@@ -222,13 +222,15 @@ function vscodeColors(theme) {
     "editorOverviewRuler.infoForeground": u.info,
     "editorOverviewRuler.findMatchForeground": u.findMatchBorder,
     // diff lines carry a border in the added or removed colour as well as their fill; the
-    // gutter of the diff editor marks them too
-    "diffEditor.insertedTextBackground": u.diffAddedBackground,
-    "diffEditor.removedTextBackground": u.diffRemovedBackground,
+    // gutter of the diff editor marks them too. A high contrast theme keeps only the border and the
+    // gutter: with GPU acceleration on, VS Code draws the fill of a high contrast theme over the
+    // text, which hid every changed line
+    "diffEditor.insertedTextBackground": highContrast ? `${u.background}00` : u.diffAddedBackground,
+    "diffEditor.removedTextBackground": highContrast ? `${u.background}00` : u.diffRemovedBackground,
     "diffEditor.insertedTextBorder": s.added,
     "diffEditor.removedTextBorder": s.removed,
-    "diffEditor.insertedLineBackground": u.diffAddedBackground,
-    "diffEditor.removedLineBackground": u.diffRemovedBackground,
+    "diffEditor.insertedLineBackground": highContrast ? `${u.background}00` : u.diffAddedBackground,
+    "diffEditor.removedLineBackground": highContrast ? `${u.background}00` : u.diffRemovedBackground,
     "diffEditorGutter.insertedLineBackground": u.diffAddedBackground,
     "diffEditorGutter.removedLineBackground": u.diffRemovedBackground,
     "diffEditorOverview.insertedForeground": s.added,

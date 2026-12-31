@@ -199,7 +199,9 @@ every file that ships it, so no editor can draw a colour the checks did not meas
   diff borders in VS Code, the gutter stripes in the JetBrains IDEs, Sublime Text, Zed and
   Eclipse, the sign column for gitsigns, mini.diff and vim-signify in Neovim, the fringe and the
   `diff-hl` faces in Emacs and the `diff.plus`, `diff.minus` and `diff.delta` gutter marks in Helix.
-  Each mark keeps 3:1 or more on the gutter. A changed line takes the calm selected row colour.
+  Each mark keeps 3:1 or more on the gutter. The high contrast themes and Yellow on Black drop the
+  fill behind the code in VS Code, since VS Code can draw it over the text. The dashed outline, the
+  sign and the gutter mark the line there. A changed line takes the calm selected row colour.
 - **Bold and dim terminal text.** Every ANSI colour keeps 4.5:1 or more on the terminal background,
   so bold text that a terminal draws in the bright colour stays readable. iTerm2 draws bold text in
   the text colour and Terminal.app keeps each colour when bold. Alacritty's dim colours are the

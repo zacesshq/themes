@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-31
+
+### Fixed
+
+- Changed lines keep their text in VS Code's diff view in Zacess High Contrast Light and Dark, Deep Contrast Light and Dark and Yellow on Black. With `editor.experimentalGpuAcceleration` on, VS Code drew the coloured fill over the code. These five themes now mark a changed line with its dashed outline, its sign and the coloured gutter. The fill behind the code is gone (#109).
+
 ## [1.6.0] - 2026-12-23
 
 ### Fixed
@@ -360,7 +366,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - SVG previews drawn as real text and the data for the themes page on the Zacess website.
 - CI that runs the checks, proves the committed files are current, packages the VS Code extension and builds the JetBrains plugin. A release workflow that attaches the `.vsix`, the JetBrains zip and an Obsidian zip to each GitHub release and publishes to each marketplace once its token is set.
 
-[Unreleased]: https://github.com/zacesshq/themes/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/zacesshq/themes/compare/v1.6.1...HEAD
+[1.6.1]: https://github.com/zacesshq/themes/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/zacesshq/themes/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/zacesshq/themes/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/zacesshq/themes/compare/v1.3.0...v1.4.0

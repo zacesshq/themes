@@ -436,7 +436,11 @@ function shippedSignals(theme) {
   v("editor.findMatchHighlightBorder", "other find match border", u.findMatchBorder);
   v("editor.wordHighlightBorder", "word border", u.border); v("editor.wordHighlightStrongBorder", "written word border", outline); v("editorBracketMatch.border", "bracket border", outline);
   v("editorGutter.addedBackground", "added mark", s.added); v("editorGutter.modifiedBackground", "changed mark", s.changed); v("editorGutter.deletedBackground", "removed mark", s.removed);
-  v("diffEditor.insertedLineBackground", "added line", u.diffAddedBackground); v("diffEditor.removedLineBackground", "removed line", u.diffRemovedBackground);
+  // an opaque fill hides the text of a high contrast theme when VS Code draws with the GPU
+  const diffFill = (fill) => (theme.vscodeUiTheme.startsWith("hc") ? `${u.background}00` : fill);
+  v("diffEditor.insertedLineBackground", "added line", diffFill(u.diffAddedBackground)); v("diffEditor.removedLineBackground", "removed line", diffFill(u.diffRemovedBackground));
+  v("diffEditor.insertedTextBackground", "added text", diffFill(u.diffAddedBackground)); v("diffEditor.removedTextBackground", "removed text", diffFill(u.diffRemovedBackground));
+  v("diffEditorGutter.insertedLineBackground", "added line gutter", u.diffAddedBackground); v("diffEditorGutter.removedLineBackground", "removed line gutter", u.diffRemovedBackground);
   v("diffEditor.insertedTextBorder", "added border", s.added); v("diffEditor.removedTextBorder", "removed border", s.removed);
   for (const key of ["editor.findMatchHighlightBackground", "editor.wordHighlightBackground", "editor.wordHighlightStrongBackground", "editor.wordHighlightTextBackground", "editorBracketMatch.background"]) none.push(["VS Code", key, vscode[key]]);
   const scheme = read(`editors/jetbrains/src/main/resources/themes/zacess-${id}.xml`);
